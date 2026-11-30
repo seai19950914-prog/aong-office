@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="day" class="locked">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#FFFDF7" id="themeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -85,7 +85,13 @@
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   [hidden]{display:none !important;}
-  html,body{margin:0;padding:0;}
+  /* iOS Safari 더블탭 확대(double-tap zoom) 방지 — 키패드·버튼 연속 탭 시 화면이 확대되지 않게 */
+  html,body{margin:0;padding:0;touch-action:manipulation;}
+  button,a,[role="button"],.key,.tab,.lock-link,.pad-btn,.tab-btn{
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;-webkit-user-select:none;
+  }
   body{
     background:radial-gradient(120% 55% at 50% -8%, var(--bg-top), transparent 62%), var(--bg);
     background-attachment:fixed;
