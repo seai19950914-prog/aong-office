@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#FFFDF7" id="themeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Aong Office">
+<meta name="apple-mobile-web-app-title" content="솜 오피스">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Aong Office · 아영님 다섯 마리 동물방</title>
+<title>솜 오피스 · 아영님 다섯 마리 동물방</title>
 <script>
   /* 본문보다 먼저: 인증 전에는 무조건 잠금 상태로 시작하고, 낮/밤 테마도 미리 맞춰 둔다.
      (본문이 한 프레임이라도 비치지 않게 하려고 <head>에서 처리) */
@@ -365,8 +365,14 @@
 
   /* ── stat bar ── */
   .statbar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:10px;box-shadow:var(--shadow-soft);overflow:hidden;}
-  .statbar div{padding:10px 3px 9px;text-align:center;border-right:1px solid var(--line);}
-  .statbar div:last-child{border-right:0;}
+  .statbar > *{padding:10px 3px 9px;text-align:center;border-right:1px solid var(--line);}
+  .statbar > *:last-child{border-right:0;}
+  .statbar > button{background:transparent;border-top:0;border-left:0;border-bottom:0;border-radius:0;font:inherit;color:inherit;
+    cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    transition:background-color .18s ease,box-shadow .18s ease,transform .12s ease;}
+  .statbar > button:hover{background:var(--accent-soft);}
+  .statbar > button:active{background:var(--accent-soft);transform:scale(.96);box-shadow:inset 0 2px 6px rgba(111,143,114,.18);}
+  .statbar > button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:10px;}
   .statbar b{display:block;font-size:14.5px;font-weight:800;color:var(--accent-dark);letter-spacing:-.4px;}
   .statbar span{display:block;font-size:9px;color:var(--muted);margin-top:2px;letter-spacing:-.2px;}
 
@@ -477,6 +483,7 @@
 
   .board{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
   .task{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-soft);overflow:hidden;
+    scroll-margin-top:10px;
     transition:background-color .4s ease,border-color .25s ease,box-shadow .25s ease;}
   .task.flash{animation:flash 1.5s ease;}
   @keyframes flash{0%{box-shadow:0 0 0 0 rgba(111,143,114,.55);border-color:var(--accent);}45%{box-shadow:0 0 0 4px rgba(111,143,114,.16);border-color:var(--accent);}100%{box-shadow:var(--shadow-soft);border-color:var(--line);}}
@@ -824,7 +831,7 @@
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">ㅇ</span>
       <span class="brand-text">
-        <span class="brand-name">Aong Office</span>
+        <span class="brand-name">솜 오피스</span>
         <span class="brand-sub">아영님 비서실 · 뽀야</span>
       </span>
     </div>
@@ -922,7 +929,7 @@
         <button class="room room-hamster" type="button" data-jump="reward" aria-label="🐹 햄찌 체험단방 · 누르면 체험단 일정만 봅니다">
           <span class="room-ring" aria-hidden="true"></span>
           <span class="wchip c1" aria-hidden="true">체험단 ✓</span>
-          <span class="wchip c2" aria-hidden="true">포인트 +42</span>
+          <span class="wchip c2" aria-hidden="true">포인트 +80</span>
           <span class="spark s1" aria-hidden="true" style="left:20%;top:34%">✦</span>
           <span class="spark s2" aria-hidden="true" style="left:80%;top:28%">✧</span>
           <span class="rest-note" aria-hidden="true">💤</span>
@@ -948,11 +955,11 @@
       <p class="hero-today"><span>오늘</span><b>08:00</b> 캐러셀·뉴스 · <b>10:00</b> 더모어 · <b>13:00</b> 체험단 신청</p>
     </div>
 
-    <div class="statbar">
-      <div><b>4</b><span>채널 가동</span></div>
-      <div><b>14</b><span>루틴</span></div>
-      <div><b>23</b><span>대기</span></div>
-      <div><b>1</b><span>당첨</span></div>
+    <div class="statbar" role="group" aria-label="오늘 현황 · 누르면 일정으로 이동">
+      <button type="button" data-stat="content" aria-label="채널 가동 4곳 · 콘텐츠·업로드 일정 보기"><b>4</b><span>채널 가동</span></button>
+      <button type="button" data-stat="all" aria-label="루틴 14건 · 일정 전체 보기"><b>14</b><span>루틴</span></button>
+      <button type="button" data-stat="reward" data-open="6" aria-label="신청 대기 23건 · 체험단 카드 펼쳐서 보기"><b>23</b><span>대기</span></button>
+      <button type="button" data-stat="reward" data-open="8" aria-label="당첨 1건 · 떡함지 카드 펼쳐서 보기"><b>1</b><span>당첨</span></button>
     </div>
 
     <div class="section-head">
@@ -1269,22 +1276,22 @@ Red Nose와 Lullaby Trust는 가벼운 천이라도 덮지 말라고 못 박고 
       <article class="task" data-cat="reward" data-id="5">
         <button class="task-head" type="button" aria-expanded="false">
           <span class="task-emoji" aria-hidden="true">🎁</span>
-          <span class="task-main"><span class="task-title">매일 출석체크 포인트 적립</span><span class="task-time">매일 09:30</span></span>
-          <span class="task-state s-today">오늘 진행</span><span class="chev" aria-hidden="true">▾</span>
+          <span class="task-main"><span class="task-title">매일 출석체크 포인트 적립</span><span class="task-time">매일 09:30 · 오늘 완료</span></span>
+          <span class="task-state s-done">오늘 완료</span><span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="task-body"><dl class="task-detail">
-          <div class="row"><dt>시간</dt><dd>매일 09:30</dd></div>
+          <div class="row"><dt>시간</dt><dd>매일 09:30 · <b>오늘 09:34~09:40 완료</b></dd></div>
           <div class="row"><dt>기준</dt><dd>네이버페이 클릭·방문 적립, 쿠팡·컬리 출석</dd></div>
-          <div class="row"><dt>현재</dt><dd>오늘 09:30 적립 진행 중 · 어제 결과는 아래</dd></div>
+          <div class="row"><dt>현재</dt><dd>오늘 <b>+80원 적립 완료</b> · 12월 새 클릭 미션 5건 등</dd></div>
           <div class="brief">
-            <p class="brief-h">어제(11/30) 적립 결과 · +31원</p>
+            <p class="brief-h">오늘(12/01) 적립 결과 · +80원</p>
             <div class="kvs">
-              <div class="k"><span>+15원</span><span>N클릭 15원 — 손해보험 자동차보험 캠페인(새로 열린 1건) 방문 적립</span></div>
-              <div class="k"><span>+6원</span><span>Npay 보험 '포인트 클릭혜택' 3건(주택화재·암보험·고민상담소) 1일 3회 한도 소진</span></div>
-              <div class="k"><span>+10원</span><span>신차/시승 10원 — 수입차 시승 안내 랜딩 방문만(폼 작성 없이)</span></div>
+              <div class="k"><span>+75원</span><span>새 클릭 미션 5건 — 컬리N마트 천원딜 · 제주은행 DJ Bank · Npay biz 신한통장 · 클립 댓글 캠페인 · 고향사랑기부제 위그브 (각 +15원)</span></div>
+              <div class="k"><span>+5원</span><span>보험 '포인트 쉽게 받기' 2건(고민상담소·자동차보험) +1원씩 · 클릭 미션 첫 진입 +1원 · 신차/시승 위젯 +2원</span></div>
+              <div class="k"><span>잔액</span><span>총 잔액은 가려서 표시해요 · 오늘 적립분 +80원은 포인트 원장 9행과 화면 잔액이 서로 맞는 것까지 확인했어요</span></div>
             </div>
-            <div class="bx sand">확인했지만 오늘 새 적립 0원 — N클릭 나머지 14건·증권소식 2원·생활혜택·결제내역 배너 10곳은 모두 기존 캠페인(캠페인당 1회). 결제내역 '적립+N원 바로 받기' 0건 · 포인트 뽑기 이번 달 4/50 · 스탬프 3/50.<br>쿠팡은 로그인 유지·웹 출석 이벤트 없음, 컬리는 로그아웃 상태였어요.</div>
-            <p class="note-l"><b>아영님 결정이 필요한 것</b> — 구매확정하면 바로 적립되는 건이 쌓여 있어요(구매확정은 되돌릴 수 없어 대신 누르지 않았어요). 원하시면 다음 실행 때 처리할게요.</p>
+            <div class="bx sand">확인했지만 새 적립 0원 — N클릭 15원 목록 10건은 이미 받은 캠페인이었고, 클릭 1원 배너 10곳은 가로 목록이라 이번엔 넘기지 못했어요(다음 회차에 처리). 포인트 뽑기 0/50 · 스탬프 0/50 → 뽑을 것 없음.<br>쿠팡은 로그인 유지·웹 출석 이벤트 없음, 컬리는 로그아웃 상태였어요.</div>
+            <p class="note-l"><b>아영님 결정이 필요한 것</b> — 구매확정·리뷰 작성하면 바로 적립되는 건이 4일째 대기 중이고(구매확정은 되돌릴 수 없어 대신 누르지 않았어요), 상품리뷰 대기 20건이 있어요. 금액은 가려서 표시할게요. 원하시면 다음 실행 때 처리해요.</p>
           </div>
         </dl></div>
       </article>
@@ -1603,7 +1610,7 @@ Red Nose와 Lullaby Trust는 가벼운 천이라도 덮지 말라고 못 박고 
 <div class="lock" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle" tabindex="-1">
   <div class="lock-card" id="lockCard">
     <div class="lock-duck" aria-hidden="true">🐤</div>
-    <h1 class="lock-title" id="lockTitle"><span class="lk">🔒 Aong Office 잠금</span></h1>
+    <h1 class="lock-title" id="lockTitle"><span class="lk">🔒 솜 오피스 잠금</span></h1>
     <p class="lock-sub" id="lockSub">아영님 전용 사무실 비밀번호를 <b>4~6자리</b>로 정해 주세요</p>
     <div class="lock-dots" id="lockDots" aria-hidden="true"></div>
     <p class="lock-msg" id="lockMsg" role="status" aria-live="polite"></p>
@@ -1624,7 +1631,7 @@ Red Nose와 Lullaby Trust는 가벼운 천이라도 덮지 말라고 못 박고 
     <div class="lock-foot">
       <button class="lock-link" id="lockReset" type="button">비밀번호 재설정</button>
       <p class="lock-note" id="lockNote">비밀번호를 잊었다면 브라우저 저장 데이터를 지우면 처음 설정 화면으로 돌아가요 · 톡방 기록도 함께 지워져요</p>
-      <p class="lock-idle">🐤 5분 무동작 · 1분 넘게 다른 앱에 있다 오면 자동으로 잠겨요</p>
+      <p class="lock-idle">🐤 30분 무동작 · 30분 넘게 다른 앱에 있다 오면 자동으로 잠겨요</p>
     </div>
   </div>
 </div>
@@ -1840,6 +1847,36 @@ Red Nose와 Lullaby Trust는 가벼운 천이라도 덮지 말라고 못 박고 
   });
   rooms.forEach(function(r){
     r.addEventListener('click', function(){ jumpTo(r.dataset.jump); });
+  });
+
+  /* ── 홈 4칸 통계 바 → 일정 탭 · 필터 · 해당 카드 펼쳐 이동 ── */
+  var statCells = Array.prototype.slice.call(document.querySelectorAll('.statbar [data-stat]'));
+  function openTask(t){
+    if (!t || t.classList.contains('open')) return;
+    t.classList.add('open');
+    t.classList.remove('flash');
+    var head = t.querySelector('.task-head');
+    if (head) head.setAttribute('aria-expanded', 'true');
+    var body = t.querySelector('.task-body');
+    if (body) body.style.maxHeight = '';
+  }
+  function statJump(cat, openId){
+    switchTab('schedule');
+    setFilter(cat);
+    var target = openId ? board.querySelector('.task[data-id="' + openId + '"]') : null;
+    if (!target) target = board.querySelector('.task[data-cat="' + cat + '"]:not([hidden])');
+    if (!target) return;
+    if (openId) openTask(target);
+    window.setTimeout(function(){
+      target.scrollIntoView({behavior:'smooth', block: openId ? 'start' : 'center'});
+      target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash');
+      window.setTimeout(function(){ target.classList.remove('flash'); }, 1600);
+    }, 220);
+  }
+  statCells.forEach(function(c){
+    c.addEventListener('click', function(){
+      statJump(c.dataset.stat, c.getAttribute('data-open') || '');
+    });
   });
 
   tasks.forEach(function(t){
@@ -2377,8 +2414,9 @@ Red Nose와 Lullaby Trust는 가벼운 천이라도 덮지 말라고 못 박고 
   /* ══════════ 🔒 인증잠금 (PIN + SHA-256) ══════════ */
   var LOCK_KEY = 'aong.lock.v1';
   var GUARD_KEY = 'aong.lock.guard.v1';
-  var IDLE_MS = 5 * 60 * 1000;      /* 5분 무동작 → 자동 잠금 */
-  var BG_MS = 60 * 1000;            /* 1분 이상 백그라운드 → 돌아오면 잠금 */
+  var AWAY_KEY = 'aong.lock.away.v1';   /* 마지막으로 앱을 떠난 시각(탭 전환·pagehide) */
+  var IDLE_MS = 30 * 60 * 1000;     /* 30분 무동작 → 자동 잠금 */
+  var BG_MS = 30 * 60 * 1000;       /* 30분 이상 백그라운드(숨김) → 돌아오면 잠금 */
   var MAX_FAILS = 5;                /* 5회 연속 오입력 */
   var LOCKOUT_MS = 30 * 1000;       /* 30초 대기 */
   var SALT_TAIL = '|aong-office|v1';
@@ -2711,6 +2749,25 @@ Red Nose와 Lullaby Trust는 가벼운 천이라도 덮지 말라고 못 박고 
     lastBump = now;
     if (!isLocked()) startIdle();
   }
+  /* 앱을 떠난 시각 기록 (탭 숨김·pagehide 공통) */
+  function markAway(){
+    lockState.hiddenAt = Date.now();
+    stopIdle();
+    try { sessionStorage.setItem(AWAY_KEY, String(lockState.hiddenAt)); } catch(e){}
+  }
+  /* 돌아왔을 때: 30분 이상 비어 있었으면 잠금, 아니면 무동작 타이머 다시 시작 */
+  function resumeFromAway(){
+    var at = lockState.hiddenAt;
+    if (!at){
+      try { at = parseInt(sessionStorage.getItem(AWAY_KEY) || '0', 10) || 0; } catch(e){ at = 0; }
+    }
+    var away = at ? (Date.now() - at) : 0;
+    lockState.hiddenAt = 0;
+    try { sessionStorage.removeItem(AWAY_KEY); } catch(e){}
+    if (isLocked()) return;
+    if (away >= BG_MS){ lockNow(); return; }
+    startIdle();
+  }
   function unlockNow(){
     if (!isLocked()) return;
     document.documentElement.classList.remove('locked');
@@ -2777,16 +2834,16 @@ Red Nose와 Lullaby Trust는 가벼운 천이라도 덮지 말라고 못 박고 
   });
 
   document.addEventListener('visibilitychange', function(){
-    if (document.hidden){
-      lockState.hiddenAt = Date.now();
-      stopIdle();
-      return;
-    }
-    var away = lockState.hiddenAt ? (Date.now() - lockState.hiddenAt) : 0;
-    lockState.hiddenAt = 0;
-    if (isLocked()) return;
-    if (away >= BG_MS){ lockNow(); return; }
-    startIdle();
+    if (document.hidden){ markAway(); return; }
+    resumeFromAway();
+  });
+  /* pagehide: 탭 닫기·페이지 이동·iOS 백그라운드 전환 */
+  window.addEventListener('pagehide', function(){
+    if (!isLocked()) markAway();
+  });
+  /* bfcache 로 돌아온 경우(pageshow persisted) */
+  window.addEventListener('pageshow', function(e){
+    if (e && e.persisted && !document.hidden) resumeFromAway();
   });
 
   /* 첫 진입: <head>에서 이미 잠금 상태 → 지금 화면은 비밀번호 설정/해제 */
