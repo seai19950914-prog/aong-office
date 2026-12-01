@@ -462,6 +462,67 @@
   .collab.warn{background:var(--today-soft);color:var(--today-text);}
   .perf-note{margin:7px 0 0;font-size:8px;color:var(--muted);letter-spacing:-.1px;}
 
+  /* ── 일정 달력 ── */
+  .cal-card{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:11px 11px 12px;
+    box-shadow:var(--shadow-soft);transition:background-color .4s ease,border-color .4s ease;}
+  .cal-head{display:flex;align-items:center;gap:4px;}
+  .cal-jump{width:24px;height:24px;flex:none;border-radius:8px;background:var(--sand);color:var(--accent-dark);
+    font-size:13px;font-weight:800;display:grid;place-items:center;line-height:1;}
+  .cal-jump:active{transform:scale(.94);}
+  .cal-title{font-size:12.5px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;}
+  .cal-today{margin-left:auto;flex:none;font-size:9px;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);
+    padding:5px 8px;border-radius:99px;letter-spacing:-.1px;}
+  .cal-seg{display:flex;gap:2px;margin-top:9px;background:var(--sand);padding:3px;border-radius:10px;}
+  .cal-seg button{flex:1;padding:6px 0;border-radius:8px;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:-.2px;}
+  .cal-seg button.on{background:var(--card);color:var(--accent-dark);box-shadow:var(--shadow-soft);}
+  .cal-wd{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:9px;}
+  .cal-wd span{text-align:center;font-size:8.5px;font-weight:800;color:var(--muted);}
+  .cal-wd span.sun{color:#CE7F6D;}
+  .cal-wd span.sat{color:#8C9AB5;}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:3px;}
+  .cal-day{position:relative;min-height:38px;display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:4px 1px 3px;border-radius:9px;border:1px solid transparent;background:transparent;
+    transition:background-color .2s,border-color .2s;}
+  .cal-day .dn{font-size:10.5px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.2;}
+  .cal-day.sun .dn{color:#CE7F6D;}
+  .cal-day.sat .dn{color:#8C9AB5;}
+  .cal-day.out{opacity:.3;}
+  .cal-day.sel{background:var(--accent-soft);border-color:var(--accent);}
+  .cal-day.today .dn{background:var(--accent);color:var(--pill-active-text);border-radius:50%;
+    min-width:17px;height:17px;display:grid;place-items:center;font-size:10px;}
+  .cal-day .dots{display:flex;gap:2px;height:4px;align-items:center;}
+  .cal-day .dots i{width:3.5px;height:3.5px;border-radius:50%;display:block;background:#F29F67;}
+  .cal-day .dots i.k-reward{background:#E4A86A;}
+  .cal-day .dots i.k-money{background:#C79A6A;}
+  .cal-day .dots i.k-family{background:#A9B98C;}
+  .cal-day .dots i.k-content{background:#F29F67;}
+  .cal-agenda{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);}
+  .cal-ah{display:flex;align-items:center;gap:5px;margin-bottom:4px;}
+  .cal-ah b{font-size:10.5px;font-weight:800;letter-spacing:-.2px;}
+  .cal-ah button{margin-left:auto;flex:none;font-size:8.5px;font-weight:800;color:var(--accent-dark);
+    background:var(--accent-soft);padding:4px 7px;border-radius:99px;}
+  .cal-row{display:grid;grid-template-columns:34px 14px 1fr;gap:5px;align-items:start;padding:3px 1px;
+    font-size:10.5px;line-height:1.45;letter-spacing:-.2px;}
+  .cal-row .ct{font-size:8.5px;font-weight:800;color:var(--accent-dark);font-variant-numeric:tabular-nums;padding-top:1.5px;}
+  .cal-row .ce{font-size:9.5px;line-height:1.4;}
+  .cal-row .cti{min-width:0;overflow-wrap:anywhere;}
+  .cal-row .cti em{font-style:normal;font-size:7.5px;font-weight:800;color:var(--muted);background:var(--sand);
+    padding:1px 4px;border-radius:4px;margin-left:2px;vertical-align:1px;}
+  .cal-row.rt{color:var(--muted);}
+  .cal-empty{margin:3px 0 0;padding:9px;text-align:center;font-size:9.5px;line-height:1.5;color:var(--muted);
+    background:var(--sand);border-radius:9px;}
+  .cal-wrow{display:flex;align-items:flex-start;gap:6px;padding:5px 1px;border-bottom:1px dashed var(--line);}
+  .cal-wrow:last-child{border-bottom:0;}
+  .cal-wd2{flex:none;width:44px;font-size:9.5px;font-weight:800;color:var(--text);letter-spacing:-.2px;line-height:1.35;}
+  .cal-wd2.sel{color:var(--accent-dark);}
+  .cal-wd2 span{display:block;font-size:8px;color:var(--muted);font-weight:700;}
+  .cal-wchips{display:flex;flex-wrap:wrap;gap:3px;min-width:0;}
+  .cal-chip{font-size:8.5px;font-weight:700;letter-spacing:-.2px;padding:3px 6px;border-radius:6px;
+    background:var(--sand);color:var(--text);line-height:1.35;}
+  .cal-chip b{color:var(--accent-dark);font-weight:800;margin-right:2px;}
+  .cal-chip.rt{background:transparent;border:1px dashed var(--line);color:var(--muted);}
+  .cal-chip.info{background:var(--accent-soft);color:var(--accent-dark);font-weight:800;}
+
   /* ── routine bar ── */
   .routine{margin-top:10px;padding:11px 13px 10px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-soft);transition:background-color .4s ease,border-color .4s ease;}
   .routine-row{display:flex;align-items:center;gap:9px;}
@@ -629,14 +690,25 @@
   .modal-actions .btn-ghost,.modal-actions .btn-main{display:flex;align-items:center;justify-content:center;gap:4px;}
 
   /* ── talk room ── */
-  .talk-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:12px;}
-  .mchip{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:999px;background:var(--card);
-    border:1px solid var(--line);font-size:9.5px;font-weight:700;box-shadow:var(--shadow-soft);letter-spacing:-.3px;white-space:nowrap;}
-  .mchip i{width:15px;height:15px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:8px;font-weight:800;
-    color:#fff;background:var(--accent);font-style:normal;line-height:1;}
-  .mchip.c2 i{background:#E4A86A;}
-  .mchip.c3 i{background:#C79A6A;}
-  .mchip.c4 i{background:#A68B6B;}
+  .talk-honest{display:flex;align-items:flex-start;gap:5px;margin-top:12px;padding:7px 9px;border-radius:11px;
+    background:var(--sand);border:1px dashed var(--line);font-size:8.5px;line-height:1.55;color:var(--muted);letter-spacing:-.2px;}
+  .talk-honest .hb-ico{flex:none;font-size:10px;line-height:1.3;}
+  .talk-honest b{color:var(--accent-dark);font-weight:800;}
+  .talk-top{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:8px;}
+  .mchip{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:999px;background:var(--card);
+    border:1px solid var(--line);font-size:9.5px;font-weight:700;box-shadow:var(--shadow-soft);letter-spacing:-.3px;white-space:nowrap;
+    transition:background-color .2s,border-color .2s,color .2s,transform .1s;}
+  .mchip:active{transform:scale(.96);}
+  .mchip i{width:16px;height:16px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:800;
+    background:var(--lemon);border:1px solid var(--line);font-style:normal;line-height:1;}
+  .mchip.c2 i{background:var(--accent-soft);}
+  .mchip.c3 i{background:#FFE7CB;}
+  .mchip.c4 i{background:#F3E0C6;}
+  .mchip.c5 i{background:#E8EEDD;}
+  html[data-theme="night"] .mchip i{background:#3B3022;border-color:#5A4630;}
+  .mchip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark);font-weight:800;
+    box-shadow:inset 0 0 0 1px var(--accent);}
+  html[data-theme="night"] .mchip.on{background:#3D2E1F;border-color:var(--accent);}
   .talk-actions{margin-left:auto;display:flex;gap:4px;flex:none;}
   .tbtn{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:999px;border:1px solid var(--line);
     background:var(--card);font-size:9.5px;font-weight:700;color:var(--muted);box-shadow:var(--shadow-soft);}
@@ -664,9 +736,26 @@
   .msg.t2 .bubble{background:#FFF0E2;}
   .msg.t3 .bubble{background:#FFF7E7;}
   .msg.t4 .bubble{background:#F8EFE1;}
+  .msg.t5 .bubble{background:#F4F7EC;}
+  .msg .avatar.t5{background:#E8EEDD;border-color:rgba(150,170,120,.4);}
   html[data-theme="night"] .msg.t2 .bubble{background:#3A2C1E;}
   html[data-theme="night"] .msg.t3 .bubble{background:#382F1F;}
   html[data-theme="night"] .msg.t4 .bubble{background:#332C22;}
+  html[data-theme="night"] .msg.t5 .bubble{background:#2F3529;}
+  html[data-theme="night"] .msg .avatar.t5{background:#31362A;border-color:#4C5740;}
+  .msg .bubble .tag{color:var(--accent-dark);font-weight:800;}
+  .msg-acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;}
+  .msg.me .msg-acts{justify-content:flex-end;}
+  .pkl{display:inline-flex;align-items:center;gap:3px;font-size:8.5px;font-weight:800;color:var(--accent-dark);
+    background:var(--card);border:1px solid var(--line);padding:4px 8px;border-radius:99px;letter-spacing:-.2px;
+    box-shadow:var(--shadow-soft);transition:transform .1s;}
+  .pkl:active{transform:scale(.96);}
+  .pkl.dim{color:var(--muted);font-weight:700;}
+  .msg.typing .bubble{display:flex;align-items:center;gap:3px;padding:10px 12px;}
+  .typing i{width:4px;height:4px;border-radius:50%;background:var(--muted);display:block;animation:tdot 1s infinite;}
+  .typing i:nth-child(2){animation-delay:.15s;}
+  .typing i:nth-child(3){animation-delay:.3s;}
+  @keyframes tdot{0%,60%,100%{opacity:.25;transform:translateY(0);}30%{opacity:1;transform:translateY(-2px);}}
   .msg .bubble .tag{color:var(--accent-dark);font-weight:800;}
   .msg.me{flex-direction:row-reverse;}
   .msg.me .bub-wrap{display:flex;flex-direction:column;align-items:flex-end;}
@@ -674,9 +763,11 @@
   .msg.me .bubble .tag{color:var(--pill-active-text);text-decoration:underline;}
   .msg .avatar.me{background:var(--sand-deep);}
 
-  .quick{display:flex;gap:4px;flex-wrap:wrap;margin-top:12px;}
+  .quick{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px;}
+  .quick-label{flex:0 0 100%;margin:0 2px 1px;font-size:8.5px;font-weight:800;color:var(--muted);letter-spacing:-.1px;}
   .qt{font-size:9.5px;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);padding:6px 9px;border-radius:99px;letter-spacing:-.2px;}
   .qt:active{transform:scale(.96);}
+  .qt.cmd{background:var(--card);border:1px solid var(--line);color:var(--muted);font-weight:700;box-shadow:var(--shadow-soft);}
   .inputbar{display:flex;gap:6px;margin-top:7px;}
   .inputbar input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);
     background:var(--bg);color:var(--text);font-size:12px;letter-spacing:-.2px;outline:none;}
@@ -958,7 +1049,7 @@
     <div class="statbar" role="group" aria-label="오늘 현황 · 누르면 일정으로 이동">
       <button type="button" data-stat="content" aria-label="채널 가동 4곳 · 콘텐츠·업로드 일정 보기"><b>4</b><span>채널 가동</span></button>
       <button type="button" data-stat="all" aria-label="루틴 14건 · 일정 전체 보기"><b>14</b><span>루틴</span></button>
-      <button type="button" data-stat="reward" data-open="6" aria-label="신청 대기 23건 · 체험단 카드 펼쳐서 보기"><b>23</b><span>대기</span></button>
+      <button type="button" data-stat="reward" data-open="6" aria-label="신청 대기 15건 · 체험단 카드 펼쳐서 보기"><b>15</b><span>대기</span></button>
       <button type="button" data-stat="reward" data-open="8" aria-label="당첨 1건 · 떡함지 카드 펼쳐서 보기"><b>1</b><span>당첨</span></button>
     </div>
 
@@ -977,7 +1068,7 @@
         <span class="sum-emoji" aria-hidden="true">🎁</span>
         <span class="sum-title">체험단·포인트</span>
         <span class="sum-count">4<span class="unit">건</span></span>
-        <span class="sum-sub">대기 23 · 당첨 1</span>
+        <span class="sum-sub">대기 15 · 당첨 1</span>
       </button>
       <button class="sum-card" type="button" data-jump="money">
         <span class="sum-emoji" aria-hidden="true">💳</span>
@@ -995,7 +1086,7 @@
 
     <div class="section-head">
       <h2>CHANNEL PERFORMANCE · 4</h2>
-      <span>상세 보기 펼침 · 12/01 예시</span>
+      <span>상세 보기 펼침 · 12/01 기준</span>
     </div>
     <div class="hcards">
 
@@ -1032,27 +1123,26 @@
         <div class="hcard-head">
           <span class="ch-icon" aria-hidden="true">📝</span>
           <strong>네이버 블로그</strong>
-          <span class="hcard-badge">7일</span>
+          <span class="hcard-badge">11월 리포트</span>
         </div>
         <div class="hcard-metrics">
-          <div class="m">조회<b>1,860</b></div>
-          <div class="m">노출<b>4위</b></div>
+          <div class="m">11월 조회<b>2,569</b></div>
+          <div class="m">1위<b>327회</b></div>
         </div>
         <div class="hcard-detail">
           <div class="stats">
-            <div class="stat"><b>1,860</b><span>조회</span></div>
-            <div class="stat"><b>12</b><span>유입 키워드</span></div>
-            <div class="stat"><b>4위</b><span>노출 순위</span></div>
-            <div class="stat"><b>정산금</b><span>12/21 예정</span></div>
+            <div class="stat"><b>2,569</b><span>11월 조회</span></div>
+            <div class="stat"><b>+30.1%</b><span>전월 대비</span></div>
+            <div class="stat"><b>327회</b><span>1위 국민행복카드</span></div>
+            <div class="stat"><b>247회</b><span>4위 유모차 후기</span></div>
           </div>
-          <div class="chart" aria-hidden="true"><i style="height:46%"></i><i style="height:38%"></i><i style="height:63%"></i><i style="height:55%"></i><i style="height:78%"></i><i style="height:70%"></i><i style="height:92%"></i></div>
-          <div class="chart-axis"><span>11/25</span><span>11/27</span><span>11/29</span><span>12/01</span></div>
           <div class="collabs">
+            <span class="collab">오늘 28회 · 어제 82회</span>
             <span class="collab warn">떡함지 1,556자 · 발행 대기</span>
-            <span class="collab">체험단 선정 2 · 대기 3</span>
-            <span class="collab">브랜드커넥트 정산금 · 12/21</span>
+            <span class="collab">체험단 진행 2 · 대기 15</span>
+            <span class="collab">브랜드커넥트 정산 · 12/21</span>
           </div>
-          <p class="perf-note">막대는 일별 조회 유입 · 12/01 기준 예시 수치</p>
+          <p class="perf-note">11월 리포트 · 12/01 실측 · 네이버 블로그 크리에이터 어드바이저</p>
         </div>
         <button class="hcard-btn" type="button" data-toggle="blog">상세 보기 <span class="arrow">›</span></button>
       </article>
@@ -1061,18 +1151,18 @@
         <div class="hcard-head">
           <span class="ch-icon" aria-hidden="true">🎁</span>
           <strong>체험단</strong>
-          <span class="hcard-badge">진행 4</span>
+          <span class="hcard-badge">진행 2</span>
         </div>
         <div class="hcard-metrics">
-          <div class="m">신청 대기<b>23</b></div>
+          <div class="m">신청 대기<b>15</b></div>
           <div class="m">당첨<b>1</b></div>
         </div>
         <div class="hcard-detail">
           <div class="stats">
-            <div class="stat"><b>23</b><span>대기</span></div>
+            <div class="stat"><b>15</b><span>대기</span></div>
             <div class="stat"><b>1</b><span>당첨</span></div>
-            <div class="stat"><b>2</b><span>이번 주 마감</span></div>
-            <div class="stat"><b>4</b><span>진행</span></div>
+            <div class="stat"><b>2</b><span>진행</span></div>
+            <div class="stat"><b>65</b><span>완료</span></div>
           </div>
           <div class="collabs">
             <span class="collab warn">코지박스 · 12/06 마감</span>
@@ -1125,6 +1215,22 @@
     <div class="section-head">
       <h2>AUTOMATION BOARD · <span id="boardCount" style="font-size:10.5px;font-weight:800;letter-spacing:1.4px;color:inherit">14</span></h2>
       <span>카드 탭하면 상세 펼침</span>
+    </div>
+
+    <!-- 🗓 일정 달력 (월간 · 주간 · 일간) -->
+    <div class="cal-card" id="calCard" aria-label="일정 달력">
+      <div class="cal-head">
+        <button class="cal-jump" id="calPrev" type="button" aria-label="이전 기간 보기">‹</button>
+        <strong class="cal-title" id="calTitle">2026년 12월</strong>
+        <button class="cal-jump" id="calNext" type="button" aria-label="다음 기간 보기">›</button>
+        <button class="cal-today" id="calToday" type="button">오늘</button>
+      </div>
+      <div class="cal-seg" id="calSeg" role="group" aria-label="달력 보기 전환">
+        <button type="button" class="on" data-view="month" aria-pressed="true">월간</button>
+        <button type="button" data-view="week" aria-pressed="false">주간</button>
+        <button type="button" data-view="day" aria-pressed="false">일간</button>
+      </div>
+      <div id="calBody"></div>
     </div>
 
     <div class="routine">
@@ -1299,7 +1405,7 @@ Red Nose와 Lullaby Trust는 가벼운 천이라도 덮지 말라고 못 박고 
       <article class="task" data-cat="reward" data-id="6">
         <button class="task-head" type="button" aria-expanded="false">
           <span class="task-emoji" aria-hidden="true">🎁</span>
-          <span class="task-main"><span class="task-title">매일 오후 1시 체험단 신청</span><span class="task-time">매일 13:00 · 대기 23 · 당첨 1</span></span>
+          <span class="task-main"><span class="task-title">매일 오후 1시 체험단 신청</span><span class="task-time">매일 13:00 · 대기 15 · 당첨 1</span></span>
           <span class="task-state s-today">13:00 예정</span><span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="task-body"><dl class="task-detail">
@@ -1310,6 +1416,7 @@ Red Nose와 Lullaby Trust는 가벼운 천이라도 덮지 말라고 못 박고 
             <p class="brief-h">어제(11/30) 실행 결과</p>
             <div class="bx">브랜드커넥트 <b>2건 신규 신청</b> — ① 혁명티슈 주방 세정티슈(블로그 1건) ② [한평한뼘] 화이트 스탠드행거(블로그+쇼핑커넥트) → 둘 다 <b>선정 대기</b></div>
             <div class="kvs">
+              <div class="k"><span>집계</span><span>브랜드커넥트 — 대기 <b>15</b> · 진행 <b>2</b> · 완료 <b>65</b> · 12/01 10:17 확인</span></div>
               <div class="k"><span>미선정</span><span>엄마랑아기랑 · 모윰 물약병 · 레뷰 터미타임 쿠션</span></div>
               <div class="k"><span>발표 대기</span><span>마켓비 2종 · 유모차엉뜨 · 베이비워터 끄링물 · ROOMETHOD · 토리나</span></div>
               <div class="k"><span>막힌 곳</span><span>무신사 — Cloudflare 차단이 6일째라 0건</span></div>
@@ -1558,11 +1665,18 @@ Red Nose와 Lullaby Trust는 가벼운 천이라도 덮지 말라고 못 박고 
 
   <!-- ═══════════ 톡방 ═══════════ -->
   <section class="panel" id="panel-talk" hidden>
-    <div class="talk-top" aria-label="톡방 참여 멤버">
-      <span class="mchip"><i aria-hidden="true">ㅇ</i> 뽀야(총괄)</span>
-      <span class="mchip c2"><i aria-hidden="true">🎨</i> 콘텐츠</span>
-      <span class="mchip c3"><i aria-hidden="true">🎁</i> 체험단</span>
-      <span class="mchip c4"><i aria-hidden="true">💳</i> 가계·세금</span>
+    <div class="talk-honest">
+      <span class="hb-ico" aria-hidden="true">🫧</span>
+      <span>정적 웹페이지라 AI 서버 대신 <b>5마리 캐릭터의 대화 모드</b>로 동작해요 · 실제 실행은 <b>피클 앱</b>에서 바로 처리돼요</span>
+    </div>
+
+    <div class="talk-top" id="talkWho" aria-label="톡방 대화 상대 선택">
+      <button class="mchip on" type="button" data-who="all" aria-pressed="true">🫧 전체</button>
+      <button class="mchip c1" type="button" data-who="oli" aria-pressed="false" aria-label="올이 · 총괄에게 말하기"><i aria-hidden="true">🐤</i>올이</button>
+      <button class="mchip c2" type="button" data-who="nyang" aria-pressed="false" aria-label="냥이 · 키워드·뉴스 담당에게 말하기"><i aria-hidden="true">🐱</i>냥이</button>
+      <button class="mchip c3" type="button" data-who="tokki" aria-pressed="false" aria-label="토깽 · 인스타·콘텐츠 담당에게 말하기"><i aria-hidden="true">🐰</i>토깽</button>
+      <button class="mchip c4" type="button" data-who="hamji" aria-pressed="false" aria-label="햄찌 · 체험단·포인트 담당에게 말하기"><i aria-hidden="true">🐹</i>햄찌</button>
+      <button class="mchip c5" type="button" data-who="gangj" aria-pressed="false" aria-label="강쥐 · 가계·금융·가족 담당에게 말하기"><i aria-hidden="true">🐶</i>강쥐</button>
       <span class="talk-actions">
         <button class="tbtn" id="refreshTalk" type="button">↻ 새로고침</button>
         <button class="tbtn sync" id="openSync" type="button">⚙ GitHub Sync</button>
@@ -1575,20 +1689,22 @@ Red Nose와 Lullaby Trust는 가벼운 천이라도 덮지 말라고 못 박고 
     </div>
 
     <div class="quick" id="quickTags">
-      <button class="qt" type="button" data-tag="@뽀야">@뽀야</button>
-      <button class="qt" type="button" data-tag="@콘텐츠">@콘텐츠</button>
-      <button class="qt" type="button" data-tag="@체험단">@체험단</button>
-      <button class="qt" type="button" data-tag="@가계">@가계</button>
-      <button class="qt" type="button" data-tag="@전체">@전체</button>
+      <button class="qt" type="button" data-say="오늘 뭐 해야 해?">오늘 뭐 해야 해?</button>
+      <button class="qt" type="button" data-say="지금 환기할까?">지금 환기할까?</button>
+      <button class="qt" type="button" data-say="육퇴하고 싶다ㅠ">육퇴하고 싶다ㅠ</button>
+      <button class="qt" type="button" data-say="오늘 당첨 소식 뭐야?">오늘 당첨 소식 뭐야?</button>
+      <button class="qt" type="button" data-say="솜이 백일 준비 뭐 있어?">솜이 백일 준비 뭐 있어?</button>
+      <button class="qt cmd" type="button" data-say="캐러셀 올릴 문구 뽑아줘">🎨 캐러셀 문구</button>
+      <button class="qt cmd" type="button" data-say="13시 체험단 신청 챙겨줘">🎁 13시 체험단</button>
     </div>
 
     <form class="inputbar" id="msgForm" autocomplete="off">
-      <input id="msgInput" type="text" placeholder="메시지 입력 · @뽀야 @콘텐츠" aria-label="메시지 입력">
+      <input id="msgInput" type="text" placeholder="하고 싶은 말 아무거나 · @올이 @냥이 @햄찌" aria-label="메시지 입력">
       <button class="send" type="submit">전송</button>
     </form>
 
     <div class="chat-note">
-      <span>메시지는 이 기기에 저장돼요 · GitHub 연동 시 커밋</span>
+      <span>대화는 12/01 브리핑 데이터 기준 · 이 기기에 저장돼요</span>
       <button type="button" id="copyJson">JSON 복사</button>
     </div>
   </section>
@@ -1753,6 +1869,7 @@ Red Nose와 Lullaby Trust는 가벼운 천이라도 덮지 말라고 못 박고 
     Object.keys(panels).forEach(function(k){ panels[k].hidden = (k !== name); });
     window.scrollTo({top: 0, behavior: 'auto'});
     if (name === 'talk'){ window.setTimeout(scrollChatBottom, 80); }
+    if (name === 'schedule'){ window.setTimeout(function(){ if (typeof renderCal === 'function') renderCal(); }, 30); }
   }
   tabButtons.forEach(function(t){
     t.addEventListener('click', function(){ switchTab(t.dataset.tab); });
@@ -2233,44 +2350,298 @@ Red Nose와 Lullaby Trust는 가벼운 천이라도 덮지 말라고 못 박고 
     var plan = buildPlan(seoState.kw, seoState.plan);
     var target = (plan.plan.kind === 'blog') ? '@콘텐츠' : (plan.plan.kind === 'insta' ? '@콘텐츠' : '@콘텐츠');
     var msg = target + ' "' + seoState.kw + '" 주제로 ' + plan.plan.label + ' 초안 만들어줘 (' + TOPIC_LABEL[plan.topic] + ' · ' + plan.plan.size + ')';
-    store.messages.push({ id: 'u' + Date.now(), role: 'me', name: '아영님', text: msg, ts: Date.now() });
-    saveStore();
-    renderChat();
     closeSeo();
     switchTab('talk');
-    toast('톡방에 제작 지시를 남겼어요');
+    sendMessage(msg);
   });
 
+  /* ── 🗓 일정 달력 (월간 · 주간 · 일간) ── */
+  var CAL_KEY = 'aong.cal.v1';
+  var KIND_META = {
+    content:{ emoji:'🎨', label:'콘텐츠' },
+    reward:{ emoji:'🎁', label:'체험단' },
+    money:{ emoji:'💳', label:'가계' },
+    family:{ emoji:'👶', label:'가족' }
+  };
+  var CAL_ROUTINES = [
+    { t:'07:31', title:'아침 브리핑', kind:'content' },
+    { t:'08:00', title:'트렌드 육아 캐러셀', kind:'content' },
+    { t:'08:00', title:'초등학생 눈높이 쉬운 뉴스', kind:'content' },
+    { t:'09:00', title:'업로드 알림 1차', kind:'content' },
+    { t:'09:30', title:'출석체크 포인트 적립', kind:'reward' },
+    { t:'13:00', title:'체험단 신청', kind:'reward' },
+    { t:'14:00', title:'업로드 알림 2차', kind:'content' },
+    { t:'21:00', title:'밤 마감 체크', kind:'content' }
+  ];
+  var CAL_EVENTS = [
+    { d:'2026-12-01', t:'10:00', title:'신한 더모어 카드 갱신 체크', kind:'money' },
+    { d:'2026-12-01', t:'', title:'코지박스 후기 접수 오픈', kind:'reward' },
+    { d:'2026-12-01', t:'', title:'마켓비 트롤리 당첨 확인', kind:'reward' },
+    { d:'2026-12-05', t:'10:00', title:'코지박스 후기 체크', kind:'reward' },
+    { d:'2026-12-05', t:'', title:'아기주방세제 구매확정 마감', kind:'reward' },
+    { d:'2026-12-06', t:'', title:'코지박스 후기 접수 마감', kind:'reward' },
+    { d:'2026-12-07', t:'14:00', title:'홈택스 월세 경정청구 재확인', kind:'money' },
+    { d:'2026-12-10', t:'10:00', title:'KB카드 캐시백 조건 체크', kind:'money' },
+    { d:'2026-12-10', t:'', title:'떡함지 1차 체크', kind:'reward' },
+    { d:'2026-12-12', t:'', title:'솜이 백일 · 캘린더 미등록', kind:'family' },
+    { d:'2026-12-14', t:'10:00', title:'떡함지 2차 마감 체크', kind:'reward' },
+    { d:'2026-12-15', t:'', title:'떡함지 리뷰 마감', kind:'reward' },
+    { d:'2026-12-19', t:'', title:'부모님 결혼기념일 확인 · 타임트리', kind:'family' },
+    { d:'2026-12-20', t:'', title:'부모님 결혼기념일 확인 · 구글', kind:'family' },
+    { d:'2026-12-20', t:'', title:'마켓비 트롤리 마감', kind:'reward' },
+    { d:'2026-12-21', t:'15:00', title:'브랜드커넥트 정산 입금 확인', kind:'money' },
+    { d:'2026-12-22', t:'10:00', title:'솜이 백일촬영', kind:'family' }
+  ];
+  var CAL_WD = ['일','월','화','수','목','금','토'];
+  var calView = 'month';
+  var calSel = '';
+  var calCursor = new Date(2026, 11, 1);
+
+  function calDstr(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function calParse(s){
+    var p = String(s).split('-');
+    return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  }
+  function calToday(){
+    var t = new Date();
+    return (t.getFullYear() === 2026 && t.getMonth() === 11) ? calDstr(t) : '2026-12-01';
+  }
+  function calAdd(d, n){ return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function calWeekStart(s){ var d = calParse(s); return calAdd(d, -d.getDay()); }
+  function calEventsOf(s){
+    return CAL_EVENTS.filter(function(e){ return e.d === s; });
+  }
+  function calSave(){
+    try { localStorage.setItem(CAL_KEY, JSON.stringify({ view:calView, sel:calSel })); } catch(e){}
+  }
+  (function calRestore(){
+    try {
+      var raw = localStorage.getItem(CAL_KEY);
+      if (raw){
+        var s = JSON.parse(raw);
+        if (s && (s.view === 'month' || s.view === 'week' || s.view === 'day')) calView = s.view;
+        if (s && s.sel && /^\d{4}-\d{2}-\d{2}$/.test(s.sel)) calSel = s.sel;
+      }
+    } catch(e){}
+    if (!calSel) calSel = calToday();
+    calCursor = calParse(calSel.slice(0, 7) + '-01');
+  })();
+
+  function calDayCell(dt, ds){
+    var evs = calEventsOf(ds);
+    var seen = {}, dots = [];
+    evs.forEach(function(e){ if (!seen[e.kind] && dots.length < 3){ seen[e.kind] = 1; dots.push('<i class="k-' + e.kind + '"></i>'); } });
+    var cls = 'cal-day';
+    if (dt.getDay() === 0) cls += ' sun';
+    if (dt.getDay() === 6) cls += ' sat';
+    if (ds === calSel) cls += ' sel';
+    if (ds === calToday()) cls += ' today';
+    var label = (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일' + (evs.length ? ' · 일정 ' + evs.length + '개' : ' · 잡힌 일정 없음');
+    return '<button type="button" class="' + cls + '" data-d="' + ds + '" aria-pressed="' + (ds === calSel ? 'true' : 'false') + '" aria-label="' + label + '">' +
+      '<span class="dn">' + dt.getDate() + '</span><span class="dots">' + dots.join('') + '</span></button>';
+  }
+  function calWeekHead(){
+    return '<div class="cal-wd">' + CAL_WD.map(function(w, i){
+      return '<span class="' + (i === 0 ? 'sun' : (i === 6 ? 'sat' : '')) + '">' + w + '</span>';
+    }).join('') + '</div>';
+  }
+  function calMonthGrid(){
+    var y = calCursor.getFullYear(), m = calCursor.getMonth();
+    var first = new Date(y, m, 1);
+    var days = new Date(y, m + 1, 0).getDate();
+    var h = calWeekHead() + '<div class="cal-grid">';
+    for (var i = 0; i < first.getDay(); i++) h += '<span class="cal-day out" aria-hidden="true"></span>';
+    for (var d = 1; d <= days; d++){
+      var dt = new Date(y, m, d);
+      h += calDayCell(dt, calDstr(dt));
+    }
+    h += '</div>';
+    return h;
+  }
+  function calWeekStrip(ws){
+    var h = calWeekHead() + '<div class="cal-grid">';
+    for (var i = 0; i < 7; i++){
+      var dt = calAdd(ws, i);
+      h += calDayCell(dt, calDstr(dt));
+    }
+    h += '</div>';
+    return h;
+  }
+  function calEventRow(e){
+    return '<div class="cal-row"><span class="ct">' + (e.t || '종일') + '</span>' +
+      '<span class="ce">' + KIND_META[e.kind].emoji + '</span>' +
+      '<span class="cti">' + esc(e.title) + '</span></div>';
+  }
+  function calAgenda(ds, full){
+    var dt = calParse(ds), evs = calEventsOf(ds);
+    var h = '<div class="cal-agenda"><div class="cal-ah"><b>' + (dt.getMonth() + 1) + '/' + dt.getDate() +
+      ' (' + CAL_WD[dt.getDay()] + ') ' + (ds === calToday() ? '오늘 ' : '') + '일정</b>';
+    if (!full) h += '<button type="button" id="calToDay" data-d="' + ds + '">일간으로 보기 ›</button>';
+    h += '</div>';
+    if (!full){
+      if (evs.length) h += evs.map(calEventRow).join('');
+      else h += '<p class="cal-empty">이 날은 따로 잡힌 일정이 없어요 · 매일 루틴은 그대로 돌아가요</p>';
+      h += '<div class="cal-wchips" style="margin-top:6px"><span class="cal-chip rt">매일 루틴 ' + CAL_ROUTINES.length + '개 · 07:31 ~ 21:00</span></div>';
+      return h + '</div>';
+    }
+    var items = [];
+    CAL_ROUTINES.forEach(function(r){ items.push({ t:r.t, title:r.title, kind:r.kind, rt:true }); });
+    evs.forEach(function(e){ items.push({ t:e.t || '', title:e.title, kind:e.kind, rt:false }); });
+    items.sort(function(a, b){
+      var at = a.t || '00:00', bt = b.t || '00:00';
+      if (at !== bt) return at < bt ? -1 : 1;
+      if (a.rt === b.rt) return 0;
+      return a.rt ? 1 : -1;
+    });
+    h += items.map(function(it){
+      return '<div class="cal-row' + (it.rt ? ' rt' : '') + '"><span class="ct">' + (it.t || '종일') + '</span>' +
+        '<span class="ce">' + KIND_META[it.kind].emoji + '</span>' +
+        '<span class="cti">' + esc(it.title) + (it.rt ? ' <em>매일</em>' : '') + '</span></div>';
+    }).join('');
+    return h + '</div>';
+  }
+  function calWeekRows(ws){
+    var h = '<div class="cal-agenda"><div class="cal-ah"><b>이번 주 일정</b>' +
+      '<span style="margin-left:auto;font-size:8px;color:var(--muted);font-weight:700">날짜를 누르면 일간으로</span></div>';
+    for (var i = 0; i < 7; i++){
+      var dt = calAdd(ws, i), ds = calDstr(dt), evs = calEventsOf(ds);
+      h += '<div class="cal-wrow" data-d="' + ds + '">' +
+        '<span class="cal-wd2' + (ds === calSel ? ' sel' : '') + '">' + (dt.getMonth() + 1) + '/' + dt.getDate() + ' ' + CAL_WD[dt.getDay()] +
+        '<span>' + (ds === calToday() ? '오늘' : (evs.length ? KIND_META[evs[0].kind].label : '&nbsp;')) + '</span></span>' +
+        '<span class="cal-wchips"><span class="cal-chip rt">루틴 ' + CAL_ROUTINES.length + '</span>' +
+        evs.map(function(e){
+          return '<span class="cal-chip"><b>' + (e.t || '종일') + '</b>' + esc(e.title) + '</span>';
+        }).join('') + '</span></div>';
+    }
+    return h + '</div>';
+  }
+  function renderCal(){
+    var body = document.getElementById('calBody');
+    if (!body) return;
+    var segs = document.querySelectorAll('#calSeg button');
+    for (var i = 0; i < segs.length; i++){
+      var on = segs[i].getAttribute('data-view') === calView;
+      segs[i].classList.toggle('on', on);
+      segs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var title = document.getElementById('calTitle');
+    var sel = calParse(calSel), html = '';
+    if (calView === 'month'){
+      title.textContent = calCursor.getFullYear() + '년 ' + (calCursor.getMonth() + 1) + '월';
+      html = calMonthGrid() + calAgenda(calSel, false);
+    } else if (calView === 'week'){
+      var ws = calWeekStart(calSel), we = calAdd(ws, 6);
+      title.textContent = (ws.getMonth() + 1) + '월 ' + ws.getDate() + '일 ~ ' + (we.getMonth() + 1) + '월 ' + we.getDate() + '일';
+      html = calWeekStrip(ws) + calWeekRows(ws);
+    } else {
+      title.textContent = (sel.getMonth() + 1) + '월 ' + sel.getDate() + '일 (' + CAL_WD[sel.getDay()] + ')';
+      html = calWeekStrip(calWeekStart(calSel)) + calAgenda(calSel, true);
+    }
+    body.innerHTML = html;
+  }
+  function calShift(n){
+    if (calView === 'month'){
+      var m = new Date(calCursor.getFullYear(), calCursor.getMonth() + n, 1);
+      calCursor = m;
+      var day = Math.min(calParse(calSel).getDate(), new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate());
+      calSel = calDstr(new Date(m.getFullYear(), m.getMonth(), day));
+    } else if (calView === 'week'){
+      calSel = calDstr(calAdd(calParse(calSel), n * 7));
+      calCursor = calParse(calSel.slice(0, 7) + '-01');
+    } else {
+      calSel = calDstr(calAdd(calParse(calSel), n));
+      calCursor = calParse(calSel.slice(0, 7) + '-01');
+    }
+    calSave(); renderCal();
+  }
+  document.getElementById('calPrev').addEventListener('click', function(){ calShift(-1); });
+  document.getElementById('calNext').addEventListener('click', function(){ calShift(1); });
+  document.getElementById('calToday').addEventListener('click', function(){
+    calSel = calToday();
+    calCursor = calParse(calSel.slice(0, 7) + '-01');
+    calSave(); renderCal();
+  });
+  document.querySelectorAll('#calSeg button').forEach(function(b){
+    b.addEventListener('click', function(){
+      calView = b.getAttribute('data-view');
+      if (calView === 'month') calCursor = calParse(calSel.slice(0, 7) + '-01');
+      calSave(); renderCal();
+      var card = document.getElementById('calCard');
+      if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block:'start', behavior:'smooth' });
+    });
+  });
+  document.getElementById('calBody').addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var toDay = t.closest('#calToDay');
+    if (toDay){ calSel = toDay.getAttribute('data-d'); calView = 'day'; calSave(); renderCal(); return; }
+    var cell = t.closest('[data-d]');
+    if (!cell) return;
+    calSel = cell.getAttribute('data-d');
+    if (cell.classList.contains('cal-wrow')) calView = 'day';
+    if (calSel.slice(0, 7) !== calDstr(calCursor).slice(0, 7)) calCursor = calParse(calSel.slice(0, 7) + '-01');
+    calSave(); renderCal();
+  });
+  renderCal();
+
   /* ── 톡방 ── */
-  var STORE_KEY = 'aong.talkroom.v2';
+  var STORE_KEY = 'aong.talkroom.v3';
+  var OLD_STORE_KEY = 'aong.talkroom.v2';
+  var WHO_KEY = 'aong.talkroom.who.v1';
   var SYNC_KEY = 'aong.talkroom.sync.v1';
   var talkList = document.getElementById('chatList');
   var msgForm = document.getElementById('msgForm');
   var msgInput = document.getElementById('msgInput');
 
+  var CAST = {
+    oli:   { name:'올이',  avatar:'🐤', tone:'t1', role:'총괄' },
+    nyang: { name:'냥이',  avatar:'🐱', tone:'t2', role:'키워드·뉴스' },
+    tokki: { name:'토깽',  avatar:'🐰', tone:'t3', role:'인스타·콘텐츠' },
+    hamji: { name:'햄찌',  avatar:'🐹', tone:'t4', role:'체험단·포인트' },
+    gangj: { name:'강쥐',  avatar:'🐶', tone:'t5', role:'가계·금융·가족' }
+  };
+
   function nowMinus(mins){ return Date.now() - mins * 60 * 1000; }
+  function nowHour(){ return new Date().getHours(); }
+  function dayPart(){ var h = nowHour(); return h < 11 ? '아침' : (h < 17 ? '오후' : (h < 21 ? '저녁' : '밤')); }
+  function ventLine(){
+    var h = nowHour();
+    if (h < 12) return '지금은 12시 전이라 12시 넘어서 5~10분 열어두면 딱이에요';
+    if (h <= 15) return '지금이 딱 환기 시간이에요 · 5~10분만 열어두세요';
+    if (h <= 18) return '환기하기 좋은 시간은 지났지만 짧게 5분이면 충분해요';
+    return '밤이라 지금보다는 낮 12~15시에 5~10분 하는 게 좋아요';
+  }
+  function fill(s){ return String(s).replace(/\{part\}/g, dayPart()).replace(/\{vent\}/g, ventLine()); }
 
   var seedMessages = [
-    { id:'m1', role:'pooya', name:'뽀야 · 총괄', avatar:'ㅇ', text:'아영님 비서실 톡방 열었어요! 오늘 08:00 캐러셀·뉴스, 10:00 신한 더모어 체크, 13:00 체험단 신청 대기 중이에요. 지시할 일 있으면 아래 태그 눌러서 남겨 주세요!', ts: nowMinus(62) },
-    { id:'m2', role:'pooya', name:'뽀야 · 체험단', avatar:'🎁', text:'@체험단 체험단 대기 23건 · 당첨 1건이에요. 코지박스 리뷰는 12/06 마감이라 이번 주에 챙길게요.', ts: nowMinus(48) },
-    { id:'m3', role:'pooya', name:'뽀야 · 콘텐츠', avatar:'🎨', text:'@콘텐츠 8시 캐러셀은 전날 인기 키워드로 노랑 v2로 만들고 있어요. 주제 바꾸고 싶으면 여기 남겨 주세요.', ts: nowMinus(33) }
+    { id:'s1', role:'bot', who:'oli', text:'아영님, 솜 오피스 톡방이 대화형으로 바뀌었어요. 오늘 아침 루틴 네 개는 끝났고 10시 더모어·13시 체험단만 남았어요. 인사나 수다도 편하게 걸어 주세요!', pickle:'뽀야, 솜 오피스 오늘 일정 전부랑 지금 바로 할 일 정리해줘.', ts: nowMinus(64) },
+    { id:'s2', role:'bot', who:'nyang', text:'저는 키워드·뉴스랑 솜이방 봐요. 뉴스가 궁금하면 "뉴스 3줄"이라고만 하셔도 돼요.', pickle:'뽀야, 오늘 쉬운 뉴스 3줄로 요약해줘.', ts: nowMinus(51) },
+    { id:'s3', role:'bot', who:'hamji', text:'저는 체험단이랑 포인트요! 오늘 출석체크로 +80원 챙겼고, 당첨 1건 · 신청 대기 15건이에요.', pickle:'뽀야, 오늘 체험단 당첨·발표 대기 현황 확인해줘.', ts: nowMinus(39) }
   ];
 
   function loadStore(){
     try {
-      var raw = localStorage.getItem(STORE_KEY);
+      var raw = localStorage.getItem(STORE_KEY) || localStorage.getItem(OLD_STORE_KEY);
       if (!raw) return null;
       var parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.messages) && parsed.messages.length) return parsed;
+      if (!parsed || !Array.isArray(parsed.messages)) return null;
+      var kept = parsed.messages.filter(function(m){ return m && (m.role === 'me' || m.who); });
+      if (kept.length) return { version:3, messages: kept };
     } catch(e){}
     return null;
   }
   function saveStore(){
     try {
-      localStorage.setItem(STORE_KEY, JSON.stringify({ version:1, updatedAt:new Date().toISOString(), messages: store.messages }));
+      localStorage.setItem(STORE_KEY, JSON.stringify({ version:3, updatedAt:new Date().toISOString(), messages: store.messages }));
     } catch(e){}
   }
-  var store = loadStore() || { version:1, updatedAt:new Date().toISOString(), messages: seedMessages.slice() };
+  var store = loadStore() || { version:3, messages: seedMessages.slice() };
+
+  var speaker = 'all';
+  try {
+    var whoSaved = localStorage.getItem(WHO_KEY);
+    if (whoSaved && (whoSaved === 'all' || CAST[whoSaved])) speaker = whoSaved;
+  } catch(e){}
 
   function timeLabel(ts){
     var d = new Date(ts);
@@ -2285,45 +2656,74 @@ Red Nose와 Lullaby Trust는 가벼운 천이라도 덮지 말라고 못 박고 
     });
     return safe.replace(/(@[\w가-힣]+)/g, '<span class="tag">$1</span>');
   }
+  function whoMeta(m){
+    if (m && m.who && CAST[m.who]) return CAST[m.who];
+    return CAST.oli;
+  }
+  function pickleBtn(label, text, dim){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pkl' + (dim ? ' dim' : '');
+    b.textContent = label;
+    b._copy = text;
+    b.setAttribute('aria-label', label);
+    return b;
+  }
+  function msgNode(m){
+    var isMe = (m.role === 'me');
+    var c = whoMeta(m);
+    var wrap = document.createElement('div');
+    wrap.className = 'msg' + (isMe ? ' me' : ' ' + c.tone);
+
+    var av = document.createElement('span');
+    av.className = 'avatar ' + (isMe ? 'me' : c.tone);
+    av.setAttribute('aria-hidden', 'true');
+    av.textContent = isMe ? '아' : c.avatar;
+
+    var bubWrap = document.createElement('div');
+    bubWrap.className = 'bub-wrap';
+
+    var meta = document.createElement('div');
+    meta.className = 'meta';
+    var nm = document.createElement('b');
+    nm.textContent = isMe ? '아영님' : (c.name + ' · ' + c.role);
+    var tm = document.createElement('span');
+    tm.textContent = timeLabel(m.ts || Date.now());
+    meta.appendChild(nm);
+    meta.appendChild(tm);
+
+    var bub = document.createElement('div');
+    bub.className = 'bubble';
+    bub.innerHTML = tagify(m.text);
+
+    bubWrap.appendChild(meta);
+    bubWrap.appendChild(bub);
+
+    var acts = document.createElement('div');
+    acts.className = 'msg-acts';
+    if (!isMe && m.pickle) acts.appendChild(pickleBtn('⧉ 복사해서 피클에 보내기', m.pickle, false));
+    if (isMe) acts.appendChild(pickleBtn('⧉ 복사', m.text, true));
+    if (acts.childNodes.length) bubWrap.appendChild(acts);
+
+    wrap.appendChild(av);
+    wrap.appendChild(bubWrap);
+    return wrap;
+  }
   function renderChat(scroll){
     talkList.innerHTML = '';
-    store.messages.forEach(function(m){
-      var isMe = (m.role === 'me');
-      var wrap = document.createElement('div');
-      wrap.className = 'msg' + (isMe ? ' me' : '') + (!isMe && m.tone ? ' ' + m.tone : '');
-
-      var av = document.createElement('span');
-      av.className = 'avatar ' + (isMe ? 'me' : (m.tone || 't1'));
-      av.setAttribute('aria-hidden', 'true');
-      av.textContent = isMe ? '아' : (m.avatar || '🐤');
-
-      var bubWrap = document.createElement('div');
-      bubWrap.className = 'bub-wrap';
-
-      var meta = document.createElement('div');
-      meta.className = 'meta';
-      var nm = document.createElement('b');
-      nm.textContent = isMe ? '아영님' : m.name;
-      var tm = document.createElement('span');
-      tm.textContent = timeLabel(m.ts);
-      meta.appendChild(nm); meta.appendChild(tm);
-
-      var bub = document.createElement('div');
-      bub.className = 'bubble';
-      bub.innerHTML = tagify(m.text);
-
-      bubWrap.appendChild(meta);
-      bubWrap.appendChild(bub);
-      wrap.appendChild(av);
-      wrap.appendChild(bubWrap);
-      talkList.appendChild(wrap);
-    });
-    if (scroll !== false){ window.setTimeout(scrollChatBottom, 40); }
+    store.messages.forEach(function(m){ talkList.appendChild(msgNode(m)); });
+    if (scroll !== false) window.setTimeout(scrollChatBottom, 40);
   }
   function scrollChatBottom(){
     var box = document.querySelector('.chatbox');
     if (!box) return;
     var rect = box.getBoundingClientRect();
+    var inputRect = document.querySelector('.inputbar');
+    if (inputRect){
+      var need = inputRect.getBoundingClientRect().bottom - (window.innerHeight - 8);
+      if (need > 0) window.scrollBy({ top: need, behavior:'smooth' });
+      return;
+    }
     if (rect.bottom > window.innerHeight - 70){
       window.scrollTo({ top: window.pageYOffset + rect.bottom - window.innerHeight + 90, behavior: 'smooth' });
     }
@@ -2349,30 +2749,335 @@ Red Nose와 Lullaby Trust는 가벼운 천이라도 덮지 말라고 못 박고 
     } else { fallback(); }
   }
 
-  msgForm.addEventListener('submit', function(e){
-    e.preventDefault();
-    var text = msgInput.value.trim();
-    if (!text) return;
-    store.messages.push({
-      id: 'u' + Date.now(),
-      role: 'me',
-      name: '아영님',
-      text: text,
-      ts: Date.now()
+  /* 말투·대화 내용 ─────────────────────────────── */
+  var SOCIAL = {
+    hello: {
+      oli:   '안녕하세요, 아영님. 총괄 올이예요. {part}엔 좀 앉아 계셨어요? 오늘 아침 루틴 네 개는 끝났고, 10시 더모어 카드랑 13시 체험단 신청만 남았어요.',
+      nyang: '어, 오셨네요. 반가워요. 저는 키워드 표 정리하면서 창밖만 보고 있었냥. 오늘 올린 캐러셀 주제, 검색이 조금씩 붙고 있어요.',
+      tokki: '아영님 안녕하세요! 토깽이에요. 오늘 콘텐츠방은 아침부터 깡총깡총했어요. 캐러셀 7장 나왔는데 확인해 보셨어요?',
+      hamji: '안녕하세요! 햄찌예요. 오늘 09:30 출석체크로 +80원 볼주머니에 넣어뒀고, 13시 신청 준비도 끝났어요.',
+      gangj: '안녕하세요, 아영님. 강쥐예요. 오늘 10시 더모어 카드 갱신 안내가 있어서 그건 제가 챙겨둘게요.'
+    },
+    how: {
+      oli:   '저는 다섯 방 상태 정리하면서 아영님 오늘 흐름만 보고 있었어요. 급한 건 없어요. 아영님은 {part}에 좀 앉아 계세요.',
+      nyang: '저는 키워드랑 뉴스만 보고 있어요. 딱히 급한 건 없냥. 솜이는 지금 자는 중인가요?',
+      tokki: '저는 캐러셀 마무리하고 캡션 다듬는 중이에요! 아영님은요, 밥은 드셨어요?',
+      hamji: '저는 오늘 적립 내역 정리하고 있어요. +80원 챙겼고, 다음 회차에 못 받은 1원 배너도 볼게요.',
+      gangj: '저는 카드·세금 일정만 조용히 보고 있어요. 오늘은 10시 더모어 하나뿐이라 여유롭네요.'
+    },
+    tired: {
+      oli:   '육퇴하고 싶으신 날이죠. 오늘은 제가 순서를 줄여뒀어요. 캐러셀 7장은 완성돼서 업로드만 남았고, 체험단 신청은 13시에 제가 보고할게요. 지금 10분만 눈 붙이세요.',
+      nyang: '피곤한 게 당연해요. 아기 하루가 곧 야간 근무예요. 지금은 아무것도 안 하셔도 되냥, 제가 조용히 옆에 있을게요.',
+      tokki: '오늘 솜이랑 하루 보내느라 진짜 고생 많으셨어요. 콘텐츠는 제가 다 준비해뒀으니 오늘은 스토리 한 컷만 올리고 쉬어요!',
+      hamji: '아영님, 오늘 포인트는 제가 다 챙겼으니 손 놓으셔도 돼요. 지금 꼭 해야 하는 건 없어요.',
+      gangj: '많이 지치셨죠. 돈 걱정은 제가 보고 있을 테니 지금은 푹 쉬세요. 멍— 하고 계셔도 괜찮아요.'
+    },
+    thanks: {
+      oli:   '별말씀을요. 아영님이 편한 게 제일 중요해요. 다음에도 이렇게 말 걸어 주세요.',
+      nyang: '흐응, 그 정도는 당연한 거예요. …고맙다는 말, 나쁘지 않네요.',
+      tokki: '히히, 그렇게 말해주시면 더 열심히 할게요! 다음 캐러셀도 노랑 v2로 예쁘게 뽑아둘게요.',
+      hamji: '뿌듯해요! 앞으로도 2만 원 이하랑 향 강한 건 안 건드리고, 조건만 꼼꼼히 챙길게요.',
+      gangj: '당연하죠. 아영님 일 챙기는 게 제 일이니까요. 오늘도 수고 많으셨어요.'
+    },
+    joke: {
+      oli:   '제가 아는 오리 농담은 하나예요. "오리가 소방관이 되면?" … "꽥꽥이 아니라 꽥-화요." …죄송해요, 준비한 게 이거 하나라서요.',
+      nyang: '고양이 농담은 잘 안 해요. …"냥"은 원래 웃음 소리니까, 지금 웃으신 걸로 칠게요.',
+      tokki: '토끼가 제일 무서워하는 말은요, "당근 빼기"래요! …아, 깡총. 안 웃으셨어요?',
+      hamji: '햄스터가 좋아하는 숫자는 "볼주머니에 하나 더"래요. …네, 알뜰해서 죄송해요.',
+      gangj: '강아지는 산책만 해도 기분이 좋아져요. 12~15시에 창문 열고 5분 서 있어도 기분 전환 돼요. 멍!'
+    },
+    food: {
+      oli:   '점심은 간단하게라도 챙기세요. 솜이 낮잠 시간에 맞추면 15분은 벌 수 있어요. 뭐 드실지 정해주시면 메뉴 고르는 것도 도와드릴게요.',
+      nyang: '밥 먼저 드세요. 저는 생선이랑 닭가슴살 쪽이 좋아요. 냥.',
+      tokki: '먹으면서 스토리 소재 생각하면 일석이조예요! 오늘은 국물 있는 게 어떠세요?',
+      hamji: '집에 있는 재료로 간단히 드세요. 배달비 아끼면 그게 포인트예요!',
+      gangj: '식사 거르면 오후가 힘들어져요. 냉장고에 뭐 있는지 알려주시면 간단한 메뉴 골라드릴게요.'
+    },
+    bye: {
+      oli:   '오늘도 고생 많으셨어요. 잠깐이라도 깊게 주무세요. 내일 아침 브리핑은 7시 31분에 준비해 둘게요.',
+      nyang: '잘 자요. 내일 키워드는 제가 미리 봐둘게냥.',
+      tokki: '푹 쉬세요! 내일 캐러셀도 맡겨주세요, 깡총!',
+      hamji: '잘 자요 아영님. 포인트는 내일 09:30에 다시 챙길게요.',
+      gangj: '편히 쉬세요. 급한 알림은 제가 막아둘게요.'
+    },
+    self: {
+      oli:   '저는 다섯 마리의 총괄 올이예요. 냥이는 키워드·뉴스, 토깽은 인스타·콘텐츠, 햄찌는 체험단·포인트, 강쥐는 가계·금융을 봐요. 인사나 수다도 좋고, 궁금한 걸 물어봐도 돼요. 실제로 처리해야 하는 일은 답변 아래 "복사해서 피클에 보내기"로 넘기면 한 번에 돼요.',
+      nyang: '냥이예요. 키워드·뉴스, 그리고 솜이방을 봐요. 숫자로 말하는 편이라 정확하게 알려드릴게요.',
+      tokki: '토깽이에요! 인스타 캐러셀·릴스·블로그 콘텐츠를 만들어요. 주제 아이디어도 많이 갖고 있어요!',
+      hamji: '햄찌예요. 체험단 신청이랑 포인트 적립을 챙겨요. 마감이랑 조건은 제가 제일 꼼꼼해요.',
+      gangj: '강쥐예요. 가계·금융·세금, 그리고 가족 일정까지 봐요. 금액은 가려서 말할게요.'
+    },
+    fallback: {
+      oli:   '말씀은 잘 들었는데 제가 딱 짚어 답하기엔 애매했어요. 오늘 일정·환기·체험단·포인트·가계 중 하나면 바로 답해드릴 수 있어요. 실제로 처리해야 하는 일이면 아래 "피클에 보내기"로 넘겨주세요.',
+      nyang: '음, 그건 제 표에는 없냥. 일정이나 뉴스 쪽이면 다시 물어봐 주세요.',
+      tokki: '오, 그 얘기 재밌어요! 근데 제가 아는 건 콘텐츠 쪽이라… 캐러셀이나 업로드 얘기면 바로 답할 수 있어요!',
+      hamji: '그건 제 볼주머니에 없는 정보예요. 체험단·포인트면 자신 있어요!',
+      gangj: '그건 제가 잘 모르겠어요. 돈이나 일정 쪽이면 바로 알려드릴게요.'
+    }
+  };
+
+  var TOPIC = {
+    weather: {
+      owner:'oli', label:'날씨·환기',
+      hint:'지금 7°C 맑음에 낮 최고 12°C, 환기는 낮 12~15시에 5~10분이 좋대요.',
+      text:'오늘 날씨는 지금 7°C 맑음, 낮 최고 12°C, 습도 89%, 자외선은 낮음(2)이에요. {vent}. 미세먼지 측정소가 점검 중이라 값이 안 들어와서 실외는 짧게 하시는 게 좋고요. 나가실 땐 얇은 옷 여러 겹에 담요는 가슴까지만 — 오늘 아침 캐러셀 주제와 같은 이유예요.'
+    },
+    plan: {
+      owner:'oli', label:'오늘 일정',
+      hint:'오늘은 10:00 더모어 카드, 13:00 체험단 신청만 남았어요.',
+      text:'오늘 남은 건 두 개예요.\n① 10:00 신한 더모어 카드 갱신 안내\n② 13:00 체험단 신청\n이미 끝난 건 아침 브리핑·캐러셀·뉴스·출석체크(+80원)예요. 그 사이에 12~15시에 환기 5~10분만 넣으시면 오늘은 다 챙긴 거예요.'
+    },
+    news: {
+      owner:'nyang', label:'뉴스',
+      hint:'11/30 뉴스 12가지 중 코스피 급등과 주담대 6.5%가 제일 중요해요.',
+      text:'11/30 뉴스 12가지 중에 세 줄만 뽑았어요.\n① 코스피 6.21% 급등(5,221.17)에 매수 사이드카까지\n② 주택담보대출 최고 금리 6.5% 돌파\n③ 엔화 100엔=829원대로 19년 만에 최저\n아영님 살림엔 이렇게 걸려요 — 대출 조건은 꼼꼼히, 일본 직구는 지금이 조금 유리해요. 나머지 9개는 일정 탭 뉴스 카드에서 펼쳐 볼 수 있어요.'
+    },
+    content: {
+      owner:'tokki', label:'인스타 콘텐츠',
+      hint:'오늘 캐러셀 7장이 완성돼 있어서 업로드만 남았어요.',
+      text:'오늘 아침 캐러셀은 「추운 겨울 유모차, 담요로 푹 덮으셨나요?」 7장이에요. 표지 + 5장 + 마무리 체크리스트 구성이고 캡션 19줄까지 붙여뒀어요. 다음 주제 후보는 ① 아기 바라클라바·넥워머 안전 기준 ② 생후 3개월 미만 38도 발열 대응 ③ 산후 우울감·육아친구 연결 — 저는 1번이 제일 빨리 반응 올 거라고 봐요!'
+    },
+    baby: {
+      owner:'nyang', label:'솜이·육아',
+      hint:'오늘 생후 89일이고 12/12(토)가 백일이에요.',
+      text:'솜이는 오늘 생후 89일이고, 12/12(토)가 백일이에요. 요즘 목 가누는 힘이 붙어서 한쪽으로 다리 돌리는 동작이 보이면 뒤집기 준비 단계예요. 밤중 수유 한두 번은 아직 정상이고요. 백일 촬영은 12/22 10시로만 잡혀 있어서 12/12 당일 일정은 따로 챙겨야 해요. 뭐가 제일 궁금하세요?'
+    },
+    prize: {
+      owner:'hamji', label:'체험단·당첨',
+      hint:'당첨 1건, 신청 대기 15건, 진행 2건이에요.',
+      text:'오늘 당첨 소식은 1건이에요 — 떡함지 쑥인절미 체험단이고, 원고 1,556자 임시저장에 사진 20장 조건까지 확인했어요(12/15 마감). 집계는 대기 15 · 진행 2 · 완료 65이고, 발표 대기 중인 건 마켓비 2종·유모차엉뜨·베이비워터 끄링물·ROOMETHOD·토리나예요.'
+    },
+    apply: {
+      owner:'hamji', label:'체험단 신청',
+      hint:'오늘 13:00 신청이고, 2만 원 이하 3종은 후보로만 올려뒀어요.',
+      text:'오늘 13:00 체험단 신청은 제가 준비해뒀어요. 지금 집계는 대기 15 · 진행 2 · 완료 65이고요. 2만 원 이하 3종(미니 가습기·네일트리머·틈새브러쉬)은 자동 신청 안 하고 후보로만 올리고, 향 강한 품목·자잘한 소품은 빼요. 인스타 필수가 붙은 구강세정기는 예외 허용 여부를 먼저 여쭐게요. 무신사는 Cloudflare 차단이 6일째라 0건이에요.'
+    },
+    review: {
+      owner:'hamji', label:'리뷰',
+      hint:'떡함지 원고 1,556자 임시저장, 코지박스는 12/06 마감이에요.',
+      text:'리뷰는 이렇게 챙기고 있어요. 떡함지는 블로그 원고 1,556자 임시저장에 사진 20장까지 확인했고 12/15 마감이에요. 코지박스는 12/06 마감이라 12/05에 한 번 더 볼게요. 구매확정·리뷰로 바로 적립되는 건이 4일째 대기 중이라, 포토리뷰로 챙길지 물어보고 있어요.'
+    },
+    point: {
+      owner:'hamji', label:'포인트',
+      hint:'오늘 출석체크는 +80원 적립 완료예요.',
+      text:'오늘 적립은 +80원이에요. 새 클릭 미션 5건에서 +75원, 보험·신차 위젯에서 +5원 더 챙겼어요. 총 잔액은 공개 페이지라 가려서 볼게요. 아직 못 받은 1원 배너 10곳은 다음 회차에 마저 처리할게요.'
+    },
+    money: {
+      owner:'gangj', label:'가계·금융',
+      hint:'오늘 10시 더모어 카드 갱신만 챙기면 돼요. 금액은 가려서 볼게요.',
+      text:'오늘은 10:00 신한 더모어 카드 갱신 안내예요. 유효기간이 12월에 끝나서 미루면 자동이체가 멈출 수 있어요. 1544-7000이나 신한 SOL 앱에서 신청하면 돼요. 다음은 12/07 홈택스 월세 경정청구 재확인, 12/10 KB카드 캐시백, 12/21 브랜드커넥트 정산이에요. 금액은 공개 페이지라 가려서 볼게요.'
+    },
+    family: {
+      owner:'gangj', label:'가족 일정',
+      hint:'12/12(토) 솜이 백일만 캘린더에 아직 없어요.',
+      text:'가족 쪽은 12/12(토) 솜이 백일이 아직 캘린더에 없어요. 백일 촬영은 12/22 10시로만 등록돼 있고요. 정목님은 오늘 소방학교 9~13시에 수영 10시예요. 부모님 결혼기념일은 타임트리 12/20, 구글 12/19로 하루 차이가 나서 확인이 필요해요. 12/12 일정은 제가 잡아둘까요?'
+    }
+  };
+
+  var PICKLE = {
+    hello:'뽀야, 오늘 남은 일정이랑 지금 챙길 것 알려줘.',
+    how:'뽀야, 오늘 남은 일정이랑 지금 챙길 것 알려줘.',
+    baby:'뽀야, 솜이 생후 며칠인지랑 백일 준비할 것 정리해줘.',
+    tired:'뽀야, 오늘 남은 일 중에 꼭 해야 하는 것만 추려서 알려줘. 나 좀 쉬게.',
+    thanks:'뽀야, 오늘 챙긴 것 한 줄로 정리해줘.',
+    joke:'뽀야, 오늘 웃긴 일 있었어?',
+    food:'뽀야, 냉장고 보고 간단히 먹을 메뉴 추천해줘.',
+    bye:'뽀야, 오늘 하루 마무리 체크리스트 만들어줘.',
+    self:'뽀야, 너가 나한테 뭘 도와줄 수 있는지 정리해줘.',
+    fallback:'뽀야, 이 얘기 좀 더 자세히 알려줘.',
+    weather:'뽀야, 지금 솜이랑 환기해도 될까? 창문 열 시간이랑 주의할 점 알려줘.',
+    plan:'뽀야, 솜 오피스 오늘 일정 전부랑 지금 바로 할 일 정리해줘.',
+    news:'뽀야, 오늘 쉬운 뉴스 3줄로 다시 요약해줘.',
+    content:'뽀야, 오늘 캐러셀 업로드 문구랑 해시태그 다시 보여줘.',
+    prize:'뽀야, 오늘 체험단 당첨·발표 대기 현황 확인해줘.',
+    apply:'뽀야, 오늘 13시 체험단 신청할 때 2만 원 이하 후보랑 인스타 필수 건 정리해서 알려줘.',
+    review:'뽀야, 떡함지·코지박스 리뷰 마감이랑 원고 상태 확인해줘.',
+    point:'뽀야, 오늘 포인트 적립 내역이랑 못 받은 미션 확인해줘.',
+    money:'뽀야, 이번 주 카드·세금·정산 일정 정리해서 알려줘.',
+    family:'뽀야, 12/12 솜이 백일 일정 잡아주고 준비물 정리해줘.'
+  };
+
+  var INTENT_RULES = [
+    { key:'weather', kw:['날씨','환기','추워','추운','더워','미세먼지','외출','기온','습도','창문'] },
+    { key:'baby', kw:['솜이','육아','수유','분유','낮잠','기저귀','이유식','백일','예방접종','접종','뒤집','발달','밤중'] },
+    { key:'prize', kw:['당첨','응모','발표 대기'] },
+    { key:'review', kw:['리뷰','후기','발행','원고','포토리뷰'] },
+    { key:'apply', kw:['체험단','신청','챙겨'] },
+    { key:'point', kw:['포인트','적립','출석'] },
+    { key:'content', kw:['캐러셀','인스타','릴스','블로그','업로드','콘텐츠','캡션','해시태그','피드','문구'] },
+    { key:'money', kw:['돈','카드','세금','환급','중도금','정산','가계','더모어','월세','보험','적금','대출'] },
+    { key:'news', kw:['뉴스','코스피','주식','증시','환율','경제'] },
+    { key:'family', kw:['남편','정목','부모님','아빠','엄마','가족','결혼기념일','소방'] },
+    { key:'tired', kw:['피곤','졸려','힘들','지쳐','지친','육퇴','쉬고 싶','쉬고싶','번아웃','우울','힘드'] },
+    { key:'thanks', kw:['고마','감사','최고','짱','사랑','땡큐','고맙'] },
+    { key:'joke', kw:['농담','웃겨','웃긴','개그','유머','심심','재밌','재미'] },
+    { key:'food', kw:['밥','점심','저녁','배고','커피','간식','메뉴','먹을'] },
+    { key:'plan', kw:['일정','뭐 해야','뭐해야','할 일','할일','스케줄','계획','남은'] },
+    { key:'self', kw:['너 누구','누구야','뭐 할 수','뭘 할 수','사용법','어떻게','도움','기능','너희'] },
+    { key:'hello', kw:['안녕','하이','하잉','ㅎㅇ','반가','굿모닝','좋은 아침','안뇽'] },
+    { key:'how', kw:['잘 지내','뭐해','뭐 하고','보고 싶','생각나'] },
+    { key:'bye', kw:['잘 자','잘자','굿나잇','굿밤','이따 봐','이따봐','수고했','고생했'] }
+  ];
+
+  function detectIntent(text){
+    var t = String(text).toLowerCase();
+    var best = '', bestScore = 0;
+    INTENT_RULES.forEach(function(r){
+      var sc = 0;
+      r.kw.forEach(function(k){
+        if (t.indexOf(k) !== -1) sc += (k.length > 1 ? 2 : 1);
+      });
+      if (sc > bestScore){ bestScore = sc; best = r.key; }
+    });
+    return best || 'fallback';
+  }
+  function deflect(who, t){
+    var owner = CAST[t.owner].name;
+    var OWN = { '올이':'올이예요', '냥이':'냥이예요', '토깽':'토깽이에요', '햄찌':'햄찌예요', '강쥐':'강쥐예요' };
+    var oe = OWN[owner] || (owner + '예요');
+    if (who === 'nyang') return t.label + ' 담당은 ' + oe + '. 제가 아는 숫자만 말하면 — ' + t.hint;
+    if (who === 'tokki') return t.label + ' 담당은 ' + owner + '가 제일 잘 알아요! 제가 옆에서 들은 건 — ' + t.hint;
+    if (who === 'hamji') return t.label + ' 담당은 ' + oe + '. 제 볼주머니에 있는 만큼만 말하면 — ' + t.hint;
+    if (who === 'gangj') return t.label + ' 담당은 ' + oe + '. 제가 기억하는 건 — ' + t.hint;
+    return t.label + ' 담당은 ' + oe + '. 총괄로 한 줄만 정리하면 — ' + t.hint + '\n자세한 건 ' + owner + '한테 물어봐 주세요.';
+  }
+
+  var CHEER_TURN = 0;
+  var CHEER = {
+    nyang:'저도 옆에 있을게요.',
+    tokki:'저도 힘낼게요!',
+    hamji:'오늘 챙길 건 제가 다 챙겨뒀어요.',
+    gangj:'제가 보고 있을게요. 푹 쉬세요.'
+  };
+
+  function buildReplies(who, text){
+    var it = detectIntent(text);
+    var target = (who === 'all') ? '' : who;
+    var out = [];
+
+    if (TOPIC[it]){
+      var t = TOPIC[it];
+      if (!target || target === t.owner){
+        out.push({ who: t.owner, text: fill(t.text), pickle: PICKLE[it] });
+      } else {
+        out.push({ who: target, text: deflect(target, t), pickle: PICKLE[it] });
+      }
+      return out;
+    }
+
+    var social = SOCIAL[it] || SOCIAL.fallback;
+    var main = target || 'oli';
+    out.push({ who: main, text: fill(social[main] || social.oli), pickle: PICKLE[it] || PICKLE.fallback });
+
+    if (!target && (it === 'tired' || it === 'thanks')){
+      var cheers = ['nyang','tokki','hamji','gangj'];
+      var c = cheers[CHEER_TURN % cheers.length];
+      CHEER_TURN += 1;
+      out.push({ who: c, text: CHEER[c], pickle: PICKLE[it] });
+    }
+    return out;
+  }
+
+  function resolveWho(text){
+    var t = String(text);
+    if (/@(전체)/.test(t)) return 'all';
+    if (/@(냥이|키워드|뉴스)/.test(t)) return 'nyang';
+    if (/@(토깽|콘텐츠|인스타)/.test(t)) return 'tokki';
+    if (/@(햄찌|체험단|포인트)/.test(t)) return 'hamji';
+    if (/@(강쥐|가계|금융)/.test(t)) return 'gangj';
+    if (/@(올이|총괄|뽀야)/.test(t)) return 'oli';
+    return speaker;
+  }
+  function setSpeaker(w){
+    speaker = w;
+    try { localStorage.setItem(WHO_KEY, w); } catch(e){}
+    document.querySelectorAll('#talkWho .mchip').forEach(function(b){
+      var on = b.getAttribute('data-who') === w;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('#talkWho .mchip').forEach(function(b){
+    b.addEventListener('click', function(){
+      setSpeaker(b.getAttribute('data-who'));
+      msgInput.focus();
+    });
+  });
+  setSpeaker(speaker);
+
+  function typingNode(who){
+    var c = CAST[who] || CAST.oli;
+    var wrap = document.createElement('div');
+    wrap.className = 'msg typing ' + c.tone;
+    wrap.id = 'typingMsg';
+    var av = document.createElement('span');
+    av.className = 'avatar ' + c.tone;
+    av.setAttribute('aria-hidden', 'true');
+    av.textContent = c.avatar;
+    var bw = document.createElement('div');
+    bw.className = 'bub-wrap';
+    var meta = document.createElement('div');
+    meta.className = 'meta';
+    var nm = document.createElement('b');
+    nm.textContent = c.name + ' · ' + c.role;
+    meta.appendChild(nm);
+    var bub = document.createElement('div');
+    bub.className = 'bubble typing';
+    bub.innerHTML = '<i></i><i></i><i></i>';
+    bub.setAttribute('aria-label', c.name + ' 답변 준비 중');
+    bw.appendChild(meta);
+    bw.appendChild(bub);
+    wrap.appendChild(av);
+    wrap.appendChild(bw);
+    return wrap;
+  }
+  function clearTyping(){
+    var t = document.getElementById('typingMsg');
+    if (t && t.parentNode) t.parentNode.removeChild(t);
+  }
+  function pushBot(replies){
+    replies.forEach(function(r){
+      var c = CAST[r.who] || CAST.oli;
+      store.messages.push({
+        id: 'b' + Date.now() + Math.floor(Math.random() * 900 + 100),
+        role: 'bot',
+        who: r.who,
+        name: c.name + ' · ' + c.role,
+        text: r.text,
+        pickle: r.pickle || '',
+        ts: Date.now()
+      });
     });
     saveStore();
     renderChat();
+  }
+  function sendMessage(text){
+    var t = String(text || '').trim();
+    if (!t) return;
+    var who = resolveWho(t);
+    store.messages.push({ id:'u' + Date.now(), role:'me', name:'아영님', text:t, ts: Date.now() });
     msgInput.value = '';
-    copyText(text);
-    toast('메시지를 복사했어요 · 뽀야에게 전달하면 바로 반영돼요');
+    saveStore();
+    renderChat();
+    clearTyping();
+    var replies = buildReplies(who, t);
+    var typingWho = (who === 'all') ? (replies[0] && replies[0].who) : who;
+    talkList.appendChild(typingNode(typingWho || 'oli'));
+    scrollChatBottom();
+    window.setTimeout(function(){
+      clearTyping();
+      pushBot(replies);
+    }, 520 + Math.round(Math.random() * 420));
+  }
+
+  msgForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    sendMessage(msgInput.value);
   });
 
   document.querySelectorAll('#quickTags .qt').forEach(function(b){
     b.addEventListener('click', function(){
-      var tag = b.dataset.tag;
-      var cur = msgInput.value;
-      msgInput.value = (cur.indexOf(tag) === -1) ? (tag + ' ' + cur).replace(/\s+$/, '') : cur;
-      msgInput.focus();
+      sendMessage(b.getAttribute('data-say'));
     });
   });
 
