@@ -490,14 +490,48 @@
   .s-ok{background:var(--accent-soft);color:var(--accent-dark);}
   .s-today{background:var(--today-soft);color:var(--today-text);}
   .s-wait{background:var(--sand);color:var(--sand-deep);}
+  .s-done{background:var(--lemon);color:var(--accent-dark);box-shadow:inset 0 0 0 1px var(--lemon-deep);}
   .chev{flex:none;width:12px;font-size:10px;color:var(--muted);text-align:center;transition:transform .25s ease;}
   .task.open .chev{transform:rotate(180deg);}
-  .task-body{max-height:0;overflow:hidden;transition:max-height .3s ease;}
-  .task.open .task-body{max-height:320px;}
-  .task-detail{padding:0 13px 13px 54px;display:flex;flex-direction:column;gap:7px;}
+  .task-body{max-height:0;overflow:hidden;transition:max-height .32s ease;}
+  .task.open .task-body{max-height:none;}
+  .task-detail{padding:0 13px 13px;display:flex;flex-direction:column;gap:7px;}
   .task-detail .row{display:grid;grid-template-columns:46px 1fr;gap:8px;font-size:11.5px;line-height:1.5;letter-spacing:-.2px;}
   .task-detail dt{color:var(--muted);font-weight:600;}
   .task-detail dd{margin:0;color:var(--text);}
+
+  /* ── 카드 상세 · 실제 브리핑 내용 ── */
+  .brief{border-top:1px dashed var(--line);margin-top:2px;padding-top:10px;display:flex;flex-direction:column;gap:8px;}
+  .brief-h{display:flex;align-items:center;gap:5px;margin:0;font-size:10px;font-weight:800;letter-spacing:.4px;color:var(--accent-dark);}
+  .brief-h::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none;}
+  .bx{background:var(--accent-soft);border-radius:12px;padding:9px 10px;font-size:11.5px;line-height:1.62;letter-spacing:-.2px;color:var(--text);}
+  .bx.sand{background:var(--sand);}
+  .bx b{color:var(--accent-dark);}
+  .kvs{display:flex;flex-direction:column;gap:5px;}
+  .kvs .k{display:grid;grid-template-columns:46px 1fr;gap:7px;font-size:11.5px;line-height:1.55;letter-spacing:-.2px;}
+  .kvs .k>span:first-child{color:var(--muted);font-weight:700;font-size:10.5px;padding-top:1px;}
+  .chips{display:flex;flex-wrap:wrap;gap:4px;}
+  .chips span{font-size:10px;font-weight:700;padding:3px 7px;border-radius:999px;background:var(--sand);color:var(--accent-dark);letter-spacing:-.1px;}
+  .subs{display:flex;flex-direction:column;gap:5px;}
+  .sub{background:var(--sand);border-radius:11px;overflow:hidden;transition:background-color .4s ease;}
+  .sub>summary{display:flex;align-items:center;gap:7px;padding:8px 9px;font-size:11.5px;font-weight:700;line-height:1.42;letter-spacing:-.2px;cursor:pointer;list-style:none;}
+  .sub>summary::-webkit-details-marker{display:none;}
+  .sub>summary .n{flex:none;width:18px;height:18px;border-radius:6px;background:var(--card);display:grid;place-items:center;font-size:9.5px;font-weight:800;color:var(--accent-dark);}
+  .sub>summary .t{flex:1;min-width:0;}
+  .sub>summary .ar{flex:none;font-size:8.5px;color:var(--muted);transition:transform .2s;}
+  .sub[open]>summary .ar{transform:rotate(180deg);}
+  .sub .sb{padding:0 10px 9px 34px;font-size:11px;line-height:1.62;letter-spacing:-.2px;color:var(--text);}
+  .sub .sb .term{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);color:var(--muted);font-size:10.5px;line-height:1.55;}
+  .capbox{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .capbox pre{margin:0;max-height:180px;overflow:auto;padding:9px 10px;font-family:inherit;font-size:11px;line-height:1.62;white-space:pre-wrap;word-break:break-word;color:var(--text);letter-spacing:-.2px;}
+  .copybar{display:flex;align-items:center;gap:6px;padding:7px 9px;border-top:1px solid var(--line);background:var(--sand);}
+  .copybar span{font-size:10px;color:var(--muted);font-weight:700;}
+  .copybar button{margin-left:auto;font-size:10.5px;font-weight:800;padding:5px 10px;border-radius:8px;background:var(--accent);color:var(--pill-active-text);box-shadow:var(--shadow-soft);letter-spacing:-.2px;}
+  .copybar button:active{transform:scale(.96);}
+  .sl{display:flex;flex-direction:column;gap:5px;}
+  .sl .s{display:grid;grid-template-columns:22px 1fr;gap:6px;font-size:11.5px;line-height:1.55;letter-spacing:-.2px;}
+  .sl .s i{font-style:normal;font-size:9.5px;font-weight:800;color:var(--accent-dark);padding-top:2px;letter-spacing:0;}
+  .note-l{margin:0;font-size:10.5px;color:var(--muted);line-height:1.58;letter-spacing:-.1px;}
   .task.hb{border-style:dashed;}
   .task.hb .task-emoji{background:var(--sand);}
   .empty-note{margin:10px 2px 0;font-size:11.5px;color:var(--muted);text-align:center;padding:14px;background:var(--card);border:1px dashed var(--line);border-radius:14px;}
@@ -1107,13 +1141,28 @@
       <article class="task" data-cat="content" data-id="1">
         <button class="task-head" type="button" aria-expanded="false">
           <span class="task-emoji" aria-hidden="true">☀️</span>
-          <span class="task-main"><span class="task-title">아침 브리핑</span><span class="task-time">매일 07:31</span></span>
-          <span class="task-state s-ok">정상</span><span class="chev" aria-hidden="true">▾</span>
+          <span class="task-main"><span class="task-title">아침 브리핑</span><span class="task-time">매일 07:31 · 오늘 완료</span></span>
+          <span class="task-state s-done">오늘 완료</span><span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="task-body"><dl class="task-detail">
-          <div class="row"><dt>시간</dt><dd>매일 07:31</dd></div>
+          <div class="row"><dt>시간</dt><dd>매일 07:31 · <b>오늘 07:31 완료</b></dd></div>
           <div class="row"><dt>기준</dt><dd>밤새 메일·타임트리·일정 전수 스캔</dd></div>
-          <div class="row"><dt>현재</dt><dd>오늘 07:31 브리핑 예정</dd></div>
+          <div class="row"><dt>현재</dt><dd>오늘 브리핑 전달 완료 · 아래가 오늘 보낸 내용이에요</dd></div>
+          <div class="brief">
+            <p class="brief-h">오늘(12/01) 보낸 브리핑</p>
+            <div class="kvs">
+              <div class="k"><span>날씨</span><span>☀️ 지금 7°C 맑음 · 낮 최고 <b>12°C</b> · 습도 89% · 자외선 낮음(2)</span></div>
+              <div class="k"><span>대기질</span><span>미세먼지·초미세먼지 측정소 점검중(값 미수신) — 오늘은 실외 짧게</span></div>
+              <div class="k"><span>환기</span><span>👶 낮 <b>12~15시</b>에 <b>5~10분</b> 짧게 — 기온 10~11°로 가장 포근하고 바람 약한 시간대</span></div>
+              <div class="k"><span>일정</span><span>정목님 소방학교 9~13시 · 수영 10시 · <b>코지박스 후기 이벤트 접수</b> / 오늘 10:00 더모어 카드 갱신</span></div>
+            </div>
+            <div class="bx">
+              <b>① 메일</b> — Gmail 새 사람 메일 0건, 네이버 메일은 광고·설문뿐. 보낸 메일 회신 대기는 <b>취소 요청 1건(4일째 무응답)</b> → 택배가 오면 뜯지 말고 반송.<br>
+              <b>② 쇼핑</b> — 구매확정 대기 2건: 분유 4캔(자동확정 <b>12/04</b>), 아기주방세제 외 3종(자동확정 <b>12/05</b>). 사진 주시면 포토리뷰로 포인트까지 챙겨요.<br>
+              <b>③ 캘린더</b> — <b>12/12(토) 솜이 백일</b>이 아직 캘린더에 없어요(백일촬영은 12/22 10시로만 등록). 부모님 결혼기념일은 타임트리 12/20 · 구글 12/19로 하루 차이.
+            </div>
+            <p class="note-l">Drive·노션은 최근 48시간 변동 없음. 금액과 동네 이름은 가려서 표시해요.</p>
+          </div>
         </dl></div>
       </article>
 
@@ -1121,12 +1170,49 @@
         <button class="task-head" type="button" aria-expanded="false">
           <span class="task-emoji" aria-hidden="true">🎨</span>
           <span class="task-main"><span class="task-title">트렌드 육아 캐러셀 제작</span><span class="task-time">매일 08:00 · 07:45 준비</span></span>
-          <span class="task-state s-ok">정상</span><span class="chev" aria-hidden="true">▾</span>
+          <span class="task-state s-done">오늘 완료</span><span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="task-body"><dl class="task-detail">
-          <div class="row"><dt>시간</dt><dd>매일 08:00 (07:45 준비 시작)</dd></div>
-          <div class="row"><dt>기준</dt><dd>전날 인기 육아 키워드 조사 → 노랑 v2 캐러셀·캡션 제작</dd></div>
-          <div class="row"><dt>현재</dt><dd>@hi.aong · 오늘 07:45 준비 대기</dd></div>
+          <div class="row"><dt>시간</dt><dd>매일 08:00 (07:45 준비) · <b>오늘 08:00 완료</b></dd></div>
+          <div class="row"><dt>기준</dt><dd>전날 인기 육아 키워드 조사 → 노랑 v2 캐러셀·캡션 제작 (@hi.aong)</dd></div>
+          <div class="row"><dt>결과</dt><dd>7장 완성·전달 완료 · 업로드는 아영님 손</dd></div>
+          <div class="brief">
+            <p class="brief-h">오늘 만든 캐러셀</p>
+            <div class="bx"><b>「추운 겨울 유모차, 담요로 푹 덮으셨나요?」</b><br>겨울 유모차·카시트 과열 주의 · 생후 89일 솜이 맞춤 · <b>7장</b> (표지 + 5 + 마무리 체크리스트)</div>
+            <p class="note-l"><b>어제(11/30) 인기 육아 키워드</b> — ① 겨울 유모차 외출·과열 주의(오늘 선택) ② 아기 바라클라바·넥워머 안전 기준 ③ 생후 3개월 미만 38도 발열 응급실 기준 ④ 산후 우울감·동네 육아친구 연결</p>
+            <div class="sl">
+              <div class="s"><i>표지</i><span>추운 겨울 유모차, 담요로 푹 덮으셨나요? — 바람 막으려다 오히려 위험한 이유 / 겨울 유모차·카시트 안전 기준</span></div>
+              <div class="s"><i>01</i><span><b>유모차를 천으로 덮어 두면 생기는 일</b> — 공기가 빠져나갈 틈이 없어 안이 온실처럼 더워지고, 천이 얼굴로 흘러내려도 아기는 스스로 치울 힘이 없어요</span></div>
+              <div class="s"><i>02</i><span><b>얇은 옷 여러 겹, 담요는 가슴까지만</b> — 두꺼운 한 벌보다 내복+얇은 상하의+겉옷, 실내에선 한 겹씩 벗기기, 얼굴 주변은 항상 열어 두기</span></div>
+              <div class="s"><i>03</i><span><b>카시트에선 패딩부터 벗겨요</b> — 패딩 입은 채 벨트를 매면 충격 순간 옷 속 공기가 눌려 벨트가 헐거워짐 · 외투 벗기고 벨트 먼저, 그 위에 담요</span></div>
+              <div class="s"><i>04</i><span><b>손발이 차다고 더 덮지 마세요</b> — 아기는 말초 혈액순환이 느려 손발이 찬 게 정상 · 목 뒤와 가슴을 만져 따뜻하고 땀이 없으면 충분</span></div>
+              <div class="s"><i>05</i><span><b>얼굴 가리는 천과 목 끈은 피해 주세요</b> — 바라클라바·넥워머·긴 모자 끈은 조이거나 걸릴 위험, 투명 방풍커버도 환기 틈·얼굴 보임 확인</span></div>
+              <div class="s"><i>끝</i><span><b>겨울 외출, 따뜻함만큼 통풍도 중요해요</b> — 체크 4개: 담요는 가슴까지 / 실내에선 겉옷 한 겹 / 카시트 벨트 먼저 / 10~15분마다 목 뒤·가슴 땀 확인</span></div>
+            </div>
+            <div class="capbox">
+              <pre id="capCarousel">생후 89일 솜이와 첫 겨울을 나고 있어요🤍
+
+요즘 아침에 유모차를 끌고 나가면 바람이 매서워서 저도 모르게 담요를 목까지 덮어 주게 되더라고요
+그러다 문득 이게 맞나 싶어서 유모차 과열 이야기를 다시 찾아봤어요
+
+천이나 방풍커버로 유모차를 통째로 덮으면 공기가 빠져나갈 틈이 없어서 안이 온실처럼 금세 더워져요
+Red Nose와 Lullaby Trust는 가벼운 천이라도 덮지 말라고 못 박고 있더라고요
+천이 얼굴로 흘러내려도 아기는 아직 스스로 치울 힘이 없으니까, 바람보다 통풍이 먼저라는 말이 와닿았어요
+
+카시트도 같은 이유예요. 미국소아과학회는 두꺼운 패딩 대신 얇은 옷 여러 겹을 입히고, 벨트를 채운 뒤에 담요를 덮으라고 해요
+
+✔️ 유모차는 덮지 않고, 햇빛은 썬캡과 그늘로만 가리기
+✔️ 얇은 옷 여러 겹에 담요는 가슴·어깨 선까지만, 얼굴은 늘 열어 두기
+✔️ 카시트는 패딩 벗기고 벨트 먼저, 목 뒤·가슴으로 체온 확인
+
+따뜻하게 해주고 싶은 마음은 똑같으니까, 겨울 외출 전에 한 번만 더 살펴봐 주세요🥹
+저장해두고 외출 전에 꺼내 보세요📌 육아 친구한테도 보내주세요🫶
+
+#겨울유모차 #아기겨울외출 #유모차과열 #카시트겨울 #아옹이네</pre>
+              <div class="copybar"><span>복붙용 캡션 · 19줄</span><button type="button" data-copy="capCarousel" data-label="캡션">캡션 복사</button></div>
+            </div>
+            <p class="note-l">이미지 7장은 <b>downloads/carousel_20261201/</b> 에 있어요 (slide_01_cover ~ slide_07).</p>
+          </div>
         </dl></div>
       </article>
 
@@ -1134,12 +1220,30 @@
         <button class="task-head" type="button" aria-expanded="false">
           <span class="task-emoji" aria-hidden="true">📰</span>
           <span class="task-main"><span class="task-title">초등학생 눈높이 쉬운 뉴스</span><span class="task-time">매일 08:00 · 07:50 준비</span></span>
-          <span class="task-state s-ok">정상</span><span class="chev" aria-hidden="true">▾</span>
+          <span class="task-state s-done">오늘 완료</span><span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="task-body"><dl class="task-detail">
-          <div class="row"><dt>시간</dt><dd>매일 08:00 (07:50 준비 시작)</dd></div>
+          <div class="row"><dt>시간</dt><dd>매일 08:00 (07:50 준비) · <b>오늘 08:00 완료</b></dd></div>
           <div class="row"><dt>기준</dt><dd>전날 주요 경제·시사 뉴스 10가지 이상 + 어려운 용어 풀이</dd></div>
-          <div class="row"><dt>현재</dt><dd>오늘 07:50 준비 대기</dd></div>
+          <div class="row"><dt>결과</dt><dd>11월 30일 뉴스 <b>12가지</b> 전달 완료 · 항목을 누르면 풀이가 펼쳐져요</dd></div>
+          <div class="brief">
+            <p class="brief-h">오늘 보낸 쉬운 뉴스 12가지 · 11/30 기준</p>
+            <div class="subs">
+              <details class="sub"><summary><i class="n">1</i><span class="t">코스피 6.21% 급등(5,221.17) &amp; 매수 사이드카 발동</span><i class="ar">▾</i></summary><div class="sb">정부가 주가 안정을 위해 10조 원대 돈(증안펀드)을 바로 풀기로 하면서 외국인이 하루 2조 9천억 원어치 주식을 사들였어요. 삼성전자(+7.0%)·SK하이닉스(+11.4%)가 크게 올랐어요.<span class="term">코스피: 한국 대표 큰 기업들 주식 평균 점수 / 증안펀드: 주가가 너무 빠질 때 정부와 은행이 돈을 모아 사주는 안전판 / 매수 사이드카: 주가가 너무 빨리 올라 잠깐 거래 속도를 늦추는 장치</span></div></details>
+              <details class="sub"><summary><i class="n">2</i><span class="t">원·달러 환율 1,324.8원 하락 · 원·엔 환율 19년 만에 최저</span><i class="ar">▾</i></summary><div class="sb">외국인이 한국 주식을 사려고 달러를 원화로 많이 바꾸면서 1달러 가격이 13.1원 내렸어요. 일본 엔화(100엔당 829.56원)는 2007년 이후 가장 싸졌어요.<span class="term">환율: 우리 돈과 외국 돈을 바꾸는 비율</span></div></details>
+              <details class="sub"><summary><i class="n">3</i><span class="t">10월 생산·소비·투자 '트리플 감소'</span><i class="ar">▾</i></summary><div class="sb">주가는 올랐지만 10월 공장에서 물건 만드는 양(-2.1%), 사람들 소비, 회사 기계 투자가 석 달 만에 동시에 줄었어요. 아직 실제 경기는 조심스러운 단계예요.<span class="term">설비투자: 회사가 더 많은 물건을 만들려고 공장이나 기계를 새로 사는 것</span></div></details>
+              <details class="sub"><summary><i class="n">4</i><span class="t">가계 소득 격차 17.3배로 벌어졌어요</span><i class="ar">▾</i></summary><div class="sb">3분기 기준 소득 하위 10% 가구는 세금·보험료가 늘어 쓸 수 있는 돈(월 63만 7천 원)이 8.2% 줄었고, 상위 10%(1,102만 원)는 조금 늘어 격차가 더 커졌어요.<span class="term">처분가능소득: 월급에서 세금·보험료를 빼고 내가 진짜 쓸 수 있는 돈</span></div></details>
+              <details class="sub"><summary><i class="n">5</i><span class="t">주택담보대출 금리 6.5% 돌파 &amp; 서울 집값 주춤</span><i class="ar">▾</i></summary><div class="sb">지난주 기준금리가 3.25%로 오르면서 은행 집 대출(주담대) 최고 금리가 연 6.5%를 넘었고, 94주 연속 오르던 서울 아파트값도 상승세가 멈출 조짐이에요.<span class="term">변동형 주담대: 시장 금리에 따라 내 대출 이자가 몇 달마다 바뀌는 상품</span></div></details>
+              <details class="sub"><summary><i class="n">6</i><span class="t">주가는 뛰었는데 국고채 금리는 하락(연 3.674%)</span><i class="ar">▾</i></summary><div class="sb">보통 주가가 오르면 채권 금리도 오르는데, 외국인이 한국 국채를 계속 사들이고 "앞으로 금리를 더 올리기 어렵겠다"는 예상이 나오며 금리가 소폭 내렸어요.<span class="term">국고채: 나라가 돈을 빌릴 때 발행하는 안전한 약속 증서</span></div></details>
+              <details class="sub"><summary><i class="n">7</i><span class="t">적자 아닌 작은 회사 상장폐지 기준 완화</span><i class="ar">▾</i></summary><div class="sb">내년 1월부터 한국거래소가 회사 전체 덩치(시가총액)가 작아도 연간 이익을 꼬박꼬박 내는 기업은 주식시장 퇴출(상장폐지)에서 빼주기로 했어요.<span class="term">시가총액: 회사 주식 1주 가격 × 전체 주식 수, 회사의 총 몸값</span></div></details>
+              <details class="sub"><summary><i class="n">8</i><span class="t">GS그룹, 강원 동해에 15조 원 AI 데이터센터 착공</span><i class="ar">▾</i></summary><div class="sb">전기가 풍부한 동해에 초대형 AI 데이터센터를 짓기 시작했고, AI '클로드'를 만든 미국 앤트로픽과 입주 협상을 하고 있어요.<span class="term">AI 데이터센터: 인공지능이 학습하고 일하는 초대형 컴퓨터 건물</span></div></details>
+              <details class="sub"><summary><i class="n">9</i><span class="t">"한국 반도체 골든타임 2~3년뿐" 경고</span><i class="ar">▾</i></summary><div class="sb">한국공학한림원이 중국 반도체 기업들이 너무 빠르게 따라와서, 메모리 저장장치(낸드플래시) 기술 차이가 1년 안에 좁혀질 수 있다고 경고했어요.<span class="term">낸드플래시: 전원을 꺼도 데이터가 남는 스마트폰·SSD 저장용 반도체</span></div></details>
+              <details class="sub"><summary><i class="n">10</i><span class="t">이번 주 세계 증시 2대 변수: 젠슨 황 출석 &amp; 미국 고용</span><i class="ar">▾</i></summary><div class="sb">12/1·3일 엔비디아 젠슨 황 CEO가 미국 의회 청문회에 나오고, 12/4일엔 미국 11월 일자리 통계가 발표돼요. 결과에 따라 연말 주식시장 분위기가 크게 흔들릴 수 있어요.<span class="term">비농업 고용보고서: 미국에서 농사를 뺀 일자리가 얼마나 늘었는지 보여주는 핵심 성적표</span></div></details>
+              <details class="sub"><summary><i class="n">11</i><span class="t">OPEC+ 산유량 결정 내년 6월로 연기</span><i class="ar">▾</i></summary><div class="sb">주요 석유 수출국 모임(OPEC+)이 내년 석유를 얼마나 뽑을지 결정을 미뤘어요. 바다 운송비와 보험료가 크게 올라 물가 부담이 이어질 수 있다고 경고했어요.<span class="term">국제유가: 세계 시장에서 거래되는 원유 가격</span></div></details>
+              <details class="sub"><summary><i class="n">12</i><span class="t">생활·정책 3줄: 대만 탈원전 폐지 · 정부 집값 공공매입 검토 · 정년연장</span><i class="ar">▾</i></summary><div class="sb">대만이 국민투표(찬성 62%)로 원전을 다시 쓰기로 했고, 우리 정부는 집값이 과하게 떨어지면 공공이 사들여 방어하는 안을 검토 중이에요. 또 법정 정년을 2037년까지 65세로 늘리는 법안도 추진돼요.</div></details>
+            </div>
+            <div class="bx sand">💡 <b>우리 집 살림 한 줄</b> — 대출 변동금리가 6.5%까지 올라 중도금·대출 계획 세우실 때 금리 조건을 더 꼼꼼히 보시는 게 좋고, 엔화가 100엔당 829원대라 일본 직구·육아용품 가격 보기엔 꽤 유리한 흐름이에요!</div>
+          </div>
         </dl></div>
       </article>
 
@@ -1147,12 +1251,18 @@
         <button class="task-head" type="button" aria-expanded="false">
           <span class="task-emoji" aria-hidden="true">📣</span>
           <span class="task-main"><span class="task-title">인스타·블로그 업로드 알림</span><span class="task-time">매일 09:00 / 14:00 / 21:00</span></span>
-          <span class="task-state s-ok">정상</span><span class="chev" aria-hidden="true">▾</span>
+          <span class="task-state s-done">1차 완료</span><span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="task-body"><dl class="task-detail">
           <div class="row"><dt>시간</dt><dd>매일 09:00 · 14:00 · 21:00</dd></div>
           <div class="row"><dt>기준</dt><dd>업로드 리마인드 + 스토리 소재 제안</dd></div>
-          <div class="row"><dt>현재</dt><dd>다음 알림 오늘 09:00</dd></div>
+          <div class="row"><dt>현재</dt><dd>오늘 <b>09:00 1차 완료</b> · 14:00 · 21:00 대기</dd></div>
+          <div class="brief">
+            <p class="brief-h">오늘 09:00 보낸 알림</p>
+            <div class="bx">12월 첫날 오전 업로드 타임이에요!<br>화요일이라 <b>일상·인간미 피드</b>나 <b>스토리 1컷</b> 올리기 좋고, 아침에 드린 <b>겨울 유모차 캐러셀</b>이나 <b>티블레스 캐러셀</b> 편한 걸로 바로 올리셔도 돼요. 오늘도 솜이 일상 1컷에 가벼운 <b>투표 스티커</b> 하나 얹어보실까요?</div>
+            <div class="chips"><span>📸 캐러셀 7장 대기</span><span>🛁 티블레스 v3</span><span>📝 블로그 떡함지 임시저장</span></div>
+            <p class="note-l">다음 알림은 <b>14:00</b> — 오후 업로드 체크와 스토리 소재, 그다음 <b>21:00</b> — 밤 마감 체크.</p>
+          </div>
         </dl></div>
       </article>
 
@@ -1160,12 +1270,22 @@
         <button class="task-head" type="button" aria-expanded="false">
           <span class="task-emoji" aria-hidden="true">🎁</span>
           <span class="task-main"><span class="task-title">매일 출석체크 포인트 적립</span><span class="task-time">매일 09:30</span></span>
-          <span class="task-state s-ok">정상</span><span class="chev" aria-hidden="true">▾</span>
+          <span class="task-state s-today">오늘 진행</span><span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="task-body"><dl class="task-detail">
           <div class="row"><dt>시간</dt><dd>매일 09:30</dd></div>
           <div class="row"><dt>기준</dt><dd>네이버페이 클릭·방문 적립, 쿠팡·컬리 출석</dd></div>
-          <div class="row"><dt>현재</dt><dd>다음 적립 오늘 09:30</dd></div>
+          <div class="row"><dt>현재</dt><dd>오늘 09:30 적립 진행 중 · 어제 결과는 아래</dd></div>
+          <div class="brief">
+            <p class="brief-h">어제(11/30) 적립 결과 · +31원</p>
+            <div class="kvs">
+              <div class="k"><span>+15원</span><span>N클릭 15원 — 손해보험 자동차보험 캠페인(새로 열린 1건) 방문 적립</span></div>
+              <div class="k"><span>+6원</span><span>Npay 보험 '포인트 클릭혜택' 3건(주택화재·암보험·고민상담소) 1일 3회 한도 소진</span></div>
+              <div class="k"><span>+10원</span><span>신차/시승 10원 — 수입차 시승 안내 랜딩 방문만(폼 작성 없이)</span></div>
+            </div>
+            <div class="bx sand">확인했지만 오늘 새 적립 0원 — N클릭 나머지 14건·증권소식 2원·생활혜택·결제내역 배너 10곳은 모두 기존 캠페인(캠페인당 1회). 결제내역 '적립+N원 바로 받기' 0건 · 포인트 뽑기 이번 달 4/50 · 스탬프 3/50.<br>쿠팡은 로그인 유지·웹 출석 이벤트 없음, 컬리는 로그아웃 상태였어요.</div>
+            <p class="note-l"><b>아영님 결정이 필요한 것</b> — 구매확정하면 바로 적립되는 건이 쌓여 있어요(구매확정은 되돌릴 수 없어 대신 누르지 않았어요). 원하시면 다음 실행 때 처리할게요.</p>
+          </div>
         </dl></div>
       </article>
 
@@ -1173,12 +1293,22 @@
         <button class="task-head" type="button" aria-expanded="false">
           <span class="task-emoji" aria-hidden="true">🎁</span>
           <span class="task-main"><span class="task-title">매일 오후 1시 체험단 신청</span><span class="task-time">매일 13:00 · 대기 23 · 당첨 1</span></span>
-          <span class="task-state s-ok">정상</span><span class="chev" aria-hidden="true">▾</span>
+          <span class="task-state s-today">13:00 예정</span><span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="task-body"><dl class="task-detail">
           <div class="row"><dt>시간</dt><dd>매일 13:00</dd></div>
-          <div class="row"><dt>기준</dt><dd>브랜드커넥트·레뷰 등 자동 신청 · 인스타는 육아용품만, 2만 원 이하·향 강한 품목은 사전 확인</dd></div>
-          <div class="row"><dt>현재</dt><dd>대기 23건 · 당첨 1건</dd></div>
+          <div class="row"><dt>기준</dt><dd>브랜드커넥트·레뷰 등 자동 신청 · 인스타는 육아용품만, 2만 원 이하·향 강한 품목·자잘한 소품은 사전 확인</dd></div>
+          <div class="row"><dt>현재</dt><dd>어제 2건 신청 완료 · <b>오늘 13:00 다음 신청</b></dd></div>
+          <div class="brief">
+            <p class="brief-h">어제(11/30) 실행 결과</p>
+            <div class="bx">브랜드커넥트 <b>2건 신규 신청</b> — ① 혁명티슈 주방 세정티슈(블로그 1건) ② [한평한뼘] 화이트 스탠드행거(블로그+쇼핑커넥트) → 둘 다 <b>선정 대기</b></div>
+            <div class="kvs">
+              <div class="k"><span>미선정</span><span>엄마랑아기랑 · 모윰 물약병 · 레뷰 터미타임 쿠션</span></div>
+              <div class="k"><span>발표 대기</span><span>마켓비 2종 · 유모차엉뜨 · 베이비워터 끄링물 · ROOMETHOD · 토리나</span></div>
+              <div class="k"><span>막힌 곳</span><span>무신사 — Cloudflare 차단이 6일째라 0건</span></div>
+            </div>
+            <p class="note-l"><b>오늘 13:00에 볼 것</b> — 2만 원 이하 3종(미니 가습기·네일트리머·틈새브러쉬)은 금액 기준에 걸려 <b>바로 신청하지 않고 후보로만</b> 올려둘게요. 인스타 필수가 붙은 고가 건(구강세정기)도 예외 허용 여부를 먼저 여쭐게요.</p>
+          </div>
         </dl></div>
       </article>
 
@@ -1186,12 +1316,22 @@
         <button class="task-head" type="button" aria-expanded="false">
           <span class="task-emoji" aria-hidden="true">🎁</span>
           <span class="task-main"><span class="task-title">코지박스 리뷰 이벤트 체크</span><span class="task-time">11/30 · 12/05 10:00</span></span>
-          <span class="task-state s-wait">대기</span><span class="chev" aria-hidden="true">▾</span>
+          <span class="task-state s-wait">다음 12/05</span><span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="task-body"><dl class="task-detail">
           <div class="row"><dt>시간</dt><dd>11/30, 12/05 10:00</dd></div>
-          <div class="row"><dt>기준</dt><dd>12/06 마감 · 인스타 링크·원본 접수 챙김</dd></div>
-          <div class="row"><dt>현재</dt><dd>11/30 체크 완료 · 다음 12/05</dd></div>
+          <div class="row"><dt>기준</dt><dd><b>12/06 마감</b> · 인스타 링크·원본 접수 챙김</dd></div>
+          <div class="row"><dt>현재</dt><dd>11/30 접수 오픈 안내 완료 · 다음 12/05</dd></div>
+          <div class="brief">
+            <p class="brief-h">11/30에 보낸 안내</p>
+            <div class="bx">오늘(11/30)부터 <b>코지박스 당첨 후기 이벤트</b> 접수가 시작됐어요! (12/06 마감)<br>인스타(@hi.aong)에 <b>릴스 1개</b> 또는 <b>사진 4장 이상 피드 1개</b>를 올리신 뒤 <b>게시물 링크랑 원본 영상(사진)</b>을 보내주시면 접수 페이지 등록과 담당자 메일 발송까지 제가 끝내둘게요.</div>
+            <div class="kvs">
+              <div class="k"><span>참여</span><span>릴스 1개 또는 사진 4장+ 피드 · 2단계 아기 편지는 선택</span></div>
+              <div class="k"><span>제출</span><span>인스타 계정 · 게시물 링크 · 원본 영상/사진(메일 첨부)</span></div>
+              <div class="k"><span>캘린더</span><span>타임트리에 12/1·12/6 두 번 등록됨(마감일 자체는 미기재)</span></div>
+            </div>
+            <p class="note-l">다음 체크 <b>12/05 10:00</b> — 마감 하루 전 업로드 여부를 확인하고, 필요하면 접수 대행까지 할게요.</p>
+          </div>
         </dl></div>
       </article>
 
@@ -1203,8 +1343,14 @@
         </button>
         <div class="task-body"><dl class="task-detail">
           <div class="row"><dt>시간</dt><dd>12/10, 12/14 10:00</dd></div>
-          <div class="row"><dt>기준</dt><dd>12/15 마감 · 블로그 원고 1,556자 임시저장 완료</dd></div>
-          <div class="row"><dt>현재</dt><dd>임시저장 완료 · 발행 대기</dd></div>
+          <div class="row"><dt>기준</dt><dd><b>12/15 마감</b> · 블로그 원고 발행까지</dd></div>
+          <div class="row"><dt>현재</dt><dd>원고 임시저장 완료 · 발행만 남음</dd></div>
+          <div class="brief">
+            <p class="brief-h">최근 진행 상황</p>
+            <div class="bx">쑥인절미 떡함지 체험단 — 블로그 원고 <b>1,556자(공백 포함)</b> 임시저장 완료. 사진 20장 첨부 조건 확인됨.</div>
+            <div class="chips"><span>원고 완료</span><span>사진 20장</span><span>12/15 마감</span></div>
+            <p class="note-l">다음 체크 <b>12/10</b>에 발행 여부를 먼저 보고, 아직이면 그날 바로 올릴 수 있게 정리해둘게요. 12/14은 마지막 점검.</p>
+          </div>
         </dl></div>
       </article>
 
@@ -1212,12 +1358,20 @@
         <button class="task-head" type="button" aria-expanded="false">
           <span class="task-emoji" aria-hidden="true">💳</span>
           <span class="task-main"><span class="task-title">신한 더모어 카드 갱신 체크</span><span class="task-time">12/01 10:00 · 오늘</span></span>
-          <span class="task-state s-today">오늘!</span><span class="chev" aria-hidden="true">▾</span>
+          <span class="task-state s-today">10:00 예정</span><span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="task-body"><dl class="task-detail">
           <div class="row"><dt>시간</dt><dd>12/01 10:00 (오늘)</dd></div>
           <div class="row"><dt>기준</dt><dd>2026년 12월 만료 카드 갱신 리마인드</dd></div>
           <div class="row"><dt>현재</dt><dd>오늘 10:00 안내 예정 · 아직 미완료</dd></div>
+          <div class="brief">
+            <p class="brief-h">10시에 알려드릴 내용</p>
+            <div class="bx">신한은행 <b>The More 카드</b> 유효기간이 <b>2026년 12월</b>로 끝나요. 갱신 발급을 미루면 자동이체와 카드 이용이 중단될 수 있어요.</div>
+            <div class="kvs">
+              <div class="k"><span>방법</span><span>신한카드 고객센터 <b>1544-7000</b> 또는 신한 SOL 앱에서 갱신 신청</span></div>
+              <div class="k"><span>확인</span><span>새 카드 배송지 · 기존 자동이체 승계 여부</span></div>
+            </div>
+          </div>
         </dl></div>
       </article>
 
@@ -1229,8 +1383,18 @@
         </button>
         <div class="task-body"><dl class="task-detail">
           <div class="row"><dt>시간</dt><dd>12/07 14:00</dd></div>
-          <div class="row"><dt>기준</dt><dd>2022년 월세 경정청구 건 전산 등록·환급 확인</dd></div>
-          <div class="row"><dt>현재</dt><dd>12/07 재확인 예정</dd></div>
+          <div class="row"><dt>기준</dt><dd>2022년 귀속 월세 세액공제 경정청구가 전산 등록됐는지 확인</dd></div>
+          <div class="row"><dt>현재</dt><dd>11/23 확인 시까지 <b>미등록</b> · 12/07 재확인</dd></div>
+          <div class="brief">
+            <p class="brief-h">지금까지의 진행</p>
+            <div class="kvs">
+              <div class="k"><span>11/16</span><span>e-그린우편으로 안양세무서 소득세과에 경정청구서 발송</span></div>
+              <div class="k"><span>11/19</span><span>등기 배달완료(등기번호 확보)</span></div>
+              <div class="k"><span>11/23</span><span>홈택스 경정청구 탭·민원 처리결과·환급내역 모두 <b>조회 0건</b> → 서류는 도착, 전산 등록 전</span></div>
+            </div>
+            <div class="bx sand">12/07에 다시 볼 것 — ① 경정청구 탭에 2022년 건이 생겼는지 ② 민원 처리결과·우편물 발송내역 ③ 환급내역. 아무것도 없으면 세무서에 전화할지 여쭐게요(전화는 아영님 승인 후에만).</div>
+            <p class="note-l">금액은 공개 페이지라 가려서 표시해요.</p>
+          </div>
         </dl></div>
       </article>
 
@@ -1241,9 +1405,17 @@
           <span class="task-state s-wait">대기</span><span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="task-body"><dl class="task-detail">
-          <div class="row"><dt>시간</dt><dd>12/10 10:00</dd></div>
-          <div class="row"><dt>기준</dt><dd>12/15 마감 전 KB Pay 결제·동의 유지 확인</dd></div>
+          <div class="row"><dt>시간</dt><dd>12/10 10:00 · <b>12/15 마감</b></dd></div>
+          <div class="row"><dt>기준</dt><dd>KB Pay 결제·동의 유지로 캐시백 조건 충족 확인</dd></div>
           <div class="row"><dt>현재</dt><dd>12/10 체크 예정</dd></div>
+          <div class="brief">
+            <p class="brief-h">체크할 조건 2가지</p>
+            <div class="kvs">
+              <div class="k"><span>① 결제</span><span>KB Pay 앱으로 별도 결제 1회 완료(간편결제 연동 제외, 직접 결제)</span></div>
+              <div class="k"><span>② 동의</span><span>KB Pay 앱에서 마케팅 수신동의 전체 + 장기카드대출 이용 동의 켜고 <b>2027-01-31 입금 시점까지 유지</b></span></div>
+            </div>
+            <div class="bx sand">혜택 지급 후 <b>12개월(2028년 1월 말) 내 카드 해지 금지</b>도 같이 기억해 둘게요. 금액은 가려서 표시해요.</div>
+          </div>
         </dl></div>
       </article>
 
@@ -1255,8 +1427,16 @@
         </button>
         <div class="task-body"><dl class="task-detail">
           <div class="row"><dt>시간</dt><dd>12/21 15:00</dd></div>
-          <div class="row"><dt>기준</dt><dd>정산금 입금 확인</dd></div>
+          <div class="row"><dt>기준</dt><dd>브랜드커넥트 정산금 입금 확인</dd></div>
           <div class="row"><dt>현재</dt><dd>12/21 확인 예정</dd></div>
+          <div class="brief">
+            <p class="brief-h">확인 대상</p>
+            <div class="kvs">
+              <div class="k"><span>캠페인</span><span>[신생아작명 - 맘카페 글쓰기] · 정산확정 2026.04.30</span></div>
+              <div class="k"><span>입금</span><span>원천세 3.3% 공제 후 입금 · 입금자명 <b>네이버 파이낸셜</b> · 등록 계좌 확인</span></div>
+            </div>
+            <div class="bx sand">지급 대기이거나 이월됐으면 원인을 확인해 알려드리고, 필요하면 고객센터 <b>1588-3820</b> 문의를 도와드릴게요. 정산금액은 가려서 표시해요.</div>
+          </div>
         </dl></div>
       </article>
 
@@ -1270,6 +1450,12 @@
           <div class="row"><dt>시간</dt><dd>2027/01/04 10:00</dd></div>
           <div class="row"><dt>기준</dt><dd>4개월 필수 접종 · 소아과 예약 안내</dd></div>
           <div class="row"><dt>현재</dt><dd>백일(12/12) 이후 안내 예정</dd></div>
+          <div class="brief">
+            <p class="brief-h">그날 알려드릴 것</p>
+            <div class="bx">4개월 차 접종 항목과 접종 시기를 정리해 드리고, 소아과 예약을 언제 잡으면 좋을지 알려드려요.</div>
+            <div class="chips"><span>DTaP 2차</span><span>폐렴구균 2차</span><span>로타 2차</span><span>IPV 2차</span><span>Hib 2차</span></div>
+            <p class="note-l">접종일·병원은 아영님이 정하시는 부분이라, 알림에서 후보 시간만 추려 드릴게요.</p>
+          </div>
         </dl></div>
       </article>
 
@@ -1281,8 +1467,13 @@
         </button>
         <div class="task-body"><dl class="task-detail">
           <div class="row"><dt>시간</dt><dd>2027/02/10 10:00</dd></div>
-          <div class="row"><dt>기준</dt><dd>2027/02/20 분양 중도금 납부 10일 전 리마인드</dd></div>
+          <div class="row"><dt>기준</dt><dd>2027/02/20 분양 중도금 납부 <b>10일 전</b> 리마인드</dd></div>
           <div class="row"><dt>현재</dt><dd>D-81 · 대기</dd></div>
+          <div class="brief">
+            <p class="brief-h">미리 준비할 것</p>
+            <div class="bx sand">남편 쪽에서 관리 중인 분양 계약이에요. 10일 전에 납부일·납부 방식·필요 서류를 한 번에 정리해 알려드릴게요. 금액은 가려서 표시해요.</div>
+            <p class="note-l">그 전에 바뀐 일정(잔금일·대출 조건)이 있으면 언제든 알려주세요. 알림 내용 바로 고쳐둘게요.</p>
+          </div>
         </dl></div>
       </article>
 
@@ -1295,7 +1486,12 @@
         <div class="task-body"><dl class="task-detail">
           <div class="row"><dt>시간</dt><dd>6시간마다</dd></div>
           <div class="row"><dt>기준</dt><dd>메일·캘린더·변동사항 상시 감시</dd></div>
-          <div class="row"><dt>현재</dt><dd>가동 중 · 마지막 확인 06:44</dd></div>
+          <div class="row"><dt>현재</dt><dd>가동 중 · 마지막 확인 <b>12/01 06:44</b></dd></div>
+          <div class="brief">
+            <p class="brief-h">최근 점검 결과</p>
+            <div class="bx sand">밤 사이 새로 온 사람 메일·캘린더 변경·드라이브/노션 수정 <b>없음</b>. 타임트리 가족 일정도 변동 없음.</div>
+            <p class="note-l">6시간마다 다시 보고, 변동이 있으면 바로 알려드려요.</p>
+          </div>
         </dl></div>
       </article>
     </div>
@@ -1648,14 +1844,47 @@
 
   tasks.forEach(function(t){
     var head = t.querySelector('.task-head');
+    var body = t.querySelector('.task-body');
+    function measure(){ if (t.classList.contains('open')) body.style.maxHeight = (body.scrollHeight + 8) + 'px'; }
     head.addEventListener('click', function(){
       var open = t.classList.toggle('open');
       head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open){ body.style.maxHeight = (body.scrollHeight + 8) + 'px'; }
+      else { body.style.maxHeight = ''; }
     });
+    /* 카드 안 접이식(뉴스 항목)을 열고 닫을 때 높이 다시 계산 */
+    body.addEventListener('toggle', function(){
+      window.setTimeout(measure, 0);
+    }, true);
   });
   pills.forEach(function(p){
     p.addEventListener('click', function(){
       try { p.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'}); } catch(e){}
+    });
+  });
+
+  /* ── 캡션·초안 복사 버튼 ── */
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var src = document.getElementById(b.getAttribute('data-copy'));
+      if (!src) return;
+      var text = (src.innerText || src.textContent || '').trim();
+      function done(){
+        var label = b.getAttribute('data-label') || b.textContent;
+        b.textContent = '복사 완료 ✓';
+        toast(label + ' 복사했어요 · 인스타에 붙여넣기 하세요');
+        window.setTimeout(function(){ b.textContent = label; }, 1800);
+      }
+      function fallback(){
+        try{
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
+        }catch(e){ toast('복사가 안 됐어요 · 길게 눌러 선택해 주세요'); }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
     });
   });
 
