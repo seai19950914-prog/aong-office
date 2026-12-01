@@ -2748,6 +2748,14 @@ Red Nose와 Lullaby Trust는 가벼운 천이라도 덮지 말라고 못 박고 
       navigator.clipboard.writeText(text).catch(fallback);
     } else { fallback(); }
   }
+  talkList.addEventListener('click', function(e){
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest('.pkl');
+    if (!b || !b._copy) return;
+    copyText(b._copy);
+    toast('복사했어요 · 피클 앱에 붙여넣으면 바로 처리돼요');
+  });
 
   /* 말투·대화 내용 ─────────────────────────────── */
   var SOCIAL = {
