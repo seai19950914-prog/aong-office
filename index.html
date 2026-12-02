@@ -962,7 +962,7 @@
     </div>
   </header>
 
-  <div class="date-line" id="dateLine">2026년 12월 2일 수요일 · 오후 6시 업데이트 기준</div>
+  <div class="date-line" id="dateLine">2026년 12월 2일 수요일 · 오후 7시 업데이트 기준</div>
 
   <!-- ═══════════ 홈 ═══════════ -->
   <section class="panel" id="panel-home">
@@ -1231,7 +1231,7 @@
 
     <footer>
       뽀야가 <b>6시간마다</b> 스스로 점검하고 있어요<br>
-      마지막 업데이트 <span id="updatedAt">12/02 18:00</span> · 테마 자동 (06:00 낮 / 18:00 밤)
+      마지막 업데이트 <span id="updatedAt">12/02 19:00</span> · 테마 자동 (06:00 낮 / 18:00 밤)
     </footer>
   </section>
 
@@ -1626,7 +1626,7 @@
         <div class="task-body"><dl class="task-detail">
           <div class="row"><dt>시간</dt><dd>6시간마다</dd></div>
           <div class="row"><dt>기준</dt><dd>메일·캘린더·변동사항 상시 감시</dd></div>
-          <div class="row"><dt>현재</dt><dd>가동 중 · 마지막 확인 <b>12/02 18:00</b></dd></div>
+          <div class="row"><dt>현재</dt><dd>가동 중 · 마지막 확인 <b>12/02 19:00</b></dd></div>
           <div class="brief">
             <p class="brief-h">최근 점검 결과</p>
             <div class="bx sand">오늘 오전 점검 — 새로 온 사람 메일·캘린더 변경·드라이브/노션 수정 <b>없음</b>. 타임트리 가족 일정도 변동 없음. 네이버페이 구매확정 2건(12/04·12/05 자동확정)이 다가오는 것만 새로 잡았어요.</div>
@@ -1649,7 +1649,7 @@
 
     <div class="section-head">
       <h2>KEYWORD TREND · <span id="kwCount" style="font-size:10.5px;font-weight:800;letter-spacing:1.4px;color:inherit">36</span></h2>
-      <span>매시간 자동 스캔 · 12/02 18:00</span>
+      <span>매시간 자동 스캔 · 12/02 19:00</span>
     </div>
 
     <div class="kw-summary">
@@ -1685,7 +1685,7 @@
       <div id="trendList"></div>
       <button class="kw-more" type="button" id="kwMore">더 보기</button>
     </div>
-    <div class="kw-note"><span>검색량·관심도 높은 순</span><span>12/02 18:00 스캔본 · 매일 08:00 + 매시간 자동 갱신</span></div>
+    <div class="kw-note"><span>검색량·관심도 높은 순</span><span>12/02 19:00 스캔본 · 매일 08:00 + 매시간 자동 갱신</span></div>
     <p class="kw-note" style="margin-top:6px;display:block;line-height:1.6">행의 <b>만들기</b>를 누르면 SEO 분석·제목 3종·초안까지 바로 뽑아 드려요. 톡방으로 제작 지시도 보낼 수 있어요.</p>
   </section>
 
@@ -2099,6 +2099,7 @@
     ['돌 전 아기 이불 vs 수면조끼','baby','google','30','캐러셀'],
     ['서울 출산가구 주거비 월 30만원','money','naver','30','블로그'],
     ['독감 예방접종 비용 비교','issue','naver','30 40','블로그'],
+    ['소상공인 경영안정 바우처 25만원','money','naver','30 40','블로그'],
     ['크리스마스 아기 선물','issue','naver','20 30','캐러셀'],
     ['출산가구 전기요금 30% 할인','money','naver','30','블로그'],
     ['정부24 혜택알리미 자동 신청','money','naver','30 40','블로그'],
@@ -2122,7 +2123,6 @@
     ['아기 장난감 정리','home','youtube','30','캐러셀'],
     ['겨울 도시가스 난방비 절약','home','naver','30 40','블로그'],
     ['12월 카드포인트 소멸','money','google','30 40','블로그'],
-    ['서울 심야 아이돌봄 연중 운영','money','naver','30 40','블로그'],
     ['고향사랑기부제 연말정산','money','naver','30 40','블로그'],
     ['실손보험 청구 방법','money','google','40','블로그'],
     ['종합소득세 환급','money','naver','30 40','블로그'],
@@ -2203,18 +2203,18 @@
   var USE_PLAN = { '블로그':'blog', '캐러셀':'carousel', '릴스':'reels', '쇼츠':'shorts', '영상':'video' };
   var PLAN_META = {
     blog:      { label:'블로그',         icon:'📝', kind:'blog',    size:'1,200~1,300자' },
-    carousel:  { label:'인스타 캐러셀',  icon:'📸', kind:'insta',   size:'7~9장' },
+    carousel:  { label:'인스타 캐러셀',  icon:'📸', kind:'insta',   size:'5~9장' },
     reels:     { label:'인스타 릴스',    icon:'🎬', kind:'insta',   size:'30~45초' },
     shorts:    { label:'유튜브 쇼츠',    icon:'▶️', kind:'youtube', size:'30~60초' },
     video:     { label:'유튜브 영상',    icon:'🎥', kind:'youtube', size:'6~8분' }
   };
   var RECS = [
-    { kw:'해외직구 어린이제품 안전검사', plan:'blog',  why:'12/03 시행 D-1 · 직구 아기용품도 정부 안전성조사, KC·리콜 확인' },
-    { kw:'0~2세 영유아 보육료 인상', plan:'blog',     why:'12/02 저녁 본회의 예산안 처리 예정 · 보육료·급식비 증액 담김' },
-    { kw:'아동수당 월 20만원 개편', plan:'blog',       why:'12/02 복지위 소위 통과 · 13세 미만 20만, 1세 미만 1,000만 추가' },
-    { kw:'영유아 RSV 입원 86.9%', plan:'reels',       why:'12/02 질병청 · 0~6세 506명, 3주 새 2.3배' },
+    { kw:'0~2세 영유아 보육료 인상', plan:'blog',     why:'12/02 19시 본회의 처리 · 825조에 보육료·급식비 증액 담김' },
+    { kw:'해외직구 어린이제품 안전검사', plan:'blog',  why:'내일(12/03) 시행 · 직구 아기용품도 정부 안전성조사, KC·리콜 확인' },
+    { kw:'아동수당 월 20만원 개편', plan:'blog',       why:'12/02 복지위 소위 통과 · 13세 미만 20만, 예산은 1월생부터' },
+    { kw:'영유아 RSV 입원 86.9%', plan:'reels',       why:'12/02 질병청 · 0~6세 506명, 3주 새 2.3배 · 독감 41.1명' },
     { kw:'아기 백일상 준비물', plan:'carousel',        why:'백일 D-10(12/12) · 저장형 캐러셀' },
-    { kw:'겨울 도시가스 난방비 절약', plan:'video',    why:'12/02 고지서 사용량 → 단가 순서로 확인' }
+    { kw:'겨울 도시가스 난방비 절약', plan:'video',    why:'12/04 아침 영하권 · 고지서 사용량 → 단가 순서로' }
   ];
 
   function renderRecs(){
@@ -2304,7 +2304,7 @@
         '※ 공백 포함 1,200~1,300자에 맞춰 각 소제목에 2~3문장씩만 더 채우면 완성됩니다.';
     } else if (pm.kind === 'insta'){
       var slides = (planKey === 'carousel')
-        ? '[표지 훅] ' + titles[2][1] + '\n\n[슬라이드 구성 · 7장]\n1장 표지 — ' + kw + ', 이것만 알면 끝\n2장 문제 — 다들 여기서 막혀요\n3장 기준 — ' + ti.subs[0] + ' 확인법\n4장 방법 — 순서대로 3단계\n5장 체크 — ' + ti.subs[4] + '\n6장 저장 유도 — 우리 집 기준으로 다시 보기\n7장 마무리 — 한 줄 요약 + 저장·팔로우\n\n[캡션]\n' + kw + ' 고민이면 이거 하나만 저장해 두세요 🍋\n' + ti.angle + ' 정리했어요.\n\n' + subKw.slice(0,3).map(function(x){ return '· ' + x; }).join('\n') + '\n\n' + ti.tags.join(' ')
+        ? '[표지 훅] ' + titles[2][1] + '\n\n[슬라이드 구성 · 7장 예시, 5장 이상 자유]\n1장 표지 — ' + kw + ', 이것만 알면 끝\n2장 문제 — 다들 여기서 막혀요\n3장 기준 — ' + ti.subs[0] + ' 확인법\n4장 방법 — 순서대로 3단계\n5장 체크 — ' + ti.subs[4] + '\n6장 저장 유도 — 우리 집 기준으로 다시 보기\n7장 마무리 — 한 줄 요약 + 저장·팔로우\n\n[캡션]\n' + kw + ' 고민이면 이거 하나만 저장해 두세요 🍋\n' + ti.angle + ' 정리했어요.\n\n' + subKw.slice(0,3).map(function(x){ return '· ' + x; }).join('\n') + '\n\n' + ti.tags.join(' ')
         : '[표지 훅] ' + titles[2][1] + '\n\n[릴스 구성 · 30~45초]\n0~3초 훅 — ' + kw + ' 하기 전에 이거부터\n3~10초 문제 — 다들 이 순서에서 막혀요\n10~25초 해결 — 3단계로 보여주기(손 클로즈업)\n25~38초 팁 — ' + ti.subs[4] + ' 체크\n38~45초 CTA — 저장하고 우리 집 기준으로 보기\n\n[자막 톤] 여기어때 잘난체 · 흰색+노랑 강조\n\n[캡션]\n' + kw + ', 이 순서만 지키면 돼요 🍋\n' + ti.angle + ' 짧게 정리했어요.\n\n' + ti.tags.join(' ');
       draft = slides;
     } else {
