@@ -2283,7 +2283,7 @@
     var row = KW_DATA.filter(function(r){ return r.kw === kw; })[0];
     var topic = row ? row.topic : 'baby';
     var ti = KW_SEO_OVERRIDE[kw] || TOPIC_INFO[topic];
-    var subKw = SUB_MODS.map(function(x){ return kw + ' ' + x; });
+    var subKw = (KW_SEO_OVERRIDE[kw] ? ti.subs : SUB_MODS).map(function(x){ return kw + ' ' + x; });
 
     var titles = [
       ['정보형', kw + ' 총정리 · 처음 시작하는 분이 꼭 알아야 할 핵심'],
@@ -2297,7 +2297,7 @@
         '[제목]\n' + titles[0][1] + '\n\n' +
         '[서론 · 약 200자]\n' +
         '“' + kw + '” 검색창에 떠오르는 질문은 결국 하나예요. 언제, 어떻게 시작하면 되는지. 이 글은 ' + ti.reader + ' 눈높이에 맞춰 ' + ti.angle + ' 정리했어요. 끝까지 읽으면 오늘 바로 실행할 수 있어요.\n\n' +
-        '[소제목 1] ' + kw + ' 기준부터\n' +
+        '[소제목 1] ' + kw + ' ' + (KW_SEO_OVERRIDE[kw] ? ti.subs[0] : '기준') + '부터\n' +
         '- 제일 먼저 확인할 건 ' + ti.subs[0] + '이에요. 기준을 모르면 뒤에 하는 일이 다 엇갈려요.\n' +
         '- 우리 집·우리 상황에 맞는 기준을 한 줄로 적어 두고 시작하면 편해요.\n\n' +
         '[소제목 2] 실제로 준비한 것\n' +
