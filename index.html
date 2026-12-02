@@ -2266,6 +2266,14 @@
               tags:['#이슈','#트렌드','#연말','#지원금','#정보공유'], angle:'날짜와 조건을 먼저' }
   };
 
+  /* 주제 기본값으로는 문구가 어색한 키워드만 따로 지정 */
+  var KW_SEO_OVERRIDE = {
+    '최적요금제 고지 시작': {
+      reader:'통신비를 줄이고 싶은 20~40대', intent:'시행일·대상 확인 · 요금 비교',
+      subs:['시행일','고지 대상','내 요금 비교','바꾸는 절차','혜택·위약금'],
+      tags:['#통신비절약','#최적요금제','#생활비절약','#알뜰살림'], angle:'시행일과 내 알림 시점부터'
+    }
+  };
   var SUB_MODS = ['기준', '준비물', '비용', '후기', '주의사항'];
   var seoState = { kw:'', plan:'blog', topic:'baby' };
   var seoModal = document.getElementById('seoModal');
@@ -2274,7 +2282,7 @@
     var pm = PLAN_META[planKey] || PLAN_META.blog;
     var row = KW_DATA.filter(function(r){ return r.kw === kw; })[0];
     var topic = row ? row.topic : 'baby';
-    var ti = TOPIC_INFO[topic];
+    var ti = KW_SEO_OVERRIDE[kw] || TOPIC_INFO[topic];
     var subKw = SUB_MODS.map(function(x){ return kw + ' ' + x; });
 
     var titles = [
