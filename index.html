@@ -962,7 +962,7 @@
     </div>
   </header>
 
-  <div class="date-line" id="dateLine">2026년 12월 2일 수요일 · 오후 7시 업데이트 기준</div>
+  <div class="date-line" id="dateLine">2026년 12월 2일 수요일 · 오후 8시 업데이트 기준</div>
 
   <!-- ═══════════ 홈 ═══════════ -->
   <section class="panel" id="panel-home">
@@ -1231,7 +1231,7 @@
 
     <footer>
       뽀야가 <b>6시간마다</b> 스스로 점검하고 있어요<br>
-      마지막 업데이트 <span id="updatedAt">12/02 19:00</span> · 테마 자동 (06:00 낮 / 18:00 밤)
+      마지막 업데이트 <span id="updatedAt">12/02 20:00</span> · 테마 자동 (06:00 낮 / 18:00 밤)
     </footer>
   </section>
 
@@ -1626,7 +1626,7 @@
         <div class="task-body"><dl class="task-detail">
           <div class="row"><dt>시간</dt><dd>6시간마다</dd></div>
           <div class="row"><dt>기준</dt><dd>메일·캘린더·변동사항 상시 감시</dd></div>
-          <div class="row"><dt>현재</dt><dd>가동 중 · 마지막 확인 <b>12/02 19:00</b></dd></div>
+          <div class="row"><dt>현재</dt><dd>가동 중 · 마지막 확인 <b>12/02 20:00</b></dd></div>
           <div class="brief">
             <p class="brief-h">최근 점검 결과</p>
             <div class="bx sand">오늘 오전 점검 — 새로 온 사람 메일·캘린더 변경·드라이브/노션 수정 <b>없음</b>. 타임트리 가족 일정도 변동 없음. 네이버페이 구매확정 2건(12/04·12/05 자동확정)이 다가오는 것만 새로 잡았어요.</div>
@@ -1649,7 +1649,7 @@
 
     <div class="section-head">
       <h2>KEYWORD TREND · <span id="kwCount" style="font-size:10.5px;font-weight:800;letter-spacing:1.4px;color:inherit">36</span></h2>
-      <span>매시간 자동 스캔 · 12/02 19:00</span>
+      <span>매시간 자동 스캔 · 12/02 20:00</span>
     </div>
 
     <div class="kw-summary">
@@ -1685,7 +1685,7 @@
       <div id="trendList"></div>
       <button class="kw-more" type="button" id="kwMore">더 보기</button>
     </div>
-    <div class="kw-note"><span>검색량·관심도 높은 순</span><span>12/02 19:00 스캔본 · 매일 08:00 + 매시간 자동 갱신</span></div>
+    <div class="kw-note"><span>검색량·관심도 높은 순</span><span>12/02 20:00 스캔본 · 매일 08:00 + 매시간 자동 갱신</span></div>
     <p class="kw-note" style="margin-top:6px;display:block;line-height:1.6">행의 <b>만들기</b>를 누르면 SEO 분석·제목 3종·초안까지 바로 뽑아 드려요. 톡방으로 제작 지시도 보낼 수 있어요.</p>
   </section>
 
@@ -2100,6 +2100,7 @@
     ['서울 출산가구 주거비 월 30만원','money','naver','30','블로그'],
     ['독감 예방접종 비용 비교','issue','naver','30 40','블로그'],
     ['소상공인 경영안정 바우처 25만원','money','naver','30 40','블로그'],
+    ['최적요금제 고지 시작','home','naver','30 40','블로그'],
     ['크리스마스 아기 선물','issue','naver','20 30','캐러셀'],
     ['출산가구 전기요금 30% 할인','money','naver','30','블로그'],
     ['정부24 혜택알리미 자동 신청','money','naver','30 40','블로그'],
@@ -2125,7 +2126,6 @@
     ['12월 카드포인트 소멸','money','google','30 40','블로그'],
     ['고향사랑기부제 연말정산','money','naver','30 40','블로그'],
     ['실손보험 청구 방법','money','google','40','블로그'],
-    ['종합소득세 환급','money','naver','30 40','블로그'],
     ['겨울 방한 아기 외출','baby','naver','30','릴스']
   ].map(function(r){
     return { kw:r[0], topic:r[1], platform:r[2], age:r[3], use:r[4] };
@@ -2209,9 +2209,9 @@
     video:     { label:'유튜브 영상',    icon:'🎥', kind:'youtube', size:'6~8분' }
   };
   var RECS = [
-    { kw:'0~2세 영유아 보육료 인상', plan:'blog',     why:'12/02 19시 본회의 처리 · 825조에 보육료·급식비 증액 담김' },
-    { kw:'해외직구 어린이제품 안전검사', plan:'blog',  why:'내일(12/03) 시행 · 직구 아기용품도 정부 안전성조사, KC·리콜 확인' },
-    { kw:'아동수당 월 20만원 개편', plan:'blog',       why:'12/02 복지위 소위 통과 · 13세 미만 20만, 예산은 1월생부터' },
+    { kw:'0~2세 영유아 보육료 인상', plan:'blog',     why:'12/02 20시 본회의 상정 · 825조에 보육료 인상·3~5세 급식비 담김' },
+    { kw:'최적요금제 고지 시작', plan:'blog',          why:'내일(12/03) 시행 · 통신3사가 6개월 이용량으로 더 싼 요금제 알림' },
+    { kw:'아동수당 월 20만원 개편', plan:'blog',       why:'12/07 복지위 전체회의 · 1/1 출생아부터 20만(우대 30만)' },
     { kw:'영유아 RSV 입원 86.9%', plan:'reels',       why:'12/02 질병청 · 0~6세 506명, 3주 새 2.3배 · 독감 41.1명' },
     { kw:'아기 백일상 준비물', plan:'carousel',        why:'백일 D-10(12/12) · 저장형 캐러셀' },
     { kw:'겨울 도시가스 난방비 절약', plan:'video',    why:'12/04 아침 영하권 · 고지서 사용량 → 단가 순서로' }
