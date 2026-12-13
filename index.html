@@ -146,12 +146,13 @@
     pointer-events:auto;width:100%;max-width:430px;
     background:var(--card-glass);border-top:1px solid var(--line);
     -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-    display:grid;grid-template-columns:repeat(5,1fr);gap:1px;
-    padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+    display:grid;grid-template-columns:repeat(6,1fr);gap:0;
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom));
     box-shadow:0 -6px 20px rgba(58,52,44,.06);
   }
-  .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 5px;border-radius:12px;
-    font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:-.2px;transition:background-color .2s,color .2s;}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 5px;border-radius:12px;
+    font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:-.35px;white-space:nowrap;
+    transition:background-color .2s,color .2s;}
   .tab .t-ico{font-size:17px;line-height:1;filter:saturate(.92);}
   .tab.active{color:var(--accent-dark);background:var(--accent-soft);}
 
@@ -1018,11 +1019,90 @@
     word-break:break-word;font-family:inherit;letter-spacing:-.2px;}
   .cr-hint{margin:2px 2px 0;font-size:9px;line-height:1.6;color:var(--muted);text-align:center;}
   @media (max-width:372px){
-    .tabbar-inner{padding-left:4px;padding-right:4px;}
-    .tab{font-size:9px;}
+    .tabbar-inner{padding-left:3px;padding-right:3px;}
+    .tab{font-size:9px;letter-spacing:-.5px;}
     .tab .t-ico{font-size:16px;}
   }
-  @media (max-width:355px){ .cr-grid{gap:7px;} .cr-item .tt{font-size:10px;} }
+  @media (max-width:355px){
+    .cr-grid{gap:7px;} .cr-item .tt{font-size:10px;}
+    .tab{font-size:8.5px;padding:6px 0 5px;}
+    .tab .t-ico{font-size:15px;}
+  }
+
+  /* ── 💡 아이디어 보관함 ── */
+  .id-head{display:flex;align-items:flex-start;gap:8px;margin:14px 2px 0;}
+  .id-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.5px;}
+  .id-head p{margin:3px 0 0;font-size:9.5px;color:var(--muted);letter-spacing:-.1px;}
+  .id-head p b{color:var(--accent-dark);font-weight:800;}
+  .id-addbtn{margin-left:auto;flex:none;font-family:inherit;font-size:9.5px;font-weight:800;letter-spacing:-.2px;
+    color:#fff;background:var(--accent);border:0;border-radius:999px;padding:8px 10px;white-space:nowrap;
+    transition:transform .12s ease;}
+  .id-addbtn:active{transform:scale(.96);}
+  .id-addbtn[aria-expanded="true"]{background:var(--accent-dark);}
+
+  .id-form{margin-top:9px;padding:11px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+    box-shadow:var(--shadow-soft);display:flex;flex-direction:column;gap:6px;}
+  .id-form label{font-size:9px;font-weight:800;letter-spacing:.3px;color:var(--accent-dark);}
+  .id-form input[type="text"],.id-form textarea{width:100%;padding:9px 10px;border-radius:11px;border:1px solid var(--line);
+    background:var(--bg);color:var(--text);font-family:inherit;letter-spacing:-.2px;
+    -webkit-appearance:none;appearance:none;}
+  .id-form input[type="text"]{font-size:12px;}
+  .id-form textarea{min-height:54px;font-size:11.5px;line-height:1.5;resize:vertical;}
+  .id-form input::placeholder,.id-form textarea::placeholder{color:var(--muted);}
+  .id-form input:focus,.id-form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+  .id-fmtpick{display:flex;gap:5px;margin-top:1px;}
+  .id-fmtpick button{flex:1;font-family:inherit;font-size:10px;font-weight:700;letter-spacing:-.2px;
+    padding:7px 4px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);white-space:nowrap;}
+  .id-fmtpick button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark);font-weight:800;}
+  .id-formfoot{display:flex;gap:5px;justify-content:flex-end;margin-top:2px;}
+  .id-formfoot button{font-family:inherit;font-size:10px;font-weight:800;letter-spacing:-.2px;
+    padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);}
+  .id-formfoot button.save{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+  .id-filters{display:flex;gap:5px;overflow-x:auto;padding:9px 2px 0;scrollbar-width:none;}
+  .id-filters::-webkit-scrollbar{display:none;}
+  .id-filters + .id-filters{padding-top:6px;}
+  .id-filters button{flex:none;font-family:inherit;font-size:10px;font-weight:700;letter-spacing:-.2px;
+    padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);white-space:nowrap;}
+  .id-filters button.on{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent-dark);font-weight:800;}
+
+  .id-list{display:flex;flex-direction:column;gap:9px;margin-top:10px;}
+  .id-card{padding:11px 12px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+    box-shadow:var(--shadow-soft);transition:opacity .2s ease,border-color .2s ease;}
+  .id-card.is-done{opacity:.62;}
+  .id-card.is-star{border-color:var(--lemon-deep);}
+  .id-badges{display:flex;flex-wrap:wrap;align-items:center;gap:4px;}
+  .id-fmt{font-size:9px;font-weight:800;letter-spacing:-.1px;padding:3px 7px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent-dark);}
+  .id-fmt.blog{background:var(--sand);color:var(--sand-deep);}
+  .id-fmt.collab{background:var(--lemon);color:var(--accent-dark);}
+  .id-pt{font-size:8.5px;font-weight:800;letter-spacing:-.1px;padding:3px 6px;border-radius:6px;
+    background:var(--sand);color:var(--accent-dark);}
+  .id-mine{font-size:8.5px;font-weight:800;letter-spacing:-.1px;padding:3px 6px;border-radius:6px;
+    background:var(--accent);color:#fff;}
+  .id-tt{margin:6px 0 0;font-size:12.5px;font-weight:800;line-height:1.38;letter-spacing:-.35px;}
+  .id-guide{margin:7px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px;}
+  .id-guide li{position:relative;padding-left:8px;font-size:10.5px;line-height:1.55;color:var(--text);letter-spacing:-.2px;}
+  .id-guide li::before{content:"·";position:absolute;left:0;color:var(--accent);font-weight:800;}
+  .id-guide li b{font-weight:800;color:var(--accent-dark);}
+  .id-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:7px;}
+  .id-tags span{font-size:9.5px;font-weight:700;letter-spacing:-.1px;padding:3px 7px;border-radius:999px;
+    background:var(--sand);color:var(--accent-dark);}
+  .id-acts{display:flex;align-items:center;gap:5px;margin-top:9px;flex-wrap:wrap;}
+  .id-act{display:inline-flex;align-items:center;gap:3px;font-family:inherit;font-size:9.5px;font-weight:800;
+    letter-spacing:-.2px;padding:6px 9px;border-radius:999px;border:1px solid var(--line);
+    background:var(--card);color:var(--muted);white-space:nowrap;}
+  .id-act[aria-pressed="true"].star{background:var(--lemon);border-color:var(--lemon-deep);color:var(--accent-dark);}
+  .id-act[aria-pressed="true"].done{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark);}
+  .id-act.copy{margin-left:auto;background:var(--accent);border-color:var(--accent);color:#fff;}
+  .id-act.del{color:var(--muted);}
+  .id-empty{margin:16px 2px;font-size:11px;color:var(--muted);text-align:center;line-height:1.6;}
+  .id-note{margin:12px 2px 0;font-size:9px;line-height:1.6;color:var(--muted);text-align:center;}
+  @media (max-width:372px){
+    .id-tt{font-size:12px;}
+    .id-guide li{font-size:10px;}
+    .id-act{font-size:9px;padding:6px 8px;}
+  }
 
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.001s !important;transition-duration:.001s !important;}
@@ -1855,6 +1935,56 @@
     <div class="cr-tip" id="crTip" hidden>💡 <b>아이폰 저장 팁</b><br>이미지를 <b>길게 눌러 '사진에 저장'</b>하거나 상세의 <b>공유</b>를 누르면 공유 시트에서 사진첩으로 담을 수 있어요. 캡션은 <b>복사</b>해서 인스타에 그대로 붙여넣으면 돼요.</div>
   </section>
 
+  <!-- ═══════════ 💡 아이디어 ═══════════ -->
+  <section class="panel" id="panel-ideas" hidden>
+    <div class="id-head">
+      <div>
+        <h2>💡 아이디어 보관함</h2>
+        <p><b id="idCount">0</b>개 · ⭐ 찜 <b id="idStarCount">0</b> · ✅ 완료 <b id="idDoneCount">0</b></p>
+      </div>
+      <button class="id-addbtn" id="idAddBtn" type="button" aria-expanded="false" aria-controls="idForm">+ 내 아이디어 적기</button>
+    </div>
+
+    <form class="id-form" id="idForm" hidden>
+      <label for="idTitle">제목</label>
+      <input id="idTitle" type="text" placeholder="예: 아기 장난감 3개만 남기고 정리한 이유" autocomplete="off" maxlength="60">
+      <label>형식</label>
+      <div class="id-fmtpick" id="idFmtPick" role="group" aria-label="아이디어 형식">
+        <button type="button" data-fmt="reel" class="on" aria-pressed="true">🎬 릴스</button>
+        <button type="button" data-fmt="carousel" aria-pressed="false">🎨 캐러셀</button>
+        <button type="button" data-fmt="blog" aria-pressed="false">📝 블로그</button>
+      </div>
+      <label for="idMemo">메모</label>
+      <textarea id="idMemo" placeholder="방향 · 찍고 싶은 장면 · 참고하고 싶은 계정" maxlength="300"></textarea>
+      <div class="id-formfoot">
+        <button type="button" id="idCancel">취소</button>
+        <button type="submit" class="save">저장</button>
+      </div>
+    </form>
+
+    <div class="cr-search id-search">
+      <span class="mag" aria-hidden="true">🔍</span>
+      <input id="idSearch" type="search" inputmode="search" placeholder="제목·키워드·촬영팁·태그 검색" autocomplete="off" aria-label="아이디어 검색">
+    </div>
+
+    <div class="id-filters" id="idFormatChips" role="group" aria-label="형식 필터">
+      <button type="button" data-fmt="all" class="on">전체</button>
+      <button type="button" data-fmt="reel">🎬 릴스</button>
+      <button type="button" data-fmt="carousel">🎨 캐러셀</button>
+      <button type="button" data-fmt="blog">📝 블로그</button>
+      <button type="button" data-fmt="collab">✨ 시리즈/협찬</button>
+    </div>
+    <div class="id-filters" id="idStatusChips" role="group" aria-label="상태 필터">
+      <button type="button" data-status="all" class="on">전체</button>
+      <button type="button" data-status="star">⭐ 찜한 아이디어</button>
+      <button type="button" data-status="done">✅ 사용 완료</button>
+    </div>
+
+    <div class="id-list" id="idList"></div>
+    <p class="id-empty" id="idEmpty" hidden>조건에 맞는 아이디어가 없어요.<br>검색어를 줄이거나 필터를 '전체'로 바꿔 보세요.</p>
+    <p class="id-note">📋 복사해서 뽀야한테 시키면 그 자리에서 캐러셀·릴스·원고로 만들어 드려요</p>
+  </section>
+
 </div>
 
 <nav class="tabbar" aria-label="메뉴">
@@ -1862,6 +1992,7 @@
     <button class="tab active" type="button" data-tab="home"><span class="t-ico" aria-hidden="true">🏠</span>홈</button>
     <button class="tab" type="button" data-tab="schedule"><span class="t-ico" aria-hidden="true">📅</span>일정</button>
     <button class="tab" type="button" data-tab="carousel"><span class="t-ico" aria-hidden="true">🎨</span>캐러셀</button>
+    <button class="tab" type="button" data-tab="ideas"><span class="t-ico" aria-hidden="true">💡</span>아이디어</button>
     <button class="tab" type="button" data-tab="keyword"><span class="t-ico" aria-hidden="true">🔍</span>키워드</button>
     <button class="tab" type="button" data-tab="talk"><span class="t-ico" aria-hidden="true">💬</span>톡방</button>
   </div>
@@ -2795,6 +2926,275 @@
  ]
 }</script>
 
+<!-- 💡 아이디어 보관함 데이터 (build_v2.py 가 ideas_data.json 으로 치환) -->
+<script id="ideasData" type="application/json">{
+  "version": 1,
+  "updatedAt": "2026-12-13",
+  "items": [
+    {
+      "id": "id-01",
+      "fmt": "reel",
+      "title": "100일 지난 아기, 이제 안 사도 되는 육아템 3개",
+      "badges": ["지금 딱", "저장률 높음"],
+      "guide": [
+        "도입부 — 서랍에서 안 쓰는 육아템 3개를 한 손에 들고 \"이거 다 사 놓고 안 썼어요\"로 시작",
+        "핵심 컷 — ① 신생아 손싸개 ② 금방 작아진 배냇저고리 ③ 한 달 만에 방치된 젖병 건조대, 각 3초 클로즈업",
+        "체크 — 마지막에 \"이건 남겨두세요\" 1개를 남겨 저장할 이유 만들기 · 자막은 잘난체 흰색+노랑"
+      ],
+      "tags": ["#100일아기", "#육아템정리", "#작은집육아", "#출산준비물"],
+      "kw": "100일 아기 안 쓰는 육아템 정리 출산준비물 후회"
+    },
+    {
+      "id": "id-02",
+      "fmt": "reel",
+      "title": "13평 투룸, 아기 옷장 없이 버티는 법",
+      "badges": ["저장률 높음", "작은집"],
+      "guide": [
+        "도입부 — 거실 걸이대 한 칸을 확 열며 \"아기 옷장 없어요. 대신 여기 있어요\"",
+        "핵심 컷 — 걸이대 3구역(외출복·잠옷·다음 사이즈) → 바구니 2개(양말·손수건) → 계절 옷 압축팩",
+        "체크 — 사이즈 라벨 스티커 하나만 보여주고 \"한 칸에 한 사이즈\" 규칙으로 마무리"
+      ],
+      "tags": ["#13평", "#작은집수납", "#아기옷정리", "#투룸육아"],
+      "kw": "13평 투룸 아기 옷장 없이 아기옷 수납 걸이대"
+    },
+    {
+      "id": "id-03",
+      "fmt": "reel",
+      "title": "구급대원 아빠가 퇴근하고 제일 먼저 하는 겨울밤 루틴",
+      "badges": ["겨울 시즌", "찐후기"],
+      "guide": [
+        "도입부 — 현관문 열리는 소리와 \"아빠 왔어요\" 자막, 아기가 고개 돌리는 컷",
+        "핵심 컷 — 손 씻기 → 아기 방 온·습도 확인 → 잠옷 갈아입고 안아 올리기, 3단계 손 클로즈업",
+        "체크 — \"구급대원 아빠가 먼저 보는 건 온도계예요\" 한 줄로 마무리, CTA는 저장"
+      ],
+      "tags": ["#구급대원아빠", "#겨울육아", "#아기방습도", "#육아일상"],
+      "kw": "구급대원 아빠 겨울 아기방 온도 습도 퇴근 루틴"
+    },
+    {
+      "id": "id-04",
+      "fmt": "reel",
+      "title": "100일 지난 아기 밤중 수유, 우리 집은 이 순서로 줄였어요",
+      "badges": ["지금 딱", "저장률 높음"],
+      "guide": [
+        "도입부 — 새벽 3시 알람 화면에서 시작, \"이번 주 우리 집 기록이에요\"",
+        "핵심 컷 — 마지막 수유 시간 적기 → 자기 전 기저귀 → 깨면 바로 안고 재우기, 노트 한 장에 3칸",
+        "체크 — \"아기마다 달라요, 우리 집 기록일 뿐\"을 자막으로 꼭 — 다른 집과 비교하지 않는 톤"
+      ],
+      "tags": ["#밤중수유", "#100일아기", "#수면루틴", "#육아기록"],
+      "kw": "밤중 수유 줄이기 100일 아기 수면 루틴 기록"
+    },
+    {
+      "id": "id-05",
+      "fmt": "reel",
+      "title": "크리스마스 전에 버린 육아템 5개",
+      "badges": ["겨울 시즌", "연말 정리"],
+      "guide": [
+        "도입부 — 트리 옆 박스에 육아템을 담으며 \"크리스마스 전에 비웠어요\"",
+        "핵심 컷 — ① 작아진 옷 ② 한 번 쓴 이유식 도구 ③ 안 맞는 신생아 신발 ④ 포장 뜯은 장난감 ⑤ 겹친 담요",
+        "체크 — 다섯 개를 다 보여주고 \"하나만 버려도 선물 놓을 자리가 생겨요\"로 마무리"
+      ],
+      "tags": ["#크리스마스준비", "#육아템정리", "#연말정리", "#작은집살림"],
+      "kw": "크리스마스 전 육아템 정리 버린 물건 연말 대청소"
+    },
+    {
+      "id": "id-06",
+      "fmt": "reel",
+      "title": "만 원 이하로 만드는 아기방 크리스마스 무드",
+      "badges": ["겨울 시즌", "가성비"],
+      "guide": [
+        "도입부 — 불 끄고 조명만 켠 아기방, \"이거 다 만 원 안쪽이에요\"",
+        "핵심 컷 — 전구 줄 1개 → 창가 오너먼트 3개 → 담요 한 장, 설치 전/후 비교 컷",
+        "체크 — 아기 손 닿는 곳에는 안 걸었다는 안전 한 줄 꼭 넣기"
+      ],
+      "tags": ["#크리스마스인테리어", "#아기방꾸미기", "#겨울무드", "#가성비육아"],
+      "kw": "아기방 크리스마스 꾸미기 만원 이하 조명 오너먼트"
+    },
+    {
+      "id": "id-07",
+      "fmt": "carousel",
+      "title": "100일 아기 겨울 외출, 이 7가지만 챙기면 돼요",
+      "badges": ["겨울 시즌", "저장률 높음"],
+      "guide": [
+        "표지 — \"겨울 외출, 7가지만 챙기세요\" 큰 글씨 + 아기 외출복 한 컷",
+        "본문 — ① 겉싸개 ② 여분 내복 ③ 기저귀 3장 ④ 물티슈 ⑤ 손수건 ⑥ 수유용품 ⑦ 체온계, 한 장에 하나",
+        "마무리 — 체크리스트로 다시 정리 + \"저장해두고 현관에서 확인\" 유도"
+      ],
+      "tags": ["#겨울외출", "#아기외출준비물", "#100일아기", "#육아체크리스트"],
+      "kw": "100일 아기 겨울 외출 준비물 체크리스트 7가지"
+    },
+    {
+      "id": "id-08",
+      "fmt": "carousel",
+      "title": "13평 작은집 아기용품 수납 Before / After 5장",
+      "badges": ["저장률 높음", "작은집"],
+      "guide": [
+        "표지 — 어질러진 거실 Before 컷 + \"13평에 아기용품 다 들여놓기\"",
+        "본문 — Before/After 3쌍(거실·주방·욕실) + 실제로 쓴 바구니·서랍칸 이름",
+        "마무리 — \"버린 것 3개\" 목록으로 신뢰 만들고 저장 CTA"
+      ],
+      "tags": ["#13평", "#작은집수납", "#아기용품정리", "#비포애프터"],
+      "kw": "13평 아기용품 수납 비포애프터 작은집 정리"
+    },
+    {
+      "id": "id-09",
+      "fmt": "carousel",
+      "title": "100일 지나면 확인할 육아 지원금 5가지",
+      "badges": ["검색 유입", "정보형"],
+      "guide": [
+        "표지 — \"100일 지나면 챙길 돈이 따로 있어요\" (금액 대신 '확인'에 초점)",
+        "본문 — 아동수당 · 부모급여 · 영아보육료 · 지자체 출산지원 · 보육료 지원, 각 장에 '어디서 확인하는지'만",
+        "마무리 — \"제도는 바뀌니 신청 전에 꼭 확인\" 안내 + 저장 CTA"
+      ],
+      "tags": ["#육아지원금", "#아동수당", "#부모급여", "#영아보육료"],
+      "kw": "100일 아기 육아 지원금 아동수당 부모급여 영아보육료 신청"
+    },
+    {
+      "id": "id-10",
+      "fmt": "carousel",
+      "title": "겨울 아기 피부, 순서만 바꿔도 덜 건조해요",
+      "badges": ["겨울 시즌", "저장률 높음"],
+      "guide": [
+        "표지 — 아기 팔뚝 클로즈업 + \"목욕 후 3분이 승부\"",
+        "본문 — 물기 살짝 남았을 때 로션 → 입가·볼은 따로 → 실내 습도 확인, 3장",
+        "마무리 — \"아이가 아프면 병원이 먼저\" 안내 한 장"
+      ],
+      "tags": ["#겨울아기피부", "#목욕후로션", "#아기보습", "#육아정보"],
+      "kw": "겨울 아기 피부 건조 목욕 후 로션 순서 보습"
+    },
+    {
+      "id": "id-11",
+      "fmt": "carousel",
+      "title": "구급대원 아빠가 집에서 먼저 보는 안전 6곳",
+      "badges": ["저장률 높음", "겨울 시즌"],
+      "guide": [
+        "표지 — 집 안을 한 바퀴 도는 손전등 컷 + \"여기부터 봐요\"",
+        "본문 — 콘센트 · 문틈 · 욕실 바닥 · 침대 주변 · 난방기 코드 · 창가, 6장에 한 곳씩",
+        "마무리 — \"오늘 하나만 바꿔도 달라져요\" + 저장 CTA"
+      ],
+      "tags": ["#아기안전", "#집안안전점검", "#구급대원아빠", "#겨울육아"],
+      "kw": "아기 있는 집 안전 점검 콘센트 문틈 욕실 겨울"
+    },
+    {
+      "id": "id-12",
+      "fmt": "carousel",
+      "title": "100일 아기 크리스마스 선물, 안 사도 되는 것 4가지",
+      "badges": ["겨울 시즌", "찐후기"],
+      "guide": [
+        "표지 — 선물 박스 위에 \"이건 아직이에요\" 스티커",
+        "본문 — ① 작은 부품 장난감 ② 털 많은 인형 ③ 사이즈 큰 옷 ④ 돌 전용 이유식 세트, 이유 한 줄씩",
+        "마무리 — \"대신 사면 좋은 것 3개\"로 반전 주고 저장 유도"
+      ],
+      "tags": ["#크리스마스선물", "#100일아기", "#육아템추천", "#겨울시즌"],
+      "kw": "100일 아기 크리스마스 선물 안 사도 되는 것"
+    },
+    {
+      "id": "id-13",
+      "fmt": "blog",
+      "title": "100일 아기 겨울 외출, 실제로 챙긴 것만 적었어요",
+      "badges": ["검색 유입", "정보형"],
+      "guide": [
+        "도입 — \"겨울에 100일 아기 데리고 나갈 때\" 검색어 그대로, 첫 문단에 결론 3줄",
+        "본문 — 가방 실제 구성 사진 + 안 챙긴 것 + 현관 체크 순서, 공백 포함 1,200~1,300자",
+        "체크 — 소제목 4개, 마지막에 체크리스트 표, 이모지 없이 구어체"
+      ],
+      "tags": ["#100일아기외출", "#겨울외출", "#육아블로그", "#외출준비물"],
+      "kw": "100일 아기 겨울 외출 가방 실제 준비물 후기"
+    },
+    {
+      "id": "id-14",
+      "fmt": "blog",
+      "title": "영아보육료·아동수당, 100일 지나고 정리한 신청 순서",
+      "badges": ["검색 유입", "정보형"],
+      "guide": [
+        "도입 — \"출생신고 때 하고, 100일쯤 다시 보는 것\" 두 갈래로 정리",
+        "본문 — 신청처·필요 서류·확인 방법을 표로, 제도별 한 문단씩",
+        "체크 — \"바뀐 제도는 신청 전 확인\" 문단 꼭 넣고 개인 금액은 쓰지 않기"
+      ],
+      "tags": ["#아동수당신청", "#영아보육료", "#육아지원금", "#정부지원"],
+      "kw": "영아보육료 아동수당 신청 순서 서류 정부지원 정리"
+    },
+    {
+      "id": "id-15",
+      "fmt": "blog",
+      "title": "옷장 없이 사는 13평, 아기 옷 정리 3구역",
+      "badges": ["검색 유입", "작은집"],
+      "guide": [
+        "도입 — \"아기 옷장을 안 만들었어요. 대신 3구역\" 첫 줄에 결론",
+        "본문 — 걸이대·바구니·보관박스 사진과 각 구역 규칙, 실패한 방법도 한 단락",
+        "체크 — 다음 사이즈로 넘기는 시점 기준(몸무게·개월) 한 줄"
+      ],
+      "tags": ["#13평아파트", "#아기옷정리", "#작은집수납", "#투룸육아"],
+      "kw": "13평 아파트 아기 옷장 없이 아기옷 정리 3구역"
+    },
+    {
+      "id": "id-16",
+      "fmt": "blog",
+      "title": "아기 있는 집 크리스마스, 이렇게 준비했어요",
+      "badges": ["겨울 시즌", "검색 유입"],
+      "guide": [
+        "도입 — \"아기 생기고 첫 크리스마스, 바뀐 것 3가지\"",
+        "본문 — 트리 위치·조명·선물 준비를 사진과 함께, 안전 기준 한 단락",
+        "체크 — 손 닿는 곳 장식은 뺐다는 것, 정리 후 사진으로 마무리"
+      ],
+      "tags": ["#아기랑크리스마스", "#첫크리스마스", "#홈파티", "#겨울인테리어"],
+      "kw": "아기 있는 집 크리스마스 준비 트리 안전 첫 크리스마스"
+    },
+    {
+      "id": "id-17",
+      "fmt": "blog",
+      "title": "겨울 아기방 환기·습도, 우리 집 기준 표로 정리",
+      "badges": ["정보형", "겨울 시즌"],
+      "guide": [
+        "도입 — \"환기 몇 분, 습도 몇 %\" 숫자로 바로 답 주기",
+        "본문 — 하루 3번 시간대 · 환기 중 아기 위치 · 가습기 관리, 표 2개",
+        "체크 — \"아이가 아프면 전문가 안내 우선\" 한 문단, 측정기 사진"
+      ],
+      "tags": ["#아기방환기", "#겨울가습", "#실내습도", "#육아정보"],
+      "kw": "겨울 아기방 환기 시간 습도 가습기 관리 표"
+    },
+    {
+      "id": "id-18",
+      "fmt": "collab",
+      "title": "🎄 겨울 아기 외출 시리즈 3편 묶음",
+      "badges": ["시리즈 1편", "겨울 시즌"],
+      "guide": [
+        "1편 — 겨울 외출 7가지(캐러셀) → 2편 — 실제 가방 구성(릴스) → 3편 — 다녀온 곳 후기(블로그)",
+        "연결 — 1편 마지막 장에 \"2편에서 가방 열어요\" 예고, 3편에 1·2편 링크",
+        "체크 — 세 편 업로드 간격 3일, 같은 표지 톤 유지"
+      ],
+      "tags": ["#시리즈기획", "#겨울외출", "#콘텐츠기획", "#릴스시리즈"],
+      "kw": "겨울 아기 외출 시리즈 3편 릴스 블로그 연결"
+    },
+    {
+      "id": "id-19",
+      "fmt": "collab",
+      "title": "협찬·공구 후보: 아기 수납 바구니 3종 비교 (수납 시리즈 2편)",
+      "badges": ["협찬 후보", "작은집"],
+      "guide": [
+        "구성 — 같은 자리(거실 걸이대 아래)에 3종을 바꿔 놓고 Before/After 3컷",
+        "비교 축 — 크기 · 손잡이 · 세탁 가능 여부, 가격은 \"만 원대\"처럼 범위로만 표기",
+        "체크 — 협찬 사실은 캡션 하단에 표기, 미션(사진·영상 장수)은 먼저 확인하고 진행"
+      ],
+      "tags": ["#협찬", "#아기수납", "#바구니비교", "#13평수납"],
+      "kw": "아기 수납 바구니 비교 협찬 공구 후보 작은집"
+    },
+    {
+      "id": "id-20",
+      "fmt": "collab",
+      "title": "🏠 13평 작은집 수납 시리즈 4편 로드맵",
+      "badges": ["시리즈 기획", "저장률 높음"],
+      "guide": [
+        "1편 — 아기 옷 3구역 → 2편 — 주방 한 칸 → 3편 — 욕실 바구니 → 4편 — 1년 정리 회고",
+        "연결 — 모든 편 표지 오른쪽 위에 \"작은집 수납 1/4\" 표기",
+        "체크 — 4편 끝에 \"우리 집 최종 배치도\" 한 장으로 묶어 저장 유도"
+      ],
+      "tags": ["#시리즈기획", "#작은집수납", "#13평", "#콘텐츠로드맵"],
+      "kw": "13평 작은집 수납 시리즈 4편 로드맵 기획"
+    }
+  ]
+}
+</script>
+
 <div class="modal cr-modal" id="crModal" role="dialog" aria-modal="true" aria-labelledby="crModalTitle">
   <div class="cr-card">
     <div class="cr-cardhead">
@@ -2879,6 +3279,7 @@
     schedule: document.getElementById('panel-schedule'),
     keyword: document.getElementById('panel-keyword'),
     carousel: document.getElementById('panel-carousel'),
+    ideas: document.getElementById('panel-ideas'),
     talk: document.getElementById('panel-talk')
   };
   function switchTab(name){
@@ -4780,6 +5181,201 @@
     });
     window.AongCarousels = { items: CR_ITEMS, open: crOpen, close: crClose };
   }
+
+  /* ── 💡 아이디어 보관함 ─────────────────────────────── */
+  var ID_STATE_KEY = 'som_ideas_state';
+  var ID_MINE_KEY = 'som_ideas_mine';
+  var ID_FMT_NAME = { reel:'릴스', carousel:'캐러셀', blog:'블로그', collab:'협찬·시리즈 콘텐츠' };
+  var ID_FMT_BADGE = { reel:'🎬 릴스', carousel:'🎨 캐러셀', blog:'📝 블로그', collab:'✨ 협찬·공구' };
+  var ID_BASE = [];
+  try {
+    var idRaw = JSON.parse((document.getElementById('ideasData') || {}).textContent || '{}');
+    ID_BASE = (idRaw && idRaw.items) ? idRaw.items : [];
+  } catch(e){ ID_BASE = []; }
+
+  var idListEl = document.getElementById('idList');
+  var idEmptyEl = document.getElementById('idEmpty');
+  var idSearchEl = document.getElementById('idSearch');
+  var idFmtChips = document.getElementById('idFormatChips');
+  var idStatusChips = document.getElementById('idStatusChips');
+  var idAddBtn = document.getElementById('idAddBtn');
+  var idForm = document.getElementById('idForm');
+  var idTitleInput = document.getElementById('idTitle');
+  var idMemoInput = document.getElementById('idMemo');
+  var idFmtPick = document.getElementById('idFmtPick');
+  var idQ = '', idFmtFilter = 'all', idStatusFilter = 'all', idNewFmt = 'reel';
+
+  function idEsc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  }
+  function idRead(key, fb){
+    try { var v = JSON.parse(localStorage.getItem(key)); return (v == null) ? fb : v; } catch(e){ return fb; }
+  }
+  function idWrite(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
+  function idState(){ var s = idRead(ID_STATE_KEY, {}); return (s && typeof s === 'object') ? s : {}; }
+  function idMine(){ var m = idRead(ID_MINE_KEY, []); return Array.isArray(m) ? m : []; }
+
+  /* 내 아이디어(최신순) + 기본 아이디어 */
+  function idItems(){
+    var mine = idMine().map(function(x){
+      return {
+        id: x.id, fmt: (x.fmt || 'reel'), title: x.title || '', mine: true,
+        memo: x.memo || '', badges: [],
+        guide: x.memo ? ['메모 — ' + x.memo] : [],
+        tags: [], kw: ''
+      };
+    });
+    return mine.concat(ID_BASE);
+  }
+  function idPrompt(it){
+    var points = (it.guide || []).map(function(g){
+      var i = g.indexOf('—');
+      return (i > 0 ? g.slice(i + 1) : g).trim();
+    }).filter(Boolean).join(' / ');
+    return '이 아이디어로 ' + (ID_FMT_NAME[it.fmt] || '콘텐츠') + ' 만들어줘: ' + it.title + (points ? ' - ' + points : '');
+  }
+
+  function idRender(){
+    var st = idState();
+    var q = idQ.trim().toLowerCase();
+    var all = idItems();
+    var list = all.filter(function(it){
+      if (idFmtFilter !== 'all' && it.fmt !== idFmtFilter) return false;
+      var s = st[it.id] || {};
+      if (idStatusFilter === 'star' && !s.star) return false;
+      if (idStatusFilter === 'done' && !s.done) return false;
+      if (q){
+        var hay = [it.title, it.kw || '', it.memo || '', (it.tags || []).join(' '), (it.guide || []).join(' ')].join(' ').toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+
+    idListEl.innerHTML = list.map(function(it){
+      var s = st[it.id] || {};
+      var guides = (it.guide || []).map(function(g){
+        var i = g.indexOf('—');
+        var body = (i > 0)
+          ? '<b>' + idEsc(g.slice(0, i).trim()) + '</b> ' + idEsc(g.slice(i + 1).trim())
+          : idEsc(g);
+        return '<li>' + body + '</li>';
+      }).join('');
+      var badges = (it.badges || []).map(function(b){ return '<span class="id-pt">' + idEsc(b) + '</span>'; }).join('');
+      var tags = (it.tags || []).map(function(t){ return '<span>' + idEsc(t) + '</span>'; }).join('');
+      return '<article class="id-card' + (s.done ? ' is-done' : '') + (s.star ? ' is-star' : '') + '" data-id="' + idEsc(it.id) + '">' +
+        '<div class="id-badges">' +
+          '<span class="id-fmt ' + idEsc(it.fmt) + '">' + (ID_FMT_BADGE[it.fmt] || '💡 아이디어') + '</span>' +
+          (it.mine ? '<span class="id-mine">내 메모</span>' : '') + badges +
+        '</div>' +
+        '<h3 class="id-tt">' + idEsc(it.title) + '</h3>' +
+        (guides ? '<ul class="id-guide">' + guides + '</ul>' : '') +
+        (tags ? '<div class="id-tags">' + tags + '</div>' : '') +
+        '<div class="id-acts">' +
+          '<button class="id-act star" type="button" data-act="star" aria-pressed="' + (s.star ? 'true' : 'false') + '">' + (s.star ? '⭐ 찜함' : '☆ 찜') + '</button>' +
+          '<button class="id-act done" type="button" data-act="done" aria-pressed="' + (s.done ? 'true' : 'false') + '">' + (s.done ? '✅ 완료됨' : '✅ 완료') + '</button>' +
+          (it.mine ? '<button class="id-act del" type="button" data-act="del">🗑 삭제</button>' : '') +
+          '<button class="id-act copy" type="button" data-act="copy">📋 복사해서 뽀야한테 시키기</button>' +
+        '</div></article>';
+    }).join('');
+
+    idEmptyEl.hidden = list.length > 0;
+    var stars = 0, dones = 0;
+    all.forEach(function(it){ var s = st[it.id] || {}; if (s.star) stars++; if (s.done) dones++; });
+    document.getElementById('idCount').textContent = all.length;
+    document.getElementById('idStarCount').textContent = stars;
+    document.getElementById('idDoneCount').textContent = dones;
+  }
+
+  idListEl.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-act]');
+    if (!b) return;
+    var card = b.closest('.id-card');
+    if (!card) return;
+    var id = card.dataset.id, act = b.dataset.act;
+    var item = null;
+    idItems().forEach(function(x){ if (x.id === id) item = x; });
+    if (!item) return;
+
+    if (act === 'copy'){
+      copyText(idPrompt(item));
+      toast('복사했어요! 뽀야 채팅창에 붙여넣어 주세요');
+      return;
+    }
+    if (act === 'del'){
+      idWrite(ID_MINE_KEY, idMine().filter(function(x){ return x.id !== id; }));
+      var stDel = idState(); delete stDel[id]; idWrite(ID_STATE_KEY, stDel);
+      idRender();
+      toast('내 아이디어를 지웠어요');
+      return;
+    }
+    var st = idState();
+    var cur = st[id] || {};
+    if (act === 'star') cur.star = !cur.star;
+    else if (act === 'done') cur.done = !cur.done;
+    else return;
+    st[id] = cur;
+    idWrite(ID_STATE_KEY, st);
+    idRender();
+    if (act === 'done') toast(cur.done ? '✅ 사용 완료로 표시했어요' : '완료 표시를 풀었어요');
+    else toast(cur.star ? '⭐ 찜한 아이디어에 담았어요' : '찜을 풀었어요');
+  });
+
+  idFmtChips.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-fmt]');
+    if (!b) return;
+    idFmtFilter = b.dataset.fmt;
+    Array.prototype.forEach.call(idFmtChips.querySelectorAll('button'), function(x){ x.classList.toggle('on', x === b); });
+    idRender();
+  });
+  idStatusChips.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-status]');
+    if (!b) return;
+    idStatusFilter = b.dataset.status;
+    Array.prototype.forEach.call(idStatusChips.querySelectorAll('button'), function(x){ x.classList.toggle('on', x === b); });
+    idRender();
+  });
+  idSearchEl.addEventListener('input', function(){ idQ = idSearchEl.value || ''; idRender(); });
+
+  function idOpenForm(open){
+    idForm.hidden = !open;
+    idAddBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    idAddBtn.textContent = open ? '✕ 닫기' : '+ 내 아이디어 적기';
+    if (open){ window.setTimeout(function(){ try { idTitleInput.focus(); } catch(e){} }, 80); }
+  }
+  idAddBtn.addEventListener('click', function(){ idOpenForm(idForm.hidden); });
+  document.getElementById('idCancel').addEventListener('click', function(){ idOpenForm(false); });
+  idFmtPick.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-fmt]');
+    if (!b) return;
+    idNewFmt = b.dataset.fmt;
+    Array.prototype.forEach.call(idFmtPick.querySelectorAll('button'), function(x){
+      var on = (x === b); x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+  idForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var title = (idTitleInput.value || '').trim();
+    if (!title){ toast('제목을 먼저 적어 주세요'); idTitleInput.focus(); return; }
+    var mine = idMine();
+    mine.unshift({
+      id: 'u-' + Date.now(), fmt: idNewFmt, title: title.slice(0, 60),
+      memo: (idMemoInput.value || '').trim().slice(0, 300),
+      createdAt: new Date().toISOString()
+    });
+    idWrite(ID_MINE_KEY, mine);
+    idTitleInput.value = ''; idMemoInput.value = '';
+    idOpenForm(false);
+    idQ = ''; idFmtFilter = 'all'; idStatusFilter = 'all';
+    idSearchEl.value = '';
+    Array.prototype.forEach.call(idFmtChips.querySelectorAll('button'), function(x){ x.classList.toggle('on', x.dataset.fmt === 'all'); });
+    Array.prototype.forEach.call(idStatusChips.querySelectorAll('button'), function(x){ x.classList.toggle('on', x.dataset.status === 'all'); });
+    idRender();
+    toast('내 아이디어에 담았어요 · 맨 위에 있어요');
+  });
+
+  idRender();
 
   renderChat(false);
   switchTab('home');
