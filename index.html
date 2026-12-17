@@ -740,6 +740,60 @@
     background:var(--card);font-size:9.5px;font-weight:700;color:var(--muted);box-shadow:var(--shadow-soft);}
   .tbtn.sync{color:var(--accent-dark);}
 
+  /* ── 🤝 AI 협업 보드 (data/collab.json) ── */
+  .collab{margin-top:10px;border-radius:16px;border:1px solid rgba(214,166,74,.42);background:var(--card);
+    box-shadow:0 4px 14px rgba(190,140,60,.10);overflow:hidden;}
+  .cb-head{display:flex;align-items:center;gap:6px;width:100%;padding:10px 11px;text-align:left;
+    background:linear-gradient(135deg,#FFF9E8 0%,#FFEFD7 100%);}
+  .cb-head .cb-emoji{flex:none;font-size:14px;line-height:1;}
+  .cb-head .cb-tt{font-size:11.5px;font-weight:800;letter-spacing:-.35px;color:#A2521C;white-space:nowrap;}
+  .cb-head .cb-sub{font-size:8.5px;font-weight:800;color:#8A7358;background:#fff;border:1px solid rgba(214,166,74,.45);
+    padding:2px 6px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .cb-head .cb-caret{margin-left:auto;flex:none;font-size:10px;color:#9A876D;transition:transform .2s;}
+  .collab.folded .cb-head .cb-caret{transform:rotate(180deg);}
+  .collab.folded .cb-body{display:none;}
+  .cb-body{padding:10px 11px 11px;border-top:1px solid rgba(214,166,74,.28);}
+  .cb-sec + .cb-sec{margin-top:9px;padding-top:8px;border-top:1px dashed rgba(190,140,60,.3);}
+  .cb-sec-h{display:flex;align-items:center;gap:4px;margin-bottom:4px;font-size:9px;font-weight:800;
+    letter-spacing:-.1px;color:var(--muted);}
+  .cb-sec-h .n{margin-left:auto;color:var(--accent-dark);font-size:8.5px;}
+  .cb-msgs,.cb-tasks{margin:0;padding:0;list-style:none;}
+  .cb-msg{display:flex;gap:5px;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--line);}
+  .cb-msg:last-child{border-bottom:0;padding-bottom:0;}
+  .cb-who{flex:none;font-size:8.5px;font-weight:800;line-height:1.35;padding:2px 6px;border-radius:99px;
+    background:var(--lemon);border:1px solid rgba(214,166,74,.45);color:var(--pill-active-text);}
+  .cb-who.muse{background:#F1E6FA;border-color:#DCC7EF;color:#6B4A86;}
+  .cb-who.claude{background:#E4EDF8;border-color:#C9DAEC;color:#3F5F80;}
+  .cb-msg .tx{flex:1;min-width:0;font-size:10.5px;line-height:1.55;letter-spacing:-.2px;color:var(--text);word-break:break-word;}  .cb-msg .tx .tg{display:inline-block;margin-right:3px;padding:1px 4px;border-radius:5px;background:var(--accent-soft);
+    font-size:8px;font-weight:800;color:var(--accent-dark);vertical-align:1px;}
+  .cb-msg .tm{display:inline-block;margin-left:5px;font-size:8px;font-weight:700;color:var(--muted);white-space:nowrap;vertical-align:1px;opacity:.85;}
+  .cb-task{display:flex;gap:5px;align-items:flex-start;padding:4px 0;}
+  .cb-st{flex:none;font-size:7.5px;font-weight:800;padding:2px 5px;border-radius:99px;line-height:1.35;
+    background:var(--sand);border:1px solid var(--line);color:var(--muted);white-space:nowrap;}
+  .cb-st.doing{background:var(--lemon);border-color:rgba(214,166,74,.5);color:#8A4A16;}
+  .cb-st.done{background:#EAF0DF;border-color:#CFDCC0;color:#4C6A34;}
+  .cb-task .tt{flex:1;min-width:0;font-size:10.5px;line-height:1.5;letter-spacing:-.2px;word-break:keep-all;}
+  .cb-task .tt b{font-weight:800;}
+  .cb-task .tt .mt{display:block;margin-top:1px;font-size:8.5px;font-weight:600;color:var(--muted);letter-spacing:-.1px;}
+  .cb-task .tt .mt .who{font-weight:800;color:var(--accent-dark);}
+  .cb-empty{margin:2px 0;font-size:9.5px;line-height:1.6;color:var(--muted);letter-spacing:-.2px;}
+  .cb-more{display:block;width:100%;margin-top:5px;padding:5px;border-radius:9px;border:1px dashed rgba(190,140,60,.4);
+    background:transparent;font-size:8.5px;font-weight:800;color:var(--accent-dark);}
+  .cb-note{margin:8px 0 0;font-size:8.5px;line-height:1.5;color:var(--muted);letter-spacing:-.2px;word-break:keep-all;}
+  html[data-theme="night"] .collab{border-color:rgba(214,166,74,.3);box-shadow:0 4px 14px rgba(0,0,0,.28);}
+  html[data-theme="night"] .cb-head{background:linear-gradient(135deg,#3B3022 0%,#33291D 100%);}
+  html[data-theme="night"] .cb-head .cb-tt{color:#F6C084;}
+  html[data-theme="night"] .cb-head .cb-sub{background:#2A241E;border-color:rgba(214,166,74,.4);color:#DCCBB4;}
+  html[data-theme="night"] .cb-body{border-top-color:rgba(214,166,74,.22);}
+  html[data-theme="night"] .cb-who{background:#4A3A22;border-color:rgba(214,166,74,.4);color:#F3DDB8;}
+  html[data-theme="night"] .cb-who.muse{background:#3B2E48;border-color:#54406B;color:#DCC7EF;}
+  html[data-theme="night"] .cb-who.claude{background:#27333F;border-color:#3C5265;color:#C6DCEF;}
+  html[data-theme="night"] .cb-st{background:#332B23;border-color:#3B322A;color:#B7A894;}
+  html[data-theme="night"] .cb-st.doing{background:#4A3A22;border-color:rgba(214,166,74,.45);color:#F3C089;}
+  html[data-theme="night"] .cb-st.done{background:#2F3529;border-color:#4C5740;color:#C4D4B2;}
+  html[data-theme="night"] .cb-more{border-color:rgba(214,166,74,.3);}
+  @media (max-width:360px){ .cb-head .cb-tt{font-size:11px;} .cb-head .cb-sub{display:none;} }
+
   .chatbox{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:11px 11px 13px;
     box-shadow:var(--shadow-soft);min-height:330px;transition:background-color .4s ease,border-color .4s ease;}
   .dayline{display:flex;align-items:center;justify-content:center;margin:2px 0 11px;}
@@ -1080,6 +1134,9 @@
     background:var(--sand);color:var(--accent-dark);}
   .id-mine{font-size:8.5px;font-weight:800;letter-spacing:-.1px;padding:3px 6px;border-radius:6px;
     background:var(--accent);color:#fff;}
+  .id-ai{font-size:8.5px;font-weight:800;letter-spacing:-.1px;padding:3px 6px;border-radius:6px;
+    background:#F1E6FA;border:1px solid #DCC7EF;color:#6B4A86;}
+  html[data-theme="night"] .id-ai{background:#3B2E48;border-color:#54406B;color:#DCC7EF;}
   .id-tt{margin:6px 0 0;font-size:12.5px;font-weight:800;line-height:1.38;letter-spacing:-.35px;}
   .id-guide{margin:7px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px;}
   .id-guide li{position:relative;padding-left:8px;font-size:10.5px;line-height:1.55;color:var(--text);letter-spacing:-.2px;}
@@ -1876,6 +1933,28 @@
       </div>
     </div>
 
+    <!-- 🤝 AI 협업 보드 — data/collab.json (뽀야·뮤즈·클로드) -->
+    <div class="collab" id="collabBoard" hidden>
+      <button class="cb-head" id="cbToggle" type="button" aria-expanded="true" aria-controls="cbBody">
+        <span class="cb-emoji" aria-hidden="true">🤝</span>
+        <span class="cb-tt">AI 협업 보드</span>
+        <span class="cb-sub">뽀야 · 뮤즈 · 클로드</span>
+        <span class="cb-caret" aria-hidden="true">⌃</span>
+      </button>
+      <div class="cb-body" id="cbBody">
+        <div class="cb-sec">
+          <div class="cb-sec-h"><span>💬 남긴 메모</span><span class="n" id="cbMsgCount"></span></div>
+          <ul class="cb-msgs" id="cbMsgs"></ul>
+          <button class="cb-more" id="cbMsgMore" type="button" hidden>이전 메모 더 보기</button>
+        </div>
+        <div class="cb-sec">
+          <div class="cb-sec-h"><span>📌 같이 할 일</span><span class="n" id="cbTaskCount"></span></div>
+          <ul class="cb-tasks" id="cbTasks"></ul>
+        </div>
+        <p class="cb-note" id="cbNote">data/collab.json에서 불러와요</p>
+      </div>
+    </div>
+
     <div class="talk-top" id="talkWho" aria-label="톡방 대화 상대 선택">
       <button class="mchip on" type="button" data-who="all" aria-pressed="true">🫧 전체</button>
       <button class="mchip c1" type="button" data-who="oli" aria-pressed="false" aria-label="올이 · 총괄에게 말하기"><i aria-hidden="true">🐤</i>올이</button>
@@ -1982,7 +2061,7 @@
 
     <div class="id-list" id="idList"></div>
     <p class="id-empty" id="idEmpty" hidden>조건에 맞는 아이디어가 없어요.<br>검색어를 줄이거나 필터를 '전체'로 바꿔 보세요.</p>
-    <p class="id-note">📋 복사해서 뽀야한테 시키면 그 자리에서 캐러셀·릴스·원고로 만들어 드려요</p>
+    <p class="id-note">📋 복사해서 뽀야한테 시키면 그 자리에서 캐러셀·릴스·원고로 만들어 드려요<br>🤝 뮤즈·클로드가 남긴 아이디어는 '🤖 제안' 배지로 함께 보여요</p>
   </section>
 
 </div>
@@ -5279,6 +5358,7 @@
   var ID_FMT_NAME = { reel:'릴스', carousel:'캐러셀', blog:'블로그', collab:'협찬·시리즈 콘텐츠' };
   var ID_FMT_BADGE = { reel:'🎬 릴스', carousel:'🎨 캐러셀', blog:'📝 블로그', collab:'✨ 협찬·공구' };
   var ID_BASE = [];
+  var ID_COLLAB = [];  /* data/collab.json 의 ideas — 불러오면 채워진다 */
   try {
     var idRaw = JSON.parse((document.getElementById('ideasData') || {}).textContent || '{}');
     ID_BASE = (idRaw && idRaw.items) ? idRaw.items : [];
@@ -5318,7 +5398,7 @@
         tags: [], kw: ''
       };
     });
-    return mine.concat(ID_BASE);
+    return mine.concat(ID_COLLAB || []).concat(ID_BASE);
   }
   function idPrompt(it){
     var points = (it.guide || []).map(function(g){
@@ -5358,7 +5438,8 @@
       return '<article class="id-card' + (s.done ? ' is-done' : '') + (s.star ? ' is-star' : '') + '" data-id="' + idEsc(it.id) + '">' +
         '<div class="id-badges">' +
           '<span class="id-fmt ' + idEsc(it.fmt) + '">' + (ID_FMT_BADGE[it.fmt] || '💡 아이디어') + '</span>' +
-          (it.mine ? '<span class="id-mine">내 메모</span>' : '') + badges +
+          (it.mine ? '<span class="id-mine">내 메모</span>' : '') +
+          (it.by ? '<span class="id-ai">🤖 ' + idEsc(it.by) + '</span>' : '') + badges +
         '</div>' +
         '<h3 class="id-tt">' + idEsc(it.title) + '</h3>' +
         (guides ? '<ul class="id-guide">' + guides + '</ul>' : '') +
@@ -5465,6 +5546,151 @@
     idRender();
     toast('내 아이디어에 담았어요 · 맨 위에 있어요');
   });
+
+  /* ── 🤝 AI 협업 보드 (data/collab.json · 뽀야·뮤즈·클로드) ───────
+     페이지를 열 때 data/collab.json 을 한 번 읽어 와서 톡방 탭 맨 위에 보여 준다.
+     읽기 실패(오프라인·file://)해도 이 카드만 비고 나머지 기능·PIN 잠금은 그대로다. */
+  var CB_MAX_MSG = 4;
+  var cbBoardEl = document.getElementById('collabBoard');
+  var cbToggleEl = document.getElementById('cbToggle');
+  var cbMsgsEl = document.getElementById('cbMsgs');
+  var cbTasksEl = document.getElementById('cbTasks');
+  var cbMsgCountEl = document.getElementById('cbMsgCount');
+  var cbTaskCountEl = document.getElementById('cbTaskCount');
+  var cbMoreEl = document.getElementById('cbMsgMore');
+  var cbNoteEl = document.getElementById('cbNote');
+  var cbData = null, cbShowAll = false;
+
+  function cbWhoCls(a){
+    var k = String(a == null ? '' : a).trim();
+    if (k === '뮤즈') return ' muse';
+    if (k === '클로드') return ' claude';
+    return '';
+  }
+  function cbStamp(s){
+    var m = String(s == null ? '' : s).match(/(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
+    if (m) return (+m[2]) + '/' + (+m[3]) + ' ' + m[4] + ':' + m[5];
+    return String(s == null ? '' : s).slice(0, 12);
+  }
+  function cbDay(s){
+    var m = String(s == null ? '' : s).match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return (+m[2]) + '/' + (+m[3]);
+    return String(s == null ? '' : s).slice(0, 10);
+  }
+  function cbMsgTime(s){
+    var m = String(s == null ? '' : s).match(/(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
+    if (!m) return String(s == null ? '' : s).slice(0, 12);
+    var now = new Date();
+    var same = (+m[1] === now.getFullYear() && (+m[2]) === (now.getMonth() + 1) && (+m[3]) === now.getDate());
+    return (same ? '' : (+m[2]) + '/' + (+m[3]) + ' ') + m[4] + ':' + m[5];
+  }
+  function cbStatus(s){
+    var k = String(s == null ? '' : s).trim().toLowerCase();
+    if (k === 'done' || k === '끝냄' || k === '완료') return { label: '끝냄', cls: ' done', rank: 2 };
+    if (k === 'doing' || k === '하는 중' || k === '진행중') return { label: '하는 중', cls: ' doing', rank: 0 };
+    return { label: '할 일', cls: '', rank: 1 };
+  }
+
+  function cbRender(){
+    if (!cbBoardEl) return;
+    cbBoardEl.hidden = false;
+
+    if (!cbData){
+      cbMsgCountEl.textContent = '';
+      cbTaskCountEl.textContent = '';
+      cbMsgsEl.innerHTML = '<li class="cb-empty">지금은 협업 보드 데이터를 못 불러왔어요 · 나머지 기능은 그대로 쓸 수 있어요</li>';
+      cbTasksEl.innerHTML = '<li class="cb-empty">—</li>';
+      if (cbMoreEl) cbMoreEl.hidden = true;
+      cbNoteEl.textContent = 'data/collab.json · 오프라인이거나 파일이 없으면 이 칸만 비어요';
+      return;
+    }
+
+    var msgs = Array.isArray(cbData.messages) ? cbData.messages.slice() : [];
+    var tasks = Array.isArray(cbData.tasks) ? cbData.tasks.slice() : [];
+
+    msgs.sort(function(a, b){ return String((a && a.time) || '').localeCompare(String((b && b.time) || '')); });
+    var shown = cbShowAll ? msgs : msgs.slice(-CB_MAX_MSG);
+    cbMsgsEl.innerHTML = shown.map(function(m){
+      var who = String((m && m.author) || '').trim() || 'AI';
+      var tag = String((m && m.tag) || '').trim();
+      return '<li class="cb-msg">' +
+        '<span class="cb-who' + cbWhoCls(who) + '">' + idEsc(who) + '</span>' +
+        '<span class="tx">' + (tag ? '<span class="tg">' + idEsc(tag) + '</span>' : '') + idEsc(m && m.text) +
+          '<span class="tm">' + idEsc(cbMsgTime(m && m.time)) + '</span></span>' +
+      '</li>';
+    }).join('') || '<li class="cb-empty">아직 남긴 메모가 없어요</li>';
+    cbMsgCountEl.textContent = msgs.length + '개';
+    if (cbMoreEl){
+      cbMoreEl.hidden = msgs.length <= CB_MAX_MSG;
+      cbMoreEl.textContent = cbShowAll ? '최근 메모만 보기' : '이전 메모 ' + Math.max(0, msgs.length - CB_MAX_MSG) + '개 더 보기';
+    }
+
+    tasks.sort(function(a, b){ return cbStatus(a && a.status).rank - cbStatus(b && b.status).rank; });
+    cbTasksEl.innerHTML = tasks.map(function(t){
+      var st = cbStatus(t && t.status);
+      var own = String((t && t.owner) || '').trim();
+      var due = String((t && t.due) || '').trim();
+      var note = String((t && t.note) || '').trim();
+      var meta = (own ? '<span class="who">' + idEsc(own) + '</span>' : '') +
+        (due ? (own ? ' · ' : '') + '~' + idEsc(cbDay(due)) : '') +
+        (note ? '<br>' + idEsc(note) : '');
+      return '<li class="cb-task">' +
+        '<span class="cb-st' + st.cls + '">' + st.label + '</span>' +
+        '<span class="tt"><b>' + idEsc(t && t.title) + '</b>' +
+          (meta ? '<span class="mt">' + meta + '</span>' : '') +
+        '</span></li>';
+    }).join('') || '<li class="cb-empty">아직 정한 할 일이 없어요</li>';
+    cbTaskCountEl.textContent = tasks.length + '개';
+
+    cbNoteEl.textContent = '마지막 갱신 · ' + cbStamp(cbData.updated_at) +
+      (cbData.updated_by ? ' · ' + cbData.updated_by : '') + ' · data/collab.json';
+  }
+
+  function cbIdeaToItem(x){
+    var fmt = String((x && x.format) || '').trim().toLowerCase();
+    if (['reel', 'carousel', 'blog', 'collab'].indexOf(fmt) < 0) fmt = 'collab';
+    var who = String((x && x.by) || '').trim();
+    return {
+      id: 'c-' + String((x && x.id) || Math.random().toString(36).slice(2)),
+      fmt: fmt,
+      title: String((x && x.title) || '').trim(),
+      by: who,
+      badges: [],
+      guide: x && x.note ? ['메모 — ' + String(x.note)] : [],
+      tags: Array.isArray(x && x.tags) ? x.tags : [],
+      kw: String((x && x.note) || '')
+    };
+  }
+
+  if (cbBoardEl){
+    if (cbToggleEl){
+      cbToggleEl.addEventListener('click', function(){
+        var folded = cbBoardEl.classList.toggle('folded');
+        cbToggleEl.setAttribute('aria-expanded', folded ? 'false' : 'true');
+      });
+    }
+    if (cbMoreEl){
+      cbMoreEl.addEventListener('click', function(){ cbShowAll = !cbShowAll; cbRender(); });
+    }
+    cbRender();  /* 불러오기 전 빈 상태 → 도착하면 다시 그린다 */
+    if (typeof fetch === 'function'){
+      fetch('./data/collab.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r){
+        if (!r || !r.ok) throw new Error('HTTP ' + (r && r.status));
+        return r.json();
+      }).then(function(d){
+        if (!d || typeof d !== 'object') throw new Error('bad json');
+        cbData = d;
+        cbRender();
+        try {
+          ID_COLLAB = (Array.isArray(d.ideas) ? d.ideas : []).map(cbIdeaToItem).filter(function(x){ return !!x.title; });
+          idRender();
+        } catch(e){}
+      }).catch(function(){
+        cbData = null;
+        cbRender();
+      });
+    }
+  }
 
   idRender();
 
