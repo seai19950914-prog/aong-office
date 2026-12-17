@@ -5560,6 +5560,7 @@
   var cbMoreEl = document.getElementById('cbMsgMore');
   var cbNoteEl = document.getElementById('cbNote');
   var cbData = null, cbShowAll = false;
+  var cbLocalFile = (typeof location !== 'undefined' && location.protocol === 'file:');
 
   function cbWhoCls(a){
     var k = String(a == null ? '' : a).trim();
@@ -5598,10 +5599,14 @@
     if (!cbData){
       cbMsgCountEl.textContent = '';
       cbTaskCountEl.textContent = '';
-      cbMsgsEl.innerHTML = '<li class="cb-empty">지금은 협업 보드 데이터를 못 불러왔어요 · 나머지 기능은 그대로 쓸 수 있어요</li>';
+      cbMsgsEl.innerHTML = cbLocalFile
+        ? '<li class="cb-empty">로컬 파일로 열면 협업 보드는 못 읽어요 · 웹 주소에서 보여요</li>'
+        : '<li class="cb-empty">지금은 협업 보드 데이터를 못 불러왔어요 · 나머지 기능은 그대로 씁 수 있어요</li>';
       cbTasksEl.innerHTML = '<li class="cb-empty">—</li>';
       if (cbMoreEl) cbMoreEl.hidden = true;
-      cbNoteEl.textContent = 'data/collab.json · 오프라인이거나 파일이 없으면 이 칸만 비어요';
+      cbNoteEl.textContent = cbLocalFile
+        ? 'data/collab.json · GitHub Pages 주소에서 불러와요'
+        : 'data/collab.json · 오프라인이거나 파일이 없으면 이 칸만 비어요';
       return;
     }
 
@@ -5673,7 +5678,7 @@
       cbMoreEl.addEventListener('click', function(){ cbShowAll = !cbShowAll; cbRender(); });
     }
     cbRender();  /* 불러오기 전 빈 상태 → 도착하면 다시 그린다 */
-    if (typeof fetch === 'function'){
+    if (typeof fetch === 'function' && !cbLocalFile){
       fetch('./data/collab.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r){
         if (!r || !r.ok) throw new Error('HTTP ' + (r && r.status));
         return r.json();
