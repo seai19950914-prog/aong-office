@@ -570,6 +570,60 @@
   .task-detail dt{color:var(--muted);font-weight:600;}
   .task-detail dd{margin:0;color:var(--text);}
 
+  /* ── ✅ 카드 완료 · 삭제 버튼 ── */
+  .task-acts{display:flex;gap:6px;justify-content:flex-end;padding:0 13px 11px;}
+  .ta{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:58px;height:27px;padding:0 10px;border-radius:999px;
+    font-family:inherit;font-size:9.5px;font-weight:800;letter-spacing:-.25px;white-space:nowrap;line-height:1;
+    background:var(--card);border:1px solid var(--line);color:var(--muted);box-shadow:var(--shadow-soft);
+    transition:background-color .15s,color .15s,border-color .15s,transform .1s;}
+  .ta:active{transform:scale(.95);}
+  .ta[data-act="done"]:not(.done){color:var(--accent-dark);border-color:rgba(111,143,114,.34);}
+  .ta.done{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark);}
+  .ta.del{color:#A2564F;border-color:rgba(178,120,110,.3);background:#FCF3EF;}
+  .task.is-done{background:var(--sand);border-color:rgba(214,166,74,.34);}
+  .task.is-done .task-title{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px;}
+  .task.is-done .task-emoji{filter:grayscale(.6);opacity:.75;}
+  .task-trash{display:block;width:100%;margin-top:9px;padding:9px 11px;border-radius:12px;border:1px dashed var(--line);
+    background:transparent;font-family:inherit;font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:-.2px;text-align:center;}
+  .task-trash:active{transform:scale(.99);}
+
+  /* ── ✅ 내 할 일 (직접 등록) ── */
+  .mytasks{margin-top:10px;padding:11px 12px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+    box-shadow:var(--shadow-soft);transition:background-color .4s ease,border-color .4s ease;}
+  .mt-top{display:flex;align-items:center;gap:8px;}
+  .mt-top b{font-size:13px;font-weight:800;letter-spacing:-.35px;}
+  .mt-top b em{font-style:normal;font-size:9.5px;font-weight:800;color:var(--muted);margin-left:4px;letter-spacing:-.1px;}
+  .mt-add{margin-left:auto;flex:none;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);
+    background:var(--accent-soft);color:var(--accent-dark);font-family:inherit;font-size:9.5px;font-weight:800;letter-spacing:-.25px;
+    box-shadow:var(--shadow-soft);transition:transform .1s,background-color .15s;}
+  .mt-add:active{transform:scale(.95);}
+  .mt-form{display:flex;flex-direction:column;gap:6px;margin-top:9px;padding:10px;border-radius:13px;background:var(--sand);}
+  .mt-form[hidden]{display:none;}
+  .mt-form input{width:100%;height:34px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+    color:var(--text);font-family:inherit;font-size:11.5px;letter-spacing:-.2px;outline:none;}
+  .mt-form input:focus{border-color:var(--accent);}
+  .mt-foot{display:flex;gap:6px;}
+  .mt-foot button{flex:1;height:32px;border-radius:10px;font-family:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.2px;
+    border:1px solid var(--line);background:var(--card);color:var(--muted);}
+  .mt-foot button.save{border-color:#D9A94F;background:linear-gradient(135deg,#F7C973,#E9A93F);color:#5A3A0C;}
+  .mt-list{margin:8px 0 0;padding:0;list-style:none;}
+  .mt-item{display:flex;align-items:flex-start;gap:7px;padding:7px 0;border-bottom:1px solid var(--line);}
+  .mt-item:last-child{border-bottom:0;padding-bottom:1px;}
+  .mt-check{flex:none;width:22px;height:22px;margin-top:1px;border-radius:7px;border:1.5px solid rgba(111,143,114,.45);
+    background:var(--card);color:transparent;font-size:11px;font-weight:900;line-height:1;display:grid;place-items:center;}
+  .mt-item.is-done .mt-check{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .mt-item .mt-tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .mt-item .mt-tt b{font-size:11.5px;font-weight:800;line-height:1.45;letter-spacing:-.2px;word-break:keep-all;}
+  .mt-item .mt-tt em{font-style:normal;font-size:9px;font-weight:700;color:var(--muted);letter-spacing:-.1px;}
+  .mt-item.is-done .mt-tt b{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px;}
+  .mt-del{flex:none;width:26px;height:24px;border-radius:8px;border:1px solid transparent;background:transparent;font-size:11px;line-height:1;}
+  .mt-del:active{background:var(--sand);}
+  .mt-empty{margin:8px 0 0;font-size:10px;line-height:1.6;color:var(--muted);letter-spacing:-.2px;word-break:keep-all;}
+  .mt-empty[hidden]{display:none;}
+  .mt-trash{display:block;width:100%;margin-top:7px;padding:6px 0 0;border:0;border-top:1px dashed var(--line);background:none;
+    font-family:inherit;font-size:9px;font-weight:800;color:var(--muted);letter-spacing:-.15px;text-align:left;}
+  .mt-trash[hidden]{display:none;}
+
   /* ── 카드 상세 · 실제 브리핑 내용 ── */
   .brief{border-top:1px dashed var(--line);margin-top:2px;padding-top:10px;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere;}
   .brief-h{display:flex;align-items:center;gap:5px;margin:0;font-size:10px;font-weight:800;letter-spacing:.4px;color:var(--accent-dark);}
@@ -691,7 +745,7 @@
     background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--card) 22%,var(--card) 100%);border-top:1px solid var(--line);}
   .modal-actions .btn-ghost,.modal-actions .btn-main{display:flex;align-items:center;justify-content:center;gap:4px;}
 
-  /* ── 💬 4인 톡방 (아영 · 뽀야 · 뮤즈 · 클로드) ── */
+  /* ── 💬 4인 톡방 (아영 · 피클 · 뮤즈 · 클로드) ── */
   /* 탭을 열면 화면 높이에 맞춘 메신저 — 대화만 안에서 스크롤되고 입력창은 늘 맨 아래 */
   #panel-talk:not([hidden]){display:flex;flex-direction:column;
     height:calc(100vh - 158px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
@@ -723,6 +777,8 @@
   .tk-chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark);}
   .tk-state{margin:5px 1px 0;font-size:8.5px;font-weight:800;letter-spacing:-.1px;color:var(--muted);}
   .tk-state.on{color:#4C6A34;}
+  .tk-guide{margin:3px 1px 0;font-size:8px;font-weight:700;line-height:1.5;letter-spacing:-.15px;color:var(--muted);opacity:.82;word-break:keep-all;}
+  .tk-faces i:nth-child(2){font-size:9.5px;font-weight:900;color:#8A4A16;letter-spacing:-.4px;}
 
   /* 📌 같이 할 일 — 접이식 */
   .tk-tasks{flex:none;margin-top:9px;border-radius:15px;border:1px solid rgba(214,166,74,.4);background:var(--card);
@@ -761,7 +817,7 @@
   .tk-row.me{flex-direction:row-reverse;}
   .tk-av{width:29px;height:29px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;line-height:1;
     background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-soft);}
-  .tk-av.p{background:#FFF6D6;border-color:rgba(214,166,74,.5);}
+  .tk-av.p{background:#FFF6D6;border-color:rgba(214,166,74,.5);font-size:11px;font-weight:900;color:#8A4A16;letter-spacing:-.4px;}
   .tk-av.m{background:#F4EAFB;border-color:#E0CEF1;}
   .tk-av.c{background:#E9F1FA;border-color:#CBDCEE;}
   .tk-av.x{background:var(--sand);}
@@ -1169,7 +1225,7 @@
       <span class="brand-mark" aria-hidden="true">ㅇ</span>
       <span class="brand-text">
         <span class="brand-name">솜 오피스</span>
-        <span class="brand-sub">아영님 비서실 · 뽀야</span>
+        <span class="brand-sub">아영님 비서실 · 피클</span>
       </span>
     </div>
     <div class="top-actions">
@@ -1458,7 +1514,7 @@
     </div>
 
     <footer>
-      뽀야가 <b>6시간마다</b> 스스로 점검하고 있어요<br>
+      피클이 <b>6시간마다</b> 스스로 점검하고 있어요<br>
       마지막 업데이트 <span id="updatedAt">12/17 21:00</span> · 테마 자동 (06:00 낮 / 18:00 밤)
     </footer>
   </section>
@@ -1493,6 +1549,25 @@
         <span class="routine-count">14 / 15</span>
       </div>
       <p class="routine-note"><span><b>14개 가동 중</b></span><span>6시간마다 상시 체크</span></p>
+    </div>
+
+    <!-- ✅ 내 할 일 — 직접 등록 · 완료 · 삭제 -->
+    <div class="mytasks" id="panel-tasks">
+      <div class="mt-top">
+        <b>✅ 내 할 일<em id="mtCount">0개</em></b>
+        <button class="mt-add" id="mtAddBtn" type="button" aria-expanded="false" aria-controls="mtForm">+ 새 할 일 등록</button>
+      </div>
+      <form class="mt-form" id="mtForm" autocomplete="off" hidden>
+        <input id="mtTitle" type="text" maxlength="60" placeholder="할 일 (예: 떡함지 리뷰 발행하기)" aria-label="할 일 제목">
+        <input id="mtMeta" type="text" maxlength="40" placeholder="마감·메모 (선택) 예: 12/20까지, 사진 20장" aria-label="마감일이나 메모">
+        <div class="mt-foot">
+          <button type="button" id="mtCancel">취소</button>
+          <button type="submit" class="save">등록</button>
+        </div>
+      </form>
+      <ul class="mt-list" id="mtList"></ul>
+      <p class="mt-empty" id="mtEmpty">아직 등록한 할 일이 없어요 · <b>+ 새 할 일 등록</b>으로 직접 추가할 수 있어요</p>
+      <button class="mt-trash" id="mtTrash" type="button" hidden></button>
     </div>
 
     <nav class="filters" id="filters" aria-label="자동화 카테고리 필터">
@@ -1703,7 +1778,7 @@
         </dl></div>
       </article>
 
-      <article class="task" data-cat="reward" data-id="8">
+      <article class="task" data-cat="reward" data-id="8" data-done-default="1">
         <button class="task-head" type="button" aria-expanded="false">
           <span class="task-emoji" aria-hidden="true">🍡</span>
           <span class="task-main"><span class="task-title">떡함지 체험단 리뷰 마감 체크</span><span class="task-time">12/10 · 12/14 10:00</span></span>
@@ -1863,6 +1938,7 @@
         </dl></div>
       </article>
     </div>
+    <button class="task-trash" id="taskTrash" type="button" hidden></button>
     <p class="empty-note" id="emptyNote" hidden>이 카테고리는 지금 표시할 카드가 없어요.</p>
   </section>
 
@@ -1921,10 +1997,10 @@
   <section class="panel" id="panel-talk" hidden>
     <div class="tk-top">
       <div class="tk-head">
-        <span class="tk-faces" aria-hidden="true"><i>🩷</i><i>🫧</i><i>💜</i><i>🧡</i></span>
+        <span class="tk-faces" aria-hidden="true"><i>🩷</i><i>피</i><i>💜</i><i>🧡</i></span>
         <div class="tk-tt">
           <b>4인 톡방</b>
-          <span>아영 · 뽀야 · 뮤즈 · 클로드</span>
+          <span>아영 · 피클 · 뮤즈 · 클로드</span>
         </div>
         <div class="tk-acts">
           <button class="tk-ib" id="tkRefresh" type="button" aria-label="톡방 새로고침">↻ 새로고침</button>
@@ -1934,11 +2010,12 @@
       <div class="tk-chips" id="tkChips" role="group" aria-label="참여자별로 보기">
         <button class="tk-chip on" type="button" data-who="all" aria-pressed="true">🫧 전체</button>
         <button class="tk-chip" type="button" data-who="아영" aria-pressed="false">🩷 아영</button>
-        <button class="tk-chip" type="button" data-who="뽀야" aria-pressed="false">💛 뽀야</button>
+        <button class="tk-chip" type="button" data-who="피클" aria-pressed="false">💛 피클</button>
         <button class="tk-chip" type="button" data-who="뮤즈" aria-pressed="false">💜 뮤즈</button>
         <button class="tk-chip" type="button" data-who="클로드" aria-pressed="false">🧡 클로드</button>
       </div>
       <p class="tk-state" id="tkState">🔑 토큰을 연결하면 여기서 바로 보낼 수 있어요</p>
+      <p class="tk-guide">피클은 새 글을 주기적으로 확인해 답글을 달아요 · 뮤즈·클로드는 각자 앱에서 톡방 확인을 요청하면 답해요</p>
     </div>
 
     <!-- 📌 같이 할 일 — 접어 두어 대화를 가리지 않는다 -->
@@ -1974,7 +2051,7 @@
       </div>
       <form class="tk-form" id="tkForm" autocomplete="off">
         <input id="tkInput" type="text" maxlength="500" autocomplete="off" spellcheck="false"
-          placeholder="뽀야·뮤즈·클로드에게 한마디" aria-label="톡방에 보낼 메시지">
+          placeholder="피클·뮤즈·클로드에게 한마디" aria-label="톡방에 보낼 메시지">
         <button class="tk-send" id="tkSend" type="submit">보내기</button>
       </form>
     </div>
@@ -2047,7 +2124,7 @@
 
     <div class="id-list" id="idList"></div>
     <p class="id-empty" id="idEmpty" hidden>조건에 맞는 아이디어가 없어요.<br>검색어를 줄이거나 필터를 '전체'로 바꿔 보세요.</p>
-    <p class="id-note">📋 복사해서 뽀야한테 시키면 그 자리에서 캐러셀·릴스·원고로 만들어 드려요<br>🤝 뮤즈·클로드가 남긴 아이디어는 '🤖 제안' 배지로 함께 보여요</p>
+    <p class="id-note">📋 복사해서 피클한테 시키면 그 자리에서 캐러셀·릴스·원고로 만들어 드려요<br>🤝 뮤즈·클로드가 남긴 아이디어는 '🤖 제안' 배지로 함께 보여요</p>
   </section>
 
 </div>
@@ -3488,13 +3565,15 @@
   var pills = Array.prototype.slice.call(document.querySelectorAll('.pill'));
   var sumCards = Array.prototype.slice.call(document.querySelectorAll('.sum-card'));
 
+  var curFilter = 'all';
   function setFilter(cat){
+    curFilter = cat;
     pills.forEach(function(p){ p.classList.toggle('active', p.dataset.filter === cat); });
     sumCards.forEach(function(c){ c.classList.toggle('active', c.dataset.jump === cat); });
 
     var shown = 0;
     tasks.forEach(function(t){
-      var on = (cat === 'all') || (t.dataset.cat === cat);
+      var on = (cat === 'all' || t.dataset.cat === cat) && !tsIsDel(t);
       t.hidden = !on;
       if (on && !t.dataset.heartbeat) shown++;
     });
@@ -3923,7 +4002,7 @@
       inp.value = msg;
       window.setTimeout(function(){ try { inp.focus(); } catch(e){} }, 150);
     }
-    toast('톡방 입력창에 넣었어요 · 보내기를 누르면 뽀야·뮤즈·클로드에게 전해져요');
+    toast('톡방 입력창에 넣었어요 · 보내기를 누르면 피클·뮤즈·클로드에게 전해져요');
   });
 
   /* ── 🗓 일정 달력 (월간 · 주간 · 일간) ── */
@@ -4912,7 +4991,7 @@
           '<button class="id-act star" type="button" data-act="star" aria-pressed="' + (s.star ? 'true' : 'false') + '">' + (s.star ? '⭐ 찜함' : '☆ 찜') + '</button>' +
           '<button class="id-act done" type="button" data-act="done" aria-pressed="' + (s.done ? 'true' : 'false') + '">' + (s.done ? '✅ 완료됨' : '✅ 완료') + '</button>' +
           (it.mine ? '<button class="id-act del" type="button" data-act="del">🗑 삭제</button>' : '') +
-          '<button class="id-act copy" type="button" data-act="copy">📋 복사해서 뽀야한테 시키기</button>' +
+          '<button class="id-act copy" type="button" data-act="copy">📋 복사해서 피클한테 시키기</button>' +
         '</div></article>';
     }).join('');
 
@@ -4936,7 +5015,7 @@
 
     if (act === 'copy'){
       copyText(idPrompt(item));
-      toast('복사했어요! 뽀야 채팅창에 붙여넣어 주세요');
+      toast('복사했어요! 피클 채팅창에 붙여넣어 주세요');
       return;
     }
     if (act === 'del'){
@@ -5011,10 +5090,10 @@
     toast('내 아이디어에 담았어요 · 맨 위에 있어요');
   });
 
-  /* ── 💬 4인 톡방 (아영 · 뽀야 · 뮤즈 · 클로드) ─────────────────────────────
+  /* ── 💬 4인 톡방 (아영 · 피클 · 뮤즈 · 클로드) ─────────────────────────────
      data/collab.json 의 messages 를 메신저처럼 그린다.
      · 아영(또는 내 이름)이 쓴 글 → 오른쪽 말풍선
-     · 뽀야 🫧 · 뮤즈 💜 · 클로드 🧡 → 왼쪽 아바타 + 이름 + 말풍선
+     · 피클(옛 이름 뽀야도 피클로 보임) 🫧 · 뮤즈 💜 · 클로드 🧡 → 왼쪽 아바타 + 이름 + 말풍선
      내가 쓴 글은 GitHub Contents API 로 같은 파일에 커밋한다(토큰은 localStorage 에만). */
   var TK_REPO = 'seai19950914-prog/aong-office';
   var TK_PATH = 'data/collab.json';
@@ -5051,13 +5130,16 @@
   var tkLastFetch = 0;
   var tkLocalFile = (typeof location !== 'undefined' && location.protocol === 'file:');
 
-  /* 참여자 — 뽀야는 🫧(뽀야 bubbles), 칩에서는 💛 */
+  /* 참여자 — 피클은 '피' 아바타, 칩에서는 💛 */
   var TK_CAST = {
     '아영':   { emoji:'🩷', key:'me' },
-    '뽀야':   { emoji:'🫧', key:'p'  },
+    '피클':   { emoji:'피', key:'p'  },
     '뮤즈':   { emoji:'💜', key:'m'  },
     '클로드': { emoji:'🧡', key:'c'  }
   };
+  /* 옛 이름으로 저장된 메시지·할 일도 피클로 보이게 */
+  var TK_ALIAS = { '뽀야':'피클' };
+  function tkNorm(n){ n = String(n == null ? '' : n).trim(); return TK_ALIAS[n] || n; }
 
   function tkGet(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } }
   function tkSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
@@ -5070,7 +5152,7 @@
     return n === '아영' || n === tkMyName();
   }
   function tkPerson(author){
-    var n = String(author == null ? '' : author).trim() || 'AI';
+    var n = tkNorm(author) || 'AI';
     var c = TK_CAST[n];
     return { name:n, emoji: c ? c.emoji : '💬', key: c ? c.key : 'x' };
   }
@@ -5128,7 +5210,7 @@
     msgs.sort(function(a, b){ return tkKeyOf(a && a.time) - tkKeyOf(b && b.time); });
     var shown = msgs.filter(function(m){
       if (tkFilter === 'all') return true;
-      var a = String((m && m.author) || '').trim();
+      var a = tkNorm((m && m.author));
       if (tkFilter === '아영') return tkIsMe(a);
       return a === tkFilter;
     });
@@ -5147,7 +5229,7 @@
         html += '<div class="tk-day"><span>' + idEsc(tkDayLabel(m && m.time)) + '</span></div>';
         lastDay = day; lastAuthor = ''; lastMs = 0;
       }
-      var author = String((m && m.author) || '').trim() || 'AI';
+      var author = tkNorm((m && m.author)) || 'AI';
       var me = tkIsMe(author);
       var person = tkPerson(author);
       var ms = p ? p.ms : 0;
@@ -5185,7 +5267,7 @@
     if (!tkTasksEl) return;
     tkTasksEl.innerHTML = tasks.map(function(t){
       var st = tkStatus(t && t.status);
-      var own = String((t && t.owner) || '').trim();
+      var own = tkNorm((t && t.owner));
       var due = String((t && t.due) || '').trim();
       var meta = (own || '') + (due ? (own ? ' · ' : '') + '~' + tkDayShort(due) : '');
       return '<li class="tk-task">' +
@@ -5224,6 +5306,7 @@
   }
 
   function tkSetFilter(w, save){
+    if (w === '뽀야') w = '피클';
     if (w !== 'all' && w !== '아영' && !TK_CAST[w]) w = 'all';
     tkFilter = w;
     if (tkChipsEl){
@@ -5373,7 +5456,7 @@
       tkKeyOpen(false);
       tkSetFilter('all');            /* 방금 쓴 글이 보이도록 전체로 */
       tkScrollToEnd();
-      toast('보냈어요 · 30초쯤 뒤 뽀야·뮤즈·클로드에게도 보여요');
+      toast('보냈어요 · 30초쯤 뒤 피클·뮤즈·클로드에게도 보여요');
     }).catch(function(e){
       if (e && e.bad) toast('collab.json 을 못 읽었어요 · 파일 형식을 확인해 주세요');
       else toast(tkErrMsg(e && e.status));
@@ -5538,6 +5621,229 @@
       if (!document.hidden && pnl && !pnl.hidden && Date.now() - tkLastFetch > 60000) tkRefreshData(true);
     });
   }
+  /* ── ✅ 할 일 완료·삭제·직접 등록 ───────────────────────────────────
+     · 일정 탭 카드(article.task)마다 ✅ 완료 / 🗑️ 삭제 버튼을 붙인다
+     · 직접 등록한 할 일은 위쪽 '내 할 일' 목록에서 관리한다
+     · 상태·목록은 이 폰(localStorage)에만 저장된다 (저장소에는 안 올라간다) */
+  var TS_STATE_KEY = 'aong.tasks.state.v1';    /* {done:{id:0|1}, del:{id:1}} */
+  var TS_MINE_KEY  = 'aong.tasks.custom.v1';   /* [{id,title,meta,done,at}] */
+  var TS_TRASH_KEY = 'aong.tasks.trash.v1';    /* 지운 '내 할 일' — 되살리기용 */
+  var tsState = { done:{}, del:{} };
+  var tsMine = [];
+  var tsTrash = [];
+  var tsOrig = {};   /* data-id → 원래 상태 배지 (되돌릴 때 복원) */
+
+  var mtListEl = document.getElementById('mtList');
+  var mtCountEl = document.getElementById('mtCount');
+  var mtEmptyEl = document.getElementById('mtEmpty');
+  var mtFormEl = document.getElementById('mtForm');
+  var mtTitleEl = document.getElementById('mtTitle');
+  var mtMetaEl = document.getElementById('mtMeta');
+  var mtAddBtn = document.getElementById('mtAddBtn');
+  var mtCancelEl = document.getElementById('mtCancel');
+  var mtTrashEl = document.getElementById('mtTrash');
+  var taskTrashEl = document.getElementById('taskTrash');
+
+  function tsRead(key, fallback){
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      var v = JSON.parse(raw);
+      return (v == null) ? fallback : v;
+    } catch(e){ return fallback; }
+  }
+  function tsWrite(key, v){ try { localStorage.setItem(key, JSON.stringify(v)); } catch(e){} }
+
+  function tsLoad(){
+    var s = tsRead(TS_STATE_KEY, null);
+    if (s && typeof s === 'object'){
+      tsState.done = (s.done && typeof s.done === 'object') ? s.done : {};
+      tsState.del  = (s.del  && typeof s.del  === 'object') ? s.del  : {};
+    }
+    var m = tsRead(TS_MINE_KEY, null);
+    tsMine = Array.isArray(m) ? m.filter(function(x){ return x && x.title; }) : [];
+    var t = tsRead(TS_TRASH_KEY, null);
+    tsTrash = Array.isArray(t) ? t.filter(function(x){ return x && x.title; }) : [];
+  }
+  function tsSaveState(){ tsWrite(TS_STATE_KEY, tsState); }
+  function tsSaveMine(){ tsWrite(TS_MINE_KEY, tsMine); }
+  function tsSaveTrash(){ tsWrite(TS_TRASH_KEY, tsTrash); }
+
+  function tsIdOf(el){ return String((el && el.getAttribute('data-id')) || ''); }
+  function tsIsDone(el){
+    var id = tsIdOf(el);
+    if (tsState.done[id] != null) return !!tsState.done[id];
+    return el.getAttribute('data-done-default') === '1';
+  }
+  function tsIsDel(el){
+    if (!tsState || !tsState.del) return false;
+    var id = tsIdOf(el);
+    return !!tsState.del[id];
+  }
+  function tsPaint(el){
+    var id = tsIdOf(el);
+    if (!id) return;
+    var badge = el.querySelector('.task-state');
+    if (badge && !tsOrig[id]) tsOrig[id] = { cls: badge.className, text: badge.textContent };
+    var done = tsIsDone(el);
+    el.classList.toggle('is-done', done);
+    el.hidden = tsIsDel(el);
+    if (badge){
+      if (done){ badge.className = 'task-state s-done'; badge.textContent = '✅ 끝냄'; }
+      else if (tsOrig[id]){ badge.className = tsOrig[id].cls; badge.textContent = tsOrig[id].text; }
+    }
+    var b = el.querySelector('.ta[data-act="done"]');
+    if (b){
+      b.classList.toggle('done', done);
+      b.textContent = done ? '↩️ 되돌리기' : '✅ 완료';
+      b.setAttribute('aria-pressed', done ? 'true' : 'false');
+    }
+  }
+  function tsInject(){
+    if (!board) return;
+    Array.prototype.forEach.call(board.querySelectorAll('article.task'), function(el){
+      if (!tsIdOf(el)) return;
+      if (!el.querySelector('.task-acts')){
+        var acts = document.createElement('div');
+        acts.className = 'task-acts';
+        acts.innerHTML = '<button class="ta" type="button" data-act="done">✅ 완료</button>' +
+          '<button class="ta del" type="button" data-act="del">🗑️ 삭제</button>';
+        var body = el.querySelector('.task-body');
+        if (body) el.insertBefore(acts, body); else el.appendChild(acts);
+      }
+      tsPaint(el);
+    });
+  }
+  function tsTrashUp(){
+    var n = 0;
+    Object.keys(tsState.del || {}).forEach(function(k){ if (tsState.del[k]) n++; });
+    if (taskTrashEl){
+      taskTrashEl.hidden = (n === 0);
+      taskTrashEl.textContent = '🗑️ 지운 카드 ' + n + '개 · 되돌리기';
+    }
+    if (mtTrashEl){
+      mtTrashEl.hidden = (tsTrash.length === 0);
+      mtTrashEl.textContent = '↩️ 지운 할 일 ' + tsTrash.length + '개 되살리기';
+    }
+  }
+
+  function mtFormOpen(open){
+    if (!mtFormEl) return;
+    mtFormEl.hidden = !open;
+    if (mtAddBtn) mtAddBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && mtTitleEl){ try { mtTitleEl.focus(); } catch(e){} }
+  }
+  function tsMineRender(){
+    if (!mtListEl) return;
+    var open = tsMine.filter(function(x){ return !x.done; }).length;
+    if (mtCountEl) mtCountEl.textContent = open + '개 남음';
+    mtListEl.innerHTML = tsMine.map(function(x){
+      return '<li class="mt-item' + (x.done ? ' is-done' : '') + '" data-mid="' + idEsc(x.id) + '">' +
+        '<button class="mt-check" type="button" data-mact="check" aria-pressed="' + (x.done ? 'true' : 'false') + '" aria-label="완료 표시">✓</button>' +
+        '<span class="mt-tt"><b>' + idEsc(x.title) + '</b>' + (x.meta ? '<em>' + idEsc(x.meta) + '</em>' : '') + '</span>' +
+        '<button class="mt-del" type="button" data-mact="del" aria-label="삭제">🗑️</button>' +
+      '</li>';
+    }).join('');
+    if (mtEmptyEl) mtEmptyEl.hidden = tsMine.length > 0;
+    tsTrashUp();
+  }
+
+  if (mtFormEl){
+    mtFormEl.addEventListener('submit', function(e){
+      e.preventDefault();
+      var title = String((mtTitleEl && mtTitleEl.value) || '').trim();
+      if (!title){ toast('할 일을 먼저 적어 주세요'); try { mtTitleEl.focus(); } catch(e2){} return; }
+      var meta = String((mtMetaEl && mtMetaEl.value) || '').trim();
+      tsMine.unshift({
+        id: 'u-' + Date.now().toString(36) + '-' + (Math.floor(Math.random() * 90) + 10),
+        title: title.slice(0, 60), meta: meta.slice(0, 40), done: 0, at: Date.now()
+      });
+      tsSaveMine(); tsMineRender();
+      if (mtTitleEl) mtTitleEl.value = '';
+      if (mtMetaEl) mtMetaEl.value = '';
+      mtFormOpen(false);
+      toast('✅ 할 일을 등록했어요');
+    });
+  }
+  if (mtAddBtn) mtAddBtn.addEventListener('click', function(){ mtFormOpen(!mtFormEl || mtFormEl.hidden); });
+  if (mtCancelEl) mtCancelEl.addEventListener('click', function(){ mtFormOpen(false); });
+  if (mtListEl){
+    mtListEl.addEventListener('click', function(e){
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var b = t.closest('[data-mact]');
+      if (!b) return;
+      var li = b.closest('.mt-item');
+      if (!li) return;
+      var mid = li.getAttribute('data-mid');
+      var act = b.getAttribute('data-mact');
+      var i = -1;
+      tsMine.forEach(function(x, k){ if (String(x.id) === mid) i = k; });
+      if (i < 0) return;
+      if (act === 'check'){
+        tsMine[i].done = tsMine[i].done ? 0 : 1;
+        tsSaveMine(); tsMineRender();
+        toast(tsMine[i].done ? '✅ 끝낸 일로 표시했어요' : '↩️ 다시 할 일로 되돌렸어요');
+      } else if (act === 'del'){
+        var gone = tsMine.splice(i, 1)[0];
+        tsTrash.unshift({ id: gone.id, title: gone.title, meta: gone.meta, done: gone.done ? 1 : 0, at: Date.now() });
+        tsSaveMine(); tsSaveTrash(); tsMineRender();
+        toast('🗑️ 지웠어요 · 아래 되살리기로 돌릴 수 있어요');
+      }
+    });
+  }
+  if (mtTrashEl){
+    mtTrashEl.addEventListener('click', function(){
+      if (!tsTrash.length) return;
+      var back = tsTrash.shift();
+      tsMine.unshift({
+        id: back.id || ('u-' + Date.now().toString(36)),
+        title: back.title, meta: back.meta || '', done: back.done ? 1 : 0, at: Date.now()
+      });
+      tsSaveMine(); tsSaveTrash(); tsMineRender();
+      toast('↩️ 되살렸어요');
+    });
+  }
+  if (board){
+    board.addEventListener('click', function(e){
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var b = t.closest('.ta');
+      if (!b) return;
+      var card = b.closest('article.task');
+      if (!card) return;
+      var id = tsIdOf(card);
+      var act = b.getAttribute('data-act');
+      if (act === 'done'){
+        var next = !tsIsDone(card);
+        tsState.done[id] = next ? 1 : 0;
+        tsSaveState(); tsPaint(card);
+        toast(next ? '✅ 완료로 표시했어요' : '↩️ 다시 할 일로 되돌렸어요');
+      } else if (act === 'del'){
+        tsState.del[id] = 1;
+        tsSaveState(); tsPaint(card);
+        setFilter(curFilter);
+        tsTrashUp();
+        toast('🗑️ 카드를 지웠어요 · 아래 되돌리기로 살릴 수 있어요');
+      }
+    });
+  }
+  if (taskTrashEl){
+    taskTrashEl.addEventListener('click', function(){
+      var ids = Object.keys(tsState.del || {}).filter(function(k){ return tsState.del[k]; });
+      if (!ids.length) return;
+      ids.forEach(function(k){ delete tsState.del[k]; });
+      tsSaveState();
+      tsInject(); setFilter(curFilter); tsTrashUp();
+      toast('↩️ 지운 카드 ' + ids.length + '개를 되살렸어요');
+    });
+  }
+
+  tsLoad();
+  tsInject();
+  tsMineRender();
+  tsTrashUp();
+
   switchTab('home');
 })();
 </script>
