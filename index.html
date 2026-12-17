@@ -691,212 +691,167 @@
     background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--card) 22%,var(--card) 100%);border-top:1px solid var(--line);}
   .modal-actions .btn-ghost,.modal-actions .btn-main{display:flex;align-items:center;justify-content:center;gap:4px;}
 
-  /* ── talk room ── */
-  .talk-honest{display:flex;align-items:flex-start;gap:5px;margin-top:12px;padding:7px 9px;border-radius:11px;
-    background:var(--sand);border:1px dashed var(--line);font-size:8.5px;line-height:1.55;color:var(--muted);letter-spacing:-.2px;}
-  .talk-honest .hb-ico{flex:none;font-size:10px;line-height:1.3;}
-  .talk-honest b{color:var(--accent-dark);font-weight:800;}
-  /* 톡방 안내 배너 — 미리 정리된 답변이라는 사실과 피클로 보내는 방법 */
-  .talk-guide{display:flex;align-items:flex-start;gap:8px;margin-top:10px;padding:10px 11px;border-radius:15px;
-    background:linear-gradient(135deg,#FFF9E8 0%,#FFEFD7 100%);border:1px solid rgba(214,166,74,.42);
-    box-shadow:0 4px 14px rgba(190,140,60,.10);}
-  .talk-guide .tg-ico{flex:none;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-size:13px;
-    line-height:1;background:#FFE7A8;border:1px solid rgba(214,166,74,.38);box-shadow:0 1px 4px rgba(190,140,60,.14);}
-  .talk-guide .tg-body{min-width:0;flex:1;}
-  .talk-guide .tg-h{margin:0;font-size:11.5px;font-weight:800;letter-spacing:-.35px;line-height:1.4;color:#A2521C;word-break:keep-all;}
-  .talk-guide .tg-t{margin:4px 0 0;font-size:10px;line-height:1.65;letter-spacing:-.2px;color:#6B5842;word-break:keep-all;}
-  .talk-guide .tg-t b{color:#8A4A16;font-weight:800;}
-  .talk-guide .tg-k{display:inline-flex;align-items:center;gap:2px;margin:0 1px;padding:2px 6px;border-radius:99px;
-    background:#fff;border:1px solid rgba(214,166,74,.5);font-size:9px;font-weight:800;color:var(--accent-dark);
-    white-space:nowrap;box-shadow:0 1px 3px rgba(190,140,60,.12);}
-  .talk-guide .tg-f{margin:6px 0 0;padding-top:5px;border-top:1px dashed rgba(190,140,60,.32);
-    font-size:8.5px;line-height:1.5;letter-spacing:-.2px;color:#9A876D;word-break:keep-all;}
-  html[data-theme="night"] .talk-guide{background:linear-gradient(135deg,#3B3022 0%,#33291D 100%);
-    border-color:rgba(214,166,74,.34);box-shadow:0 4px 14px rgba(0,0,0,.28);}
-  html[data-theme="night"] .talk-guide .tg-ico{background:#4A3A22;border-color:rgba(214,166,74,.4);}
-  html[data-theme="night"] .talk-guide .tg-h{color:#F6C084;}
-  html[data-theme="night"] .talk-guide .tg-t{color:#DCCBB4;}
-  html[data-theme="night"] .talk-guide .tg-t b{color:#F6C084;}
-  html[data-theme="night"] .talk-guide .tg-k{background:#2A241E;border-color:rgba(214,166,74,.45);}
-  html[data-theme="night"] .talk-guide .tg-f{color:#9C8C76;border-top-color:rgba(214,166,74,.22);}
-  @media (max-width:360px){ .talk-guide{padding:10px;} .talk-guide .tg-h{font-size:11px;} .talk-guide .tg-t{font-size:9.5px;} }
-  .talk-top{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:8px;}
-  .mchip{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:999px;background:var(--card);
-    border:1px solid var(--line);font-size:9.5px;font-weight:700;box-shadow:var(--shadow-soft);letter-spacing:-.3px;white-space:nowrap;
-    transition:background-color .2s,border-color .2s,color .2s,transform .1s;}
-  .mchip:active{transform:scale(.96);}
-  .mchip i{width:16px;height:16px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:800;
-    background:var(--lemon);border:1px solid var(--line);font-style:normal;line-height:1;}
-  .mchip.c2 i{background:var(--accent-soft);}
-  .mchip.c3 i{background:#FFE7CB;}
-  .mchip.c4 i{background:#F3E0C6;}
-  .mchip.c5 i{background:#E8EEDD;}
-  html[data-theme="night"] .mchip i{background:#3B3022;border-color:#5A4630;}
-  .mchip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark);font-weight:800;
-    box-shadow:inset 0 0 0 1px var(--accent);}
-  html[data-theme="night"] .mchip.on{background:#3D2E1F;border-color:var(--accent);}
-  .talk-actions{margin-left:auto;display:flex;gap:4px;flex:none;}
-  .tbtn{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:999px;border:1px solid var(--line);
-    background:var(--card);font-size:9.5px;font-weight:700;color:var(--muted);box-shadow:var(--shadow-soft);}
-  .tbtn.sync{color:var(--accent-dark);}
+  /* ── 💬 4인 톡방 (아영 · 뽀야 · 뮤즈 · 클로드) ── */
+  /* 탭을 열면 화면 높이에 맞춘 메신저 — 대화만 안에서 스크롤되고 입력창은 늘 맨 아래 */
+  #panel-talk:not([hidden]){display:flex;flex-direction:column;
+    height:calc(100vh - 158px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    height:calc(100dvh - 158px - env(safe-area-inset-top) - env(safe-area-inset-bottom));}
+  .tk-top{flex:none;z-index:24;padding:2px 0 6px;background:var(--bg);border-bottom:1px solid var(--line);
+    transition:background-color .4s ease,border-color .4s ease;}
+  .tk-head{display:flex;align-items:center;gap:8px;}
+  .tk-faces{display:flex;flex:none;align-items:center;padding-left:2px;}
+  .tk-faces i{width:24px;height:24px;margin-left:-8px;border-radius:50%;display:grid;place-items:center;font-style:normal;
+    font-size:12px;line-height:1;background:var(--card);border:1.5px solid var(--bg);box-shadow:0 1px 4px rgba(146,106,52,.16);}
+  .tk-faces i:first-child{margin-left:0;}
+  .tk-tt{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px;}
+  .tk-tt b{font-size:14px;font-weight:800;letter-spacing:-.4px;line-height:1.2;}
+  .tk-tt span{font-size:9px;font-weight:700;color:var(--muted);letter-spacing:-.15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tk-acts{display:flex;align-items:center;gap:5px;flex:none;}
+  .tk-ib{display:inline-flex;align-items:center;gap:3px;height:29px;padding:0 9px;border-radius:999px;
+    font-size:9.5px;font-weight:800;letter-spacing:-.25px;white-space:nowrap;line-height:1;
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-soft);color:var(--accent-dark);
+    transition:background-color .15s,border-color .15s,transform .1s;}
+  .tk-ib:active{transform:scale(.94);}
+  .tk-ib.on{background:var(--accent-soft);border-color:var(--accent);}
+  .tk-chips{display:flex;align-items:center;gap:5px;margin-top:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    padding-bottom:1px;scrollbar-width:none;}
+  .tk-chips::-webkit-scrollbar{display:none;}
+  .tk-chip{flex:none;display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 9px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card);font-size:10px;font-weight:800;letter-spacing:-.3px;color:var(--muted);
+    transition:background-color .15s,color .15s,border-color .15s,transform .1s;}
+  .tk-chip:active{transform:scale(.96);}
+  .tk-chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark);}
+  .tk-state{margin:5px 1px 0;font-size:8.5px;font-weight:800;letter-spacing:-.1px;color:var(--muted);}
+  .tk-state.on{color:#4C6A34;}
 
-  /* ── 🤝 AI 협업 보드 (data/collab.json) ── */
-  .collab{margin-top:10px;border-radius:16px;border:1px solid rgba(214,166,74,.42);background:var(--card);
-    box-shadow:0 4px 14px rgba(190,140,60,.10);overflow:hidden;}
-  .cb-head{display:flex;align-items:center;gap:6px;width:100%;padding:10px 11px;text-align:left;
-    background:linear-gradient(135deg,#FFF9E8 0%,#FFEFD7 100%);}
-  .cb-head .cb-emoji{flex:none;font-size:14px;line-height:1;}
-  .cb-head .cb-tt{font-size:11.5px;font-weight:800;letter-spacing:-.35px;color:#A2521C;white-space:nowrap;}
-  .cb-head .cb-sub{font-size:8.5px;font-weight:800;color:#8A7358;background:#fff;border:1px solid rgba(214,166,74,.45);
-    padding:2px 6px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .cb-head .cb-caret{margin-left:auto;flex:none;font-size:10px;color:#9A876D;transition:transform .2s;}
-  .collab.folded .cb-head .cb-caret{transform:rotate(180deg);}
-  .collab.folded .cb-body{display:none;}
-  .cb-body{padding:10px 11px 11px;border-top:1px solid rgba(214,166,74,.28);}
-  .cb-sec + .cb-sec{margin-top:9px;padding-top:8px;border-top:1px dashed rgba(190,140,60,.3);}
-  .cb-sec-h{display:flex;align-items:center;gap:4px;margin-bottom:4px;font-size:9px;font-weight:800;
-    letter-spacing:-.1px;color:var(--muted);}
-  .cb-sec-h .n{margin-left:auto;color:var(--accent-dark);font-size:8.5px;}
-  .cb-msgs,.cb-tasks{margin:0;padding:0;list-style:none;}
-  .cb-msg{display:flex;gap:5px;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--line);}
-  .cb-msg:last-child{border-bottom:0;padding-bottom:0;}
-  .cb-who{flex:none;font-size:8.5px;font-weight:800;line-height:1.35;padding:2px 6px;border-radius:99px;
-    background:var(--lemon);border:1px solid rgba(214,166,74,.45);color:var(--pill-active-text);}
-  .cb-who.muse{background:#F1E6FA;border-color:#DCC7EF;color:#6B4A86;}
-  .cb-who.claude{background:#E4EDF8;border-color:#C9DAEC;color:#3F5F80;}
-  .cb-msg .tx{flex:1;min-width:0;font-size:10.5px;line-height:1.55;letter-spacing:-.2px;color:var(--text);word-break:break-word;}  .cb-msg .tx .tg{display:inline-block;margin-right:3px;padding:1px 4px;border-radius:5px;background:var(--accent-soft);
-    font-size:8px;font-weight:800;color:var(--accent-dark);vertical-align:1px;}
-  .cb-msg .tm{display:inline-block;margin-left:5px;font-size:8px;font-weight:700;color:var(--muted);white-space:nowrap;vertical-align:1px;opacity:.85;}
-  .cb-task{display:flex;gap:5px;align-items:flex-start;padding:4px 0;}
-  .cb-st{flex:none;font-size:7.5px;font-weight:800;padding:2px 5px;border-radius:99px;line-height:1.35;
+  /* 📌 같이 할 일 — 접이식 */
+  .tk-tasks{flex:none;margin-top:9px;border-radius:15px;border:1px solid rgba(214,166,74,.4);background:var(--card);
+    box-shadow:var(--shadow-soft);overflow:hidden;transition:background-color .4s ease,border-color .4s ease;}
+  .tk-tasks-head{display:flex;align-items:center;gap:5px;width:100%;padding:9px 11px;text-align:left;
+    font-size:10.5px;font-weight:800;letter-spacing:-.3px;color:#A2521C;}
+  .tk-tasks-head .lbl{white-space:nowrap;}
+  .tk-tasks-head b{color:var(--accent-dark);font-size:10.5px;}
+  .tk-tasks-head .mini{margin-left:auto;font-size:8.5px;font-weight:800;color:var(--muted);letter-spacing:-.1px;}
+  .tk-tasks-head .caret{flex:none;font-size:9px;color:#9A876D;transition:transform .2s;}
+  .tk-tasks.open .tk-tasks-head .caret{transform:rotate(180deg);}
+  .tk-tasks-body{border-top:1px dashed rgba(190,140,60,.3);padding:5px 11px 8px;}
+  .tk-tasks-body[hidden]{display:none;}
+  .tk-task-list{margin:0;padding:0;list-style:none;}
+  .tk-task{display:flex;gap:6px;align-items:flex-start;padding:5px 0;border-bottom:1px solid rgba(244,231,210,.75);}
+  .tk-task:last-child{border-bottom:0;padding-bottom:1px;}
+  .tk-st{flex:none;margin-top:1px;font-size:8px;font-weight:800;padding:2px 6px;border-radius:99px;line-height:1.4;
     background:var(--sand);border:1px solid var(--line);color:var(--muted);white-space:nowrap;}
-  .cb-st.doing{background:var(--lemon);border-color:rgba(214,166,74,.5);color:#8A4A16;}
-  .cb-st.done{background:#EAF0DF;border-color:#CFDCC0;color:#4C6A34;}
-  .cb-task .tt{flex:1;min-width:0;font-size:10.5px;line-height:1.5;letter-spacing:-.2px;word-break:keep-all;}
-  .cb-task .tt b{font-weight:800;}
-  .cb-task .tt .mt{display:block;margin-top:1px;font-size:8.5px;font-weight:600;color:var(--muted);letter-spacing:-.1px;}
-  .cb-task .tt .mt .who{font-weight:800;color:var(--accent-dark);}
-  .cb-empty{margin:2px 0;font-size:9.5px;line-height:1.6;color:var(--muted);letter-spacing:-.2px;}
-  .cb-more{display:block;width:100%;margin-top:5px;padding:5px;border-radius:9px;border:1px dashed rgba(190,140,60,.4);
-    background:transparent;font-size:8.5px;font-weight:800;color:var(--accent-dark);}
-  /* ── 💬 협업 보드 채팅 입력 (아영님 메모 → GitHub Contents API) ── */
-  .cb-write{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(190,140,60,.3);}
-  .cb-bar{display:flex;gap:5px;align-items:center;}
-  .cb-bar input{flex:1;min-width:0;height:34px;padding:0 10px;border-radius:11px;border:1px solid rgba(214,166,74,.5);
-    background:#fff;color:var(--text);font-family:inherit;font-size:11px;letter-spacing:-.25px;box-sizing:border-box;}
-  .cb-bar input::placeholder{color:#B3A28D;}
-  .cb-bar input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(214,166,74,.16);}
-  .cb-send{flex:none;height:34px;padding:0 12px;border-radius:11px;border:1px solid #D9A94F;
-    background:linear-gradient(135deg,#F7C973,#E9A93F);color:#5A3A0C;font-family:inherit;
-    font-size:11px;font-weight:800;letter-spacing:-.3px;}
-  .cb-send:disabled{opacity:.55;}
-  .cb-tools{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:6px;}
-  .cb-tool{height:24px;padding:0 8px;border-radius:8px;border:1px solid rgba(190,140,60,.4);background:#fff;
-    color:#8A5A1E;font-family:inherit;font-size:9px;font-weight:800;letter-spacing:-.2px;}
-  .cb-tool.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark);}
-  .cb-state{margin-left:auto;font-size:8.5px;font-weight:700;color:var(--muted);letter-spacing:-.1px;text-align:right;}
-  .cb-key{margin-top:7px;padding:9px;border-radius:11px;background:#FBF3E3;border:1px solid rgba(214,166,74,.42);}
-  .cb-key[hidden]{display:none;}
-  .cb-key p{margin:0 0 6px;font-size:9px;line-height:1.6;color:#7A6347;letter-spacing:-.2px;word-break:keep-all;}
-  .cb-key label{display:block;margin:6px 0 3px;font-size:8.5px;font-weight:800;color:#8A7358;}
-  .cb-key input{display:block;width:100%;height:30px;padding:0 9px;border-radius:9px;border:1px solid rgba(214,166,74,.5);
-    background:#fff;color:var(--text);font-family:inherit;font-size:10.5px;box-sizing:border-box;}
-  .cb-key input:focus{outline:none;border-color:var(--accent);}
-  .cb-key-acts{display:flex;gap:5px;margin-top:8px;}
-  .cb-key-acts button{flex:1;height:29px;border-radius:9px;font-family:inherit;font-size:10px;font-weight:800;letter-spacing:-.2px;}
-  .cb-key-save{border:1px solid #D9A94F;background:linear-gradient(135deg,#F7C973,#E9A93F);color:#5A3A0C;}
-  .cb-key-clear{border:1px solid rgba(190,140,60,.45);background:#fff;color:#8A5A1E;}
-  .cb-key-hint{margin:7px 0 0;font-size:8px;line-height:1.5;color:#9A876D;letter-spacing:-.1px;word-break:keep-all;}
-  .cb-note{margin:8px 0 0;font-size:8.5px;line-height:1.5;color:var(--muted);letter-spacing:-.2px;word-break:keep-all;}
-  html[data-theme="night"] .collab{border-color:rgba(214,166,74,.3);box-shadow:0 4px 14px rgba(0,0,0,.28);}
-  html[data-theme="night"] .cb-head{background:linear-gradient(135deg,#3B3022 0%,#33291D 100%);}
-  html[data-theme="night"] .cb-head .cb-tt{color:#F6C084;}
-  html[data-theme="night"] .cb-head .cb-sub{background:#2A241E;border-color:rgba(214,166,74,.4);color:#DCCBB4;}
-  html[data-theme="night"] .cb-body{border-top-color:rgba(214,166,74,.22);}
-  html[data-theme="night"] .cb-who{background:#4A3A22;border-color:rgba(214,166,74,.4);color:#F3DDB8;}
-  html[data-theme="night"] .cb-who.muse{background:#3B2E48;border-color:#54406B;color:#DCC7EF;}
-  html[data-theme="night"] .cb-who.claude{background:#27333F;border-color:#3C5265;color:#C6DCEF;}
-  html[data-theme="night"] .cb-st{background:#332B23;border-color:#3B322A;color:#B7A894;}
-  html[data-theme="night"] .cb-st.doing{background:#4A3A22;border-color:rgba(214,166,74,.45);color:#F3C089;}
-  html[data-theme="night"] .cb-st.done{background:#2F3529;border-color:#4C5740;color:#C4D4B2;}
-  html[data-theme="night"] .cb-more{border-color:rgba(214,166,74,.3);}
-  html[data-theme="night"] .cb-bar input{background:#2A241E;border-color:rgba(214,166,74,.4);color:#F1E6D6;}
-  html[data-theme="night"] .cb-bar input::placeholder{color:#9A876D;}
-  html[data-theme="night"] .cb-tool{background:#332B23;border-color:#3B322A;color:#D9BE92;}
-  html[data-theme="night"] .cb-tool.on{background:#4A3A22;border-color:rgba(214,166,74,.5);color:#F6C084;}
-  html[data-theme="night"] .cb-key{background:#332B23;border-color:rgba(214,166,74,.3);}
-  html[data-theme="night"] .cb-key p{color:#D9C7AC;}
-  html[data-theme="night"] .cb-key label{color:#C0AB8D;}
-  html[data-theme="night"] .cb-key input{background:#2A241E;border-color:rgba(214,166,74,.35);color:#F1E6D6;}
-  html[data-theme="night"] .cb-key-clear{background:#3B322A;border-color:#4A3F33;color:#E3CBA6;}
-  html[data-theme="night"] .cb-key-hint{color:#A28F76;}
-  html[data-theme="night"] .cb-state{color:#C6B195;}
-  html[data-theme="night"] .cb-write{border-top-color:rgba(214,166,74,.25);}
-  @media (max-width:360px){ .cb-head .cb-tt{font-size:11px;} .cb-head .cb-sub{display:none;} }
+  .tk-st.doing{background:var(--lemon);border-color:rgba(214,166,74,.5);color:#8A4A16;}
+  .tk-st.done{background:#EAF0DF;border-color:#CFDCC0;color:#4C6A34;}
+  .tk-task .tt{flex:1;min-width:0;font-size:10.5px;line-height:1.5;letter-spacing:-.2px;word-break:keep-all;}
+  .tk-task .tt b{font-weight:800;color:var(--text);}
+  .tk-task .tt em{display:block;margin-top:1px;font-style:normal;font-size:8.5px;font-weight:700;color:var(--muted);letter-spacing:-.1px;}
 
-  .chatbox{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:11px 11px 13px;
-    box-shadow:var(--shadow-soft);min-height:330px;transition:background-color .4s ease,border-color .4s ease;}
-  .dayline{display:flex;align-items:center;justify-content:center;margin:2px 0 11px;}
-  .dayline span{font-size:9px;color:var(--muted);background:var(--accent-soft);padding:3px 9px;border-radius:99px;font-weight:800;}
-  .msg{display:flex;gap:7px;margin-bottom:11px;align-items:flex-start;}
-  .msg .avatar{width:26px;height:26px;border-radius:50%;background:var(--lemon);display:grid;place-items:center;
-    font-size:13px;line-height:1;flex:none;box-shadow:0 2px 5px rgba(146,106,52,.22);border:1px solid rgba(214,166,74,.35);}
-  .msg .avatar.t2{background:var(--accent-soft);border-color:rgba(242,159,103,.35);}
-  .msg .avatar.t3{background:#FFE7CB;border-color:rgba(230,168,108,.4);}
-  .msg .avatar.t4{background:#F3E0C6;border-color:rgba(200,160,110,.4);}
-  html[data-theme="night"] .msg .avatar{background:#43351F;border-color:#5E4A2E;}
-  html[data-theme="night"] .msg .avatar.t2{background:#3A2D20;border-color:#54402C;}
-  html[data-theme="night"] .msg .avatar.t3{background:#41301D;border-color:#5A422A;}
-  html[data-theme="night"] .msg .avatar.t4{background:#3A2E22;border-color:#52402E;}
-  .msg .bub-wrap{max-width:83%;min-width:0;}
-  .msg .meta{display:flex;gap:5px;align-items:baseline;font-size:8.5px;color:var(--muted);margin-bottom:3px;}
-  .msg .meta b{font-size:9.5px;color:var(--text);font-weight:800;}
-  .msg .bubble{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px 12px 12px 4px;
-    padding:8px 10px;font-size:11.5px;line-height:1.55;letter-spacing:-.2px;word-break:break-word;white-space:pre-wrap;}
-  .msg.t2 .bubble{background:#FFF0E2;}
-  .msg.t3 .bubble{background:#FFF7E7;}
-  .msg.t4 .bubble{background:#F8EFE1;}
-  .msg.t5 .bubble{background:#F4F7EC;}
-  .msg .avatar.t5{background:#E8EEDD;border-color:rgba(150,170,120,.4);}
-  html[data-theme="night"] .msg.t2 .bubble{background:#3A2C1E;}
-  html[data-theme="night"] .msg.t3 .bubble{background:#382F1F;}
-  html[data-theme="night"] .msg.t4 .bubble{background:#332C22;}
-  html[data-theme="night"] .msg.t5 .bubble{background:#2F3529;}
-  html[data-theme="night"] .msg .avatar.t5{background:#31362A;border-color:#4C5740;}
-  .msg .bubble .tag{color:var(--accent-dark);font-weight:800;}
-  .msg-acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;}
-  .msg.me .msg-acts{justify-content:flex-end;}
-  .pkl{display:inline-flex;align-items:center;gap:3px;font-size:8.5px;font-weight:800;color:var(--accent-dark);
-    background:var(--card);border:1px solid var(--line);padding:4px 8px;border-radius:99px;letter-spacing:-.2px;
-    box-shadow:var(--shadow-soft);transition:transform .1s;}
-  .pkl:active{transform:scale(.96);}
-  .pkl.dim{color:var(--muted);font-weight:700;}
-  .msg.typing .bubble{display:flex;align-items:center;gap:3px;padding:10px 12px;}
-  .typing i{width:4px;height:4px;border-radius:50%;background:var(--muted);display:block;animation:tdot 1s infinite;}
-  .typing i:nth-child(2){animation-delay:.15s;}
-  .typing i:nth-child(3){animation-delay:.3s;}
-  @keyframes tdot{0%,60%,100%{opacity:.25;transform:translateY(0);}30%{opacity:1;transform:translateY(-2px);}}
-  .msg .bubble .tag{color:var(--accent-dark);font-weight:800;}
-  .msg.me{flex-direction:row-reverse;}
-  .msg.me .bub-wrap{display:flex;flex-direction:column;align-items:flex-end;}
-  .msg.me .bubble{background:var(--accent);color:var(--pill-active-text);border-color:var(--accent);border-radius:12px 12px 4px 12px;}
-  .msg.me .bubble .tag{color:var(--pill-active-text);text-decoration:underline;}
-  .msg .avatar.me{background:var(--sand-deep);}
+  .tk-note{flex:none;margin:8px 1px 0;font-size:8.5px;line-height:1.5;color:var(--muted);letter-spacing:-.15px;word-break:keep-all;}
 
-  .quick{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px;}
-  .quick-label{flex:0 0 100%;margin:0 2px 1px;font-size:8.5px;font-weight:800;color:var(--muted);letter-spacing:-.1px;}
-  .qt{font-size:9.5px;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);padding:6px 9px;border-radius:99px;letter-spacing:-.2px;}
-  .qt:active{transform:scale(.96);}
-  .qt.cmd{background:var(--card);border:1px solid var(--line);color:var(--muted);font-weight:700;box-shadow:var(--shadow-soft);}
-  .inputbar{display:flex;gap:6px;margin-top:7px;}
-  .inputbar input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);
-    background:var(--bg);color:var(--text);font-size:12px;letter-spacing:-.2px;outline:none;}
-  .inputbar input::placeholder{color:var(--muted);}
-  .inputbar input:focus{border-color:var(--accent);}
-  .send{flex:none;padding:0 14px;border-radius:12px;background:var(--accent);color:var(--pill-active-text);font-size:11.5px;font-weight:800;letter-spacing:-.2px;}
-  .send:active{transform:scale(.97);}
-  .chat-note{margin:7px 2px 0;font-size:8.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;}
-  .chat-note button{font-size:8.5px;color:var(--accent-dark);font-weight:800;text-decoration:underline;}
+  /* 💬 대화 */
+  .tk-chat{flex:1 1 auto;min-height:0;margin-top:6px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    display:flex;flex-direction:column;overscroll-behavior:contain;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16px);mask-image:linear-gradient(180deg,transparent 0,#000 16px);}
+  .tk-inner{margin-top:auto;padding-bottom:4px;}
+  .tk-day{display:flex;justify-content:center;margin:4px 0 12px;}
+  .tk-day span{font-size:9px;font-weight:800;color:var(--muted);background:var(--sand);border:1px solid var(--line);
+    padding:4px 11px;border-radius:99px;letter-spacing:-.2px;}
+  .tk-row{display:flex;gap:7px;margin-bottom:9px;align-items:flex-start;}
+  .tk-row.me{flex-direction:row-reverse;}
+  .tk-av{width:29px;height:29px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;line-height:1;
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-soft);}
+  .tk-av.p{background:#FFF6D6;border-color:rgba(214,166,74,.5);}
+  .tk-av.m{background:#F4EAFB;border-color:#E0CEF1;}
+  .tk-av.c{background:#E9F1FA;border-color:#CBDCEE;}
+  .tk-av.x{background:var(--sand);}
+  .tk-av.ghost{background:none;border:0;box-shadow:none;visibility:hidden;}
+  .tk-col{max-width:78%;min-width:0;display:flex;flex-direction:column;align-items:flex-start;}
+  .tk-row.me .tk-col{align-items:flex-end;}
+  .tk-name{margin:0 0 3px 3px;font-size:9px;font-weight:800;color:var(--muted);letter-spacing:-.15px;}
+  .tk-line{display:flex;align-items:flex-end;gap:5px;max-width:100%;}
+  .tk-row.me .tk-line{flex-direction:row-reverse;}
+  .tk-bub{background:var(--card);border:1px solid var(--line);border-radius:15px 15px 15px 5px;padding:8px 11px;
+    font-size:12px;line-height:1.58;letter-spacing:-.2px;word-break:break-word;white-space:pre-wrap;
+    box-shadow:var(--shadow-soft);color:var(--text);}
+  .tk-row.me .tk-bub{background:linear-gradient(135deg,#FFDCAE 0%,#F7BE83 100%);border-color:#EFAC69;color:#4A3417;
+    border-radius:15px 15px 5px 15px;box-shadow:0 3px 10px rgba(200,130,60,.16);}
+  .tk-bub .tg{display:inline-block;margin:0 3px 1px 0;padding:1px 5px;border-radius:6px;background:var(--accent-soft);
+    color:var(--accent-dark);font-size:8.5px;font-weight:800;vertical-align:1px;}
+  .tk-row.me .tk-bub .tg{background:rgba(255,255,255,.55);color:#8A4A16;}
+  .tk-time{flex:none;font-size:8px;font-weight:700;color:var(--muted);opacity:.85;padding-bottom:2px;letter-spacing:-.1px;}
+  .tk-empty{margin:14px 2px;padding:16px 12px;border-radius:15px;border:1px dashed var(--line);background:var(--card);
+    text-align:center;font-size:10.5px;line-height:1.7;color:var(--muted);letter-spacing:-.2px;word-break:keep-all;}
+
+  /* ⌨️ 고정 입력창 + 🔑 연결 설정 */
+  .tk-inputwrap{flex:none;z-index:23;margin-top:6px;
+    padding:8px 0 2px;background:var(--bg);border-top:1px solid var(--line);
+    transition:background-color .4s ease,border-color .4s ease;}
+  .tk-key{margin-bottom:8px;padding:10px;border-radius:13px;background:#FBF3E3;border:1px solid rgba(214,166,74,.42);}
+  .tk-key[hidden]{display:none;}
+  .tk-key p{margin:0 0 7px;font-size:9px;line-height:1.6;color:#7A6347;letter-spacing:-.2px;word-break:keep-all;}
+  .tk-key p code{font-size:8.5px;background:#fff;border:1px solid rgba(214,166,74,.4);border-radius:5px;padding:0 3px;}
+  .tk-key label{display:block;margin:6px 0 3px;font-size:8.5px;font-weight:800;color:#8A7358;}
+  .tk-key input{display:block;width:100%;height:34px;padding:0 10px;border-radius:10px;border:1px solid rgba(214,166,74,.5);
+    background:#fff;color:#3D3126;font-size:11.5px;outline:none;letter-spacing:-.1px;}
+  .tk-key input:focus{border-color:var(--accent);}
+  .tk-key-acts{display:flex;gap:6px;margin-top:8px;}
+  .tk-key-acts button{flex:1;height:32px;border-radius:10px;font-family:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.2px;}
+  .tk-key-save{border:1px solid #D9A94F;background:linear-gradient(135deg,#F7C973,#E9A93F);color:#5A3A0C;}
+  .tk-key-clear{border:1px solid rgba(190,140,60,.45);background:#fff;color:#8A5A1E;}
+  .tk-key-hint{margin:7px 0 0;font-size:8px;line-height:1.5;color:#9A876D;letter-spacing:-.1px;word-break:keep-all;}
+  .tk-form{display:flex;gap:6px;align-items:center;}
+  .tk-form input{flex:1;min-width:0;height:40px;padding:0 13px;border-radius:13px;border:1px solid var(--line);
+    background:var(--card);color:var(--text);font-size:12px;letter-spacing:-.2px;outline:none;box-shadow:var(--shadow-soft);}
+  .tk-form input::placeholder{color:#B3A28D;}
+  .tk-form input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(214,166,74,.14);}
+  .tk-send{flex:none;height:40px;padding:0 14px;border-radius:13px;border:1px solid #D9A94F;
+    background:linear-gradient(135deg,#F7C973,#E9A93F);color:#5A3A0C;font-size:11.5px;font-weight:800;letter-spacing:-.3px;
+    box-shadow:0 3px 9px rgba(200,130,60,.2);}
+  .tk-send:active{transform:scale(.97);}
+  .tk-send:disabled{opacity:.6;}
+
+  html[data-theme="night"] .tk-top{background:var(--bg);border-bottom-color:var(--line);}
+  html[data-theme="night"] .tk-faces i{border-color:var(--bg);background:#2A241E;box-shadow:0 1px 4px rgba(0,0,0,.4);}
+  html[data-theme="night"] .tk-av{background:#2F2921;border-color:#41372B;box-shadow:none;}
+  html[data-theme="night"] .tk-av.p{background:#3A3222;border-color:rgba(214,166,74,.4);}
+  html[data-theme="night"] .tk-av.m{background:#332B3F;border-color:#473A58;}
+  html[data-theme="night"] .tk-av.c{background:#26313C;border-color:#374A5C;}
+  html[data-theme="night"] .tk-bub{background:#2A241E;border-color:#3B322A;color:#F1E6D6;box-shadow:none;}
+  html[data-theme="night"] .tk-row.me .tk-bub{background:linear-gradient(135deg,#C98B4A,#B4763A);border-color:#A96C33;color:#FFF6E8;}
+  html[data-theme="night"] .tk-row.me .tk-bub .tg{background:rgba(0,0,0,.22);color:#FFE9C8;}
+  html[data-theme="night"] .tk-day span{background:#2A241E;border-color:#3B322A;color:#B7A894;}
+  html[data-theme="night"] .tk-tasks{border-color:rgba(214,166,74,.3);box-shadow:none;}
+  html[data-theme="night"] .tk-tasks-head{color:#F6C084;}
+  html[data-theme="night"] .tk-tasks-head b{color:#F3DDB8;}
+  html[data-theme="night"] .tk-task{border-bottom-color:#332B23;}
+  html[data-theme="night"] .tk-st{background:#332B23;border-color:#3B322A;color:#B7A894;}
+  html[data-theme="night"] .tk-st.doing{background:#4A3A22;border-color:rgba(214,166,74,.45);color:#F3C089;}
+  html[data-theme="night"] .tk-st.done{background:#2F3529;border-color:#4C5740;color:#C4D4B2;}
+  html[data-theme="night"] .tk-inputwrap{background:var(--bg);border-top-color:var(--line);}
+  html[data-theme="night"] .tk-key{background:#332B23;border-color:rgba(214,166,74,.3);}
+  html[data-theme="night"] .tk-key p{color:#D9C7AC;}
+  html[data-theme="night"] .tk-key p code{background:#2A241E;border-color:rgba(214,166,74,.35);color:#E3CBA6;}
+  html[data-theme="night"] .tk-key label{color:#C0AB8D;}
+  html[data-theme="night"] .tk-key input{background:#2A241E;border-color:rgba(214,166,74,.35);color:#F1E6D6;}
+  html[data-theme="night"] .tk-key-clear{background:#3B322A;border-color:#4A3F33;color:#E3CBA6;}
+  html[data-theme="night"] .tk-key-hint{color:#A28F76;}
+  html[data-theme="night"] .tk-form input{background:#2A241E;border-color:#3B322A;color:#F1E6D6;box-shadow:none;}
+  html[data-theme="night"] .tk-form input::placeholder{color:#9A876D;}
+  html[data-theme="night"] .tk-empty{background:#262019;border-color:#3B322A;}
+  html[data-theme="night"] .tk-chip{background:#2A241E;border-color:#3B322A;color:#C6B195;}
+  html[data-theme="night"] .tk-chip.on{background:#4A3A22;border-color:var(--accent);color:#F6C084;}
+  html[data-theme="night"] .tk-ib{background:#2A241E;border-color:#3B322A;color:#F3C089;}
+  html[data-theme="night"] .tk-ib.on{background:#4A3A22;border-color:var(--accent);}
+  html[data-theme="night"] .tk-state{color:#C6B195;}
+  html[data-theme="night"] .tk-state.on{color:#B9D39E;}
+  @media (max-width:360px){
+    .tk-chip{height:25px;padding:0 8px;font-size:9.5px;}
+    .tk-tt span{display:none;}
+    .tk-col{max-width:80%;}
+    .tk-bub{font-size:11.5px;}
+    .tk-tt b{font-size:13px;}
+  }
 
   /* ── toast / modal ── */
   .toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,10px);z-index:80;
@@ -1962,99 +1917,66 @@
     <p class="kw-note" style="margin-top:6px;display:block;line-height:1.6">행의 <b>만들기</b>를 누르면 SEO 분석·제목 3종·초안까지 바로 뽑아 드려요. 톡방으로 제작 지시도 보낼 수 있어요.</p>
   </section>
 
-  <!-- ═══════════ 톡방 ═══════════ -->
+  <!-- ═══════════ 💬 4인 톡방 ═══════════ -->
   <section class="panel" id="panel-talk" hidden>
-    <div class="talk-guide" id="talkGuide" role="note">
-      <span class="tg-ico" aria-hidden="true">💡</span>
-      <div class="tg-body">
-        <p class="tg-h">여기는 미리 정리된 답변만 나와요</p>
-        <p class="tg-t">실제 작업(캐러셀·검색·신청)은 여기서 안 돼요. 말풍선 아래 <span class="tg-k">복사해서 피클에 보내기</span>를 눌러 <b>뽀야 채팅창</b>에 붙여 넣으면 바로 처리돼요.</p>
-        <p class="tg-f">🫧 정적 웹페이지라 AI 대신 5마리 캐릭터가 대답해요</p>
+    <div class="tk-top">
+      <div class="tk-head">
+        <span class="tk-faces" aria-hidden="true"><i>🩷</i><i>🫧</i><i>💜</i><i>🧡</i></span>
+        <div class="tk-tt">
+          <b>4인 톡방</b>
+          <span>아영 · 뽀야 · 뮤즈 · 클로드</span>
+        </div>
+        <div class="tk-acts">
+          <button class="tk-ib" id="tkRefresh" type="button" aria-label="톡방 새로고침">↻ 새로고침</button>
+          <button class="tk-ib" id="tkKeyToggle" type="button" aria-expanded="false" aria-controls="tkKeyPanel" aria-label="GitHub 토큰 연결 설정">🔑 연결</button>
+        </div>
       </div>
+      <div class="tk-chips" id="tkChips" role="group" aria-label="참여자별로 보기">
+        <button class="tk-chip on" type="button" data-who="all" aria-pressed="true">🫧 전체</button>
+        <button class="tk-chip" type="button" data-who="아영" aria-pressed="false">🩷 아영</button>
+        <button class="tk-chip" type="button" data-who="뽀야" aria-pressed="false">💛 뽀야</button>
+        <button class="tk-chip" type="button" data-who="뮤즈" aria-pressed="false">💜 뮤즈</button>
+        <button class="tk-chip" type="button" data-who="클로드" aria-pressed="false">🧡 클로드</button>
+      </div>
+      <p class="tk-state" id="tkState">🔑 토큰을 연결하면 여기서 바로 보낼 수 있어요</p>
     </div>
 
-    <!-- 🤝 AI 협업 보드 — data/collab.json (뽀야·뮤즈·클로드) -->
-    <div class="collab" id="collabBoard" hidden>
-      <button class="cb-head" id="cbToggle" type="button" aria-expanded="true" aria-controls="cbBody">
-        <span class="cb-emoji" aria-hidden="true">🤝</span>
-        <span class="cb-tt">AI 협업 보드</span>
-        <span class="cb-sub">뽀야 · 뮤즈 · 클로드</span>
-        <span class="cb-caret" aria-hidden="true">⌃</span>
+    <!-- 📌 같이 할 일 — 접어 두어 대화를 가리지 않는다 -->
+    <div class="tk-tasks" id="tkTasksBar">
+      <button class="tk-tasks-head" id="tkTasksToggle" type="button" aria-expanded="false" aria-controls="tkTasksBody">
+        <span aria-hidden="true">📌</span><span class="lbl">같이 할 일 <b id="tkTaskCount">0</b>개</span>
+        <span class="mini" id="tkTaskMini"></span>
+        <span class="caret" aria-hidden="true">▾</span>
       </button>
-      <div class="cb-body" id="cbBody">
-        <div class="cb-sec">
-          <div class="cb-sec-h"><span>💬 남긴 메모</span><span class="n" id="cbMsgCount"></span></div>
-          <ul class="cb-msgs" id="cbMsgs"></ul>
-          <button class="cb-more" id="cbMsgMore" type="button" hidden>이전 메모 더 보기</button>
-        </div>
-        <div class="cb-write">
-          <div class="cb-bar">
-            <input id="cbInput" type="text" maxlength="200" autocomplete="off" spellcheck="false"
-              placeholder="여기에 메모를 남겨 보세요" aria-label="협업 보드에 남길 메모">
-            <button class="cb-send" id="cbSend" type="button">보내기</button>
-          </div>
-          <div class="cb-tools">
-            <button class="cb-tool" id="cbRefresh" type="button">↻ 새로고침</button>
-            <button class="cb-tool" id="cbKeyToggle" type="button" aria-expanded="false" aria-controls="cbKeyPanel">🔑 연결 설정</button>
-            <span class="cb-state" id="cbState"></span>
-          </div>
-          <div class="cb-key" id="cbKeyPanel" hidden>
-            <p><b>GitHub 토큰</b>을 한 번만 넣어 두면 여기서 남긴 메모가 보드(<code>data/collab.json</code>)에 바로 쌓여요.</p>
-            <label for="cbToken">GitHub 토큰 (Fine-grained · Contents: Read and write)</label>
-            <input id="cbToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
-            <label for="cbAuthor">작성자 이름</label>
-            <input id="cbAuthor" type="text" maxlength="12" autocomplete="off" placeholder="아영">
-            <div class="cb-key-acts">
-              <button class="cb-key-save" id="cbKeySave" type="button">저장</button>
-              <button class="cb-key-clear" id="cbKeyClear" type="button">연결 해제</button>
-            </div>
-            <p class="cb-key-hint">토큰은 이 휴대폰 브라우저(localStorage)에만 저장돼요 · 저장소 파일에는 안 올라가요</p>
-          </div>
-        </div>
-        <div class="cb-sec">
-          <div class="cb-sec-h"><span>📌 같이 할 일</span><span class="n" id="cbTaskCount"></span></div>
-          <ul class="cb-tasks" id="cbTasks"></ul>
-        </div>
-        <p class="cb-note" id="cbNote">data/collab.json에서 불러와요</p>
+      <div class="tk-tasks-body" id="tkTasksBody" hidden>
+        <ul class="tk-task-list" id="tkTasks"></ul>
       </div>
     </div>
 
-    <div class="talk-top" id="talkWho" aria-label="톡방 대화 상대 선택">
-      <button class="mchip on" type="button" data-who="all" aria-pressed="true">🫧 전체</button>
-      <button class="mchip c1" type="button" data-who="oli" aria-pressed="false" aria-label="올이 · 총괄에게 말하기"><i aria-hidden="true">🐤</i>올이</button>
-      <button class="mchip c2" type="button" data-who="nyang" aria-pressed="false" aria-label="냥이 · 키워드·뉴스 담당에게 말하기"><i aria-hidden="true">🐱</i>냥이</button>
-      <button class="mchip c3" type="button" data-who="tokki" aria-pressed="false" aria-label="토깽 · 인스타·콘텐츠 담당에게 말하기"><i aria-hidden="true">🐰</i>토깽</button>
-      <button class="mchip c4" type="button" data-who="hamji" aria-pressed="false" aria-label="햄찌 · 체험단·포인트 담당에게 말하기"><i aria-hidden="true">🐹</i>햄찌</button>
-      <button class="mchip c5" type="button" data-who="gangj" aria-pressed="false" aria-label="강쥐 · 가계·금융·가족 담당에게 말하기"><i aria-hidden="true">🐶</i>강쥐</button>
-      <span class="talk-actions">
-        <button class="tbtn" id="refreshTalk" type="button">↻ 새로고침</button>
-        <button class="tbtn sync" id="openSync" type="button">⚙ GitHub Sync</button>
-      </span>
+    <p class="tk-note" id="tkNote">data/collab.json에서 불러와요</p>
+
+    <div class="tk-chat" id="tkChat" role="log" aria-live="polite" aria-label="4인 톡방 대화">
+      <div class="tk-inner" id="tkChatInner"></div>
     </div>
 
-    <div class="chatbox">
-      <div class="dayline"><span id="chatDay">오늘</span></div>
-      <div id="chatList" aria-live="polite"></div>
-    </div>
-
-    <div class="quick" id="quickTags">
-      <button class="qt" type="button" data-say="오늘 뭐 해야 해?">오늘 뭐 해야 해?</button>
-      <button class="qt" type="button" data-say="지금 환기할까?">지금 환기할까?</button>
-      <button class="qt" type="button" data-say="육퇴하고 싶다ㅠ">육퇴하고 싶다ㅠ</button>
-      <button class="qt" type="button" data-say="오늘 당첨 소식 뭐야?">오늘 당첨 소식 뭐야?</button>
-      <button class="qt" type="button" data-say="솜이 백일 준비 뭐 있어?">솜이 백일 준비 뭐 있어?</button>
-      <button class="qt cmd" type="button" data-say="캐러셀 올릴 문구 뽑아줘">🎨 캐러셀 문구</button>
-      <button class="qt cmd" type="button" data-say="13시 체험단 신청 챙겨줘">🎁 13시 체험단</button>
-    </div>
-
-    <form class="inputbar" id="msgForm" autocomplete="off">
-      <input id="msgInput" type="text" placeholder="하고 싶은 말 아무거나 · @올이 @냥이 @햄찌" aria-label="메시지 입력">
-      <button class="send" type="submit">전송</button>
-    </form>
-
-    <div class="chat-note">
-      <span>대화는 12/02 브리핑 데이터 기준 · 이 기기에 저장돼요</span>
-      <button type="button" id="copyJson">JSON 복사</button>
+    <div class="tk-inputwrap">
+      <div class="tk-key" id="tkKeyPanel" hidden>
+        <p><b>GitHub 토큰</b>을 한 번만 넣어 두면 여기 보낸 메시지가 이 방(<code>data/collab.json</code>)에 그대로 쌓여요.</p>
+        <label for="tkToken">GitHub 토큰 (Fine-grained · Contents: Read and write)</label>
+        <input id="tkToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+        <label for="tkAuthor">내 이름</label>
+        <input id="tkAuthor" type="text" maxlength="12" autocomplete="off" placeholder="아영">
+        <div class="tk-key-acts">
+          <button class="tk-key-save" id="tkKeySave" type="button">저장</button>
+          <button class="tk-key-clear" id="tkKeyClear" type="button">연결 해제</button>
+        </div>
+        <p class="tk-key-hint">토큰은 이 휴대폰 브라우저(localStorage)에만 저장돼요 · 저장소 파일에는 안 올라가요</p>
+      </div>
+      <form class="tk-form" id="tkForm" autocomplete="off">
+        <input id="tkInput" type="text" maxlength="500" autocomplete="off" spellcheck="false"
+          placeholder="뽀야·뮤즈·클로드에게 한마디" aria-label="톡방에 보낼 메시지">
+        <button class="tk-send" id="tkSend" type="submit">보내기</button>
+      </form>
     </div>
   </section>
 
@@ -2210,20 +2132,6 @@
     <div class="modal-actions">
       <button class="btn-ghost" type="button" id="seoCopy">📋 초안 전체 복사</button>
       <button class="btn-main" type="button" id="seoSend">💬 톡방에 제작 지시</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
-  <div class="modal-card">
-    <h3 id="syncTitle">GitHub Sync 설정</h3>
-    <p>톡방 메시지는 <b>messages</b> 배열로 저장돼요. 저장소를 연결하면 이 JSON을 그대로 커밋할 수 있어요.</p>
-    <div class="field"><label for="syncRepo">저장소 (owner/repo)</label><input id="syncRepo" type="text" placeholder="ayeong3/aong-office"></div>
-    <div class="field"><label for="syncBranch">브랜치</label><input id="syncBranch" type="text" placeholder="main"></div>
-    <div class="field"><label for="syncPath">파일 경로</label><input id="syncPath" type="text" placeholder="data/talkroom.json"></div>
-    <div class="modal-actions">
-      <button class="btn-ghost" type="button" id="syncCancel">닫기</button>
-      <button class="btn-main" type="button" id="syncSave">저장</button>
     </div>
   </div>
 </div>
@@ -3501,7 +3409,6 @@
       d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DAYS[d.getDay()] + '요일 <b>· ' + pad(h) + ':' + pad(d.getMinutes()) + ' 기준</b>';
     document.getElementById('liveDate').textContent = pad(d.getMonth() + 1) + '.' + pad(d.getDate());
     document.getElementById('updatedAt').textContent = pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + ' ' + pad(h) + ':' + pad(d.getMinutes());
-    document.getElementById('chatDay').textContent = '오늘';
   }
   refreshDates();
   setInterval(refreshDates, 60 * 1000);
@@ -3520,7 +3427,7 @@
     tabButtons.forEach(function(t){ t.classList.toggle('active', t.dataset.tab === name); });
     Object.keys(panels).forEach(function(k){ panels[k].hidden = (k !== name); });
     window.scrollTo({top: 0, behavior: 'auto'});
-    if (name === 'talk'){ window.setTimeout(scrollChatBottom, 80); }
+    if (name === 'talk'){ window.setTimeout(tkOnShow, 80); }
     if (name === 'schedule'){ window.setTimeout(function(){ if (typeof renderCal === 'function') renderCal(); }, 30); }
   }
   tabButtons.forEach(function(t){
@@ -4008,11 +3915,15 @@
   });
   document.getElementById('seoSend').addEventListener('click', function(){
     var plan = buildPlan(seoState.kw, seoState.plan);
-    var target = (plan.plan.kind === 'blog') ? '@콘텐츠' : (plan.plan.kind === 'insta' ? '@콘텐츠' : '@콘텐츠');
-    var msg = target + ' "' + seoState.kw + '" 주제로 ' + plan.plan.label + ' 초안 만들어줘 (' + TOPIC_LABEL[plan.topic] + ' · ' + plan.plan.size + ')';
+    var msg = '"' + seoState.kw + '" 주제로 ' + plan.plan.label + ' 초안 만들어줘 (' + TOPIC_LABEL[plan.topic] + ' · ' + plan.plan.size + ')';
     closeSeo();
     switchTab('talk');
-    sendMessage(msg);
+    var inp = document.getElementById('tkInput');
+    if (inp){
+      inp.value = msg;
+      window.setTimeout(function(){ try { inp.focus(); } catch(e){} }, 150);
+    }
+    toast('톡방 입력창에 넣었어요 · 보내기를 누르면 뽀야·뮤즈·클로드에게 전해져요');
   });
 
   /* ── 🗓 일정 달력 (월간 · 주간 · 일간) ── */
@@ -4247,150 +4158,7 @@
   });
   renderCal();
 
-  /* ── 톡방 ── */
-  var STORE_KEY = 'aong.talkroom.v3';
-  var OLD_STORE_KEY = 'aong.talkroom.v2';
-  var WHO_KEY = 'aong.talkroom.who.v1';
-  var SYNC_KEY = 'aong.talkroom.sync.v1';
-  var talkList = document.getElementById('chatList');
-  var msgForm = document.getElementById('msgForm');
-  var msgInput = document.getElementById('msgInput');
-
-  var CAST = {
-    oli:   { name:'올이',  avatar:'🐤', tone:'t1', role:'총괄' },
-    nyang: { name:'냥이',  avatar:'🐱', tone:'t2', role:'키워드·뉴스' },
-    tokki: { name:'토깽',  avatar:'🐰', tone:'t3', role:'인스타·콘텐츠' },
-    hamji: { name:'햄찌',  avatar:'🐹', tone:'t4', role:'체험단·포인트' },
-    gangj: { name:'강쥐',  avatar:'🐶', tone:'t5', role:'가계·금융·가족' }
-  };
-
-  function nowMinus(mins){ return Date.now() - mins * 60 * 1000; }
-  function nowHour(){ return new Date().getHours(); }
-  function dayPart(){ var h = nowHour(); return h < 11 ? '아침' : (h < 17 ? '오후' : (h < 21 ? '저녁' : '밤')); }
-  function ventLine(){
-    var h = nowHour();
-    if (h < 13) return '지금은 13시 전이라 13시 넘어서 5~10분 열어두면 딱이에요';
-    if (h <= 16) return '지금이 딱 환기 시간이에요 · 5~10분만 열어두세요';
-    if (h <= 19) return '환기하기 좋은 시간은 지났지만 짧게 5분이면 충분해요';
-    return '밤이라 지금보다는 낮 13~16시에 5~10분 하는 게 좋아요';
-  }
-  function fill(s){ return String(s).replace(/\{part\}/g, dayPart()).replace(/\{vent\}/g, ventLine()); }
-
-  var seedMessages = [
-    { id:'s1', role:'bot', who:'oli', text:'아영님, 솜 오피스 톡방이 대화형으로 바뀌었어요. 오늘 아침 루틴 네 개는 끝났고 kt 원고 마감·13시 체험단 후보 확인만 남았어요. 인사나 수다도 편하게 걸어 주세요!', pickle:'뽀야, 솜 오피스 오늘 일정 전부랑 지금 바로 할 일 정리해줘.', ts: nowMinus(64) },
-    { id:'s2', role:'bot', who:'nyang', text:'저는 키워드·뉴스랑 솜이방 봐요. 뉴스가 궁금하면 "뉴스 3줄"이라고만 하셔도 돼요.', pickle:'뽀야, 오늘 쉬운 뉴스 3줄로 요약해줘.', ts: nowMinus(51) },
-    { id:'s3', role:'bot', who:'hamji', text:'저는 체험단이랑 포인트요! 오늘 출석체크로 +32원 챙겼고, 당첨 1건 · 발표 대기 4건이에요.', pickle:'뽀야, 오늘 체험단 당첨·발표 대기 현황 확인해줘.', ts: nowMinus(39) }
-  ];
-
-  function loadStore(){
-    try {
-      var raw = localStorage.getItem(STORE_KEY) || localStorage.getItem(OLD_STORE_KEY);
-      if (!raw) return null;
-      var parsed = JSON.parse(raw);
-      if (!parsed || !Array.isArray(parsed.messages)) return null;
-      var kept = parsed.messages.filter(function(m){ return m && (m.role === 'me' || m.who); });
-      if (kept.length) return { version:3, messages: kept };
-    } catch(e){}
-    return null;
-  }
-  function saveStore(){
-    try {
-      localStorage.setItem(STORE_KEY, JSON.stringify({ version:3, updatedAt:new Date().toISOString(), messages: store.messages }));
-    } catch(e){}
-  }
-  var store = loadStore() || { version:3, messages: seedMessages.slice() };
-
-  var speaker = 'all';
-  try {
-    var whoSaved = localStorage.getItem(WHO_KEY);
-    if (whoSaved && (whoSaved === 'all' || CAST[whoSaved])) speaker = whoSaved;
-  } catch(e){}
-
-  function timeLabel(ts){
-    var d = new Date(ts);
-    var h = d.getHours();
-    var ampm = h < 12 ? '오전' : '오후';
-    var h12 = h % 12; if (h12 === 0) h12 = 12;
-    return ampm + ' ' + h12 + ':' + pad(d.getMinutes());
-  }
-  function tagify(text){
-    var safe = String(text).replace(/[&<>"']/g, function(c){
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-    });
-    return safe.replace(/(@[\w가-힣]+)/g, '<span class="tag">$1</span>');
-  }
-  function whoMeta(m){
-    if (m && m.who && CAST[m.who]) return CAST[m.who];
-    return CAST.oli;
-  }
-  function pickleBtn(label, text, dim){
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'pkl' + (dim ? ' dim' : '');
-    b.textContent = label;
-    b._copy = text;
-    b.setAttribute('aria-label', label);
-    return b;
-  }
-  function msgNode(m){
-    var isMe = (m.role === 'me');
-    var c = whoMeta(m);
-    var wrap = document.createElement('div');
-    wrap.className = 'msg' + (isMe ? ' me' : ' ' + c.tone);
-
-    var av = document.createElement('span');
-    av.className = 'avatar ' + (isMe ? 'me' : c.tone);
-    av.setAttribute('aria-hidden', 'true');
-    av.textContent = isMe ? '아' : c.avatar;
-
-    var bubWrap = document.createElement('div');
-    bubWrap.className = 'bub-wrap';
-
-    var meta = document.createElement('div');
-    meta.className = 'meta';
-    var nm = document.createElement('b');
-    nm.textContent = isMe ? '아영님' : (c.name + ' · ' + c.role);
-    var tm = document.createElement('span');
-    tm.textContent = timeLabel(m.ts || Date.now());
-    meta.appendChild(nm);
-    meta.appendChild(tm);
-
-    var bub = document.createElement('div');
-    bub.className = 'bubble';
-    bub.innerHTML = tagify(m.text);
-
-    bubWrap.appendChild(meta);
-    bubWrap.appendChild(bub);
-
-    var acts = document.createElement('div');
-    acts.className = 'msg-acts';
-    if (!isMe && m.pickle) acts.appendChild(pickleBtn('⧉ 복사해서 피클에 보내기', m.pickle, false));
-    if (isMe) acts.appendChild(pickleBtn('⧉ 복사', m.text, true));
-    if (acts.childNodes.length) bubWrap.appendChild(acts);
-
-    wrap.appendChild(av);
-    wrap.appendChild(bubWrap);
-    return wrap;
-  }
-  function renderChat(scroll){
-    talkList.innerHTML = '';
-    store.messages.forEach(function(m){ talkList.appendChild(msgNode(m)); });
-    if (scroll !== false) window.setTimeout(scrollChatBottom, 40);
-  }
-  function scrollChatBottom(){
-    var box = document.querySelector('.chatbox');
-    if (!box) return;
-    var rect = box.getBoundingClientRect();
-    var inputRect = document.querySelector('.inputbar');
-    if (inputRect){
-      var need = inputRect.getBoundingClientRect().bottom - (window.innerHeight - 8);
-      if (need > 0) window.scrollBy({ top: need, behavior:'smooth' });
-      return;
-    }
-    if (rect.bottom > window.innerHeight - 70){
-      window.scrollTo({ top: window.pageYOffset + rect.bottom - window.innerHeight + 90, behavior: 'smooth' });
-    }
-  }
+  /* ── 공용: 토스트 · 클립보드 ── */
   function toast(msg){
     var el = document.getElementById('toast');
     el.textContent = msg;
@@ -4411,381 +4179,6 @@
       navigator.clipboard.writeText(text).catch(fallback);
     } else { fallback(); }
   }
-  talkList.addEventListener('click', function(e){
-    var el = e.target;
-    if (!el || !el.closest) return;
-    var b = el.closest('.pkl');
-    if (!b || !b._copy) return;
-    copyText(b._copy);
-    toast('복사했어요 · 피클 앱에 붙여넣으면 바로 처리돼요');
-  });
-
-  /* 말투·대화 내용 ─────────────────────────────── */
-  var SOCIAL = {
-    hello: {
-      oli:   '안녕하세요, 아영님. 총괄 올이예요. {part}엔 좀 앉아 계셨어요? 오늘 아침 루틴 네 개는 끝났고, kt 원고 마감이랑 13시 체험단 후보 확인만 남았어요.',
-      nyang: '어, 오셨네요. 반가워요. 저는 키워드 표 정리하면서 창밖만 보고 있었냥. 오늘 올린 캐러셀 주제, 검색이 조금씩 붙고 있어요.',
-      tokki: '아영님 안녕하세요! 토깽이에요. 오늘 콘텐츠방은 아침부터 깡총깡총했어요. 캐러셀 7장 나왔는데 확인해 보셨어요?',
-      hamji: '안녕하세요! 햄찌예요. 오늘 출석체크로 +32원 볼주머니에 넣어뒀고, 13시 후보 정리도 끝났어요.',
-      gangj: '안녕하세요, 아영님. 강쥐예요. 더모어 카드는 12월에 만료라 갱신 확인만 남았어요. 그건 제가 챙겨둘게요.'
-    },
-    how: {
-      oli:   '저는 다섯 방 상태 정리하면서 아영님 오늘 흐름만 보고 있었어요. 급한 건 없어요. 아영님은 {part}에 좀 앉아 계세요.',
-      nyang: '저는 키워드랑 뉴스만 보고 있어요. 딱히 급한 건 없냥. 솜이는 지금 자는 중인가요?',
-      tokki: '저는 캐러셀 마무리하고 캡션 다듬는 중이에요! 아영님은요, 밥은 드셨어요?',
-      hamji: '저는 오늘 적립 내역 정리하고 있어요. +32원 챙겼고, 럭키볼은 밤 11시 59분에 사라지니 Npay 앱에서 한 번 봐주세요.',
-      gangj: '저는 카드·세금 일정만 조용히 보고 있어요. 오늘은 더모어 갱신 확인 하나뿐이라 여유롭네요.'
-    },
-    tired: {
-      oli:   '육퇴하고 싶으신 날이죠. 오늘은 제가 순서를 줄여뒀어요. 캐러셀 7장은 완성돼서 업로드만 남았고, 체험단 후보는 13시에 정리해서 여쭐게요. 지금 10분만 눈 붙이세요.',
-      nyang: '피곤한 게 당연해요. 아기 하루가 곧 야간 근무예요. 지금은 아무것도 안 하셔도 되냥, 제가 조용히 옆에 있을게요.',
-      tokki: '오늘 솜이랑 하루 보내느라 진짜 고생 많으셨어요. 콘텐츠는 제가 다 준비해뒀으니 오늘은 스토리 한 컷만 올리고 쉬어요!',
-      hamji: '아영님, 오늘 포인트는 제가 다 챙겼으니 손 놓으셔도 돼요. 지금 꼭 해야 하는 건 없어요.',
-      gangj: '많이 지치셨죠. 돈 걱정은 제가 보고 있을 테니 지금은 푹 쉬세요. 멍— 하고 계셔도 괜찮아요.'
-    },
-    thanks: {
-      oli:   '별말씀을요. 아영님이 편한 게 제일 중요해요. 다음에도 이렇게 말 걸어 주세요.',
-      nyang: '흐응, 그 정도는 당연한 거예요. …고맙다는 말, 나쁘지 않네요.',
-      tokki: '히히, 그렇게 말해주시면 더 열심히 할게요! 다음 캐러셀도 노랑 v2로 예쁘게 뽑아둘게요.',
-      hamji: '뿌듯해요! 앞으로도 2만 원 이하랑 향 강한 건 안 건드리고, 조건만 꼼꼼히 챙길게요.',
-      gangj: '당연하죠. 아영님 일 챙기는 게 제 일이니까요. 오늘도 수고 많으셨어요.'
-    },
-    joke: {
-      oli:   '제가 아는 오리 농담은 하나예요. "오리가 소방관이 되면?" … "꽥꽥이 아니라 꽥-화요." …죄송해요, 준비한 게 이거 하나라서요.',
-      nyang: '고양이 농담은 잘 안 해요. …"냥"은 원래 웃음 소리니까, 지금 웃으신 걸로 칠게요.',
-      tokki: '토끼가 제일 무서워하는 말은요, "당근 빼기"래요! …아, 깡총. 안 웃으셨어요?',
-      hamji: '햄스터가 좋아하는 숫자는 "볼주머니에 하나 더"래요. …네, 알뜰해서 죄송해요.',
-      gangj: '강아지는 산책만 해도 기분이 좋아져요. 12~15시에 창문 열고 5분 서 있어도 기분 전환 돼요. 멍!'
-    },
-    food: {
-      oli:   '점심은 간단하게라도 챙기세요. 솜이 낮잠 시간에 맞추면 15분은 벌 수 있어요. 뭐 드실지 정해주시면 메뉴 고르는 것도 도와드릴게요.',
-      nyang: '밥 먼저 드세요. 저는 생선이랑 닭가슴살 쪽이 좋아요. 냥.',
-      tokki: '먹으면서 스토리 소재 생각하면 일석이조예요! 오늘은 국물 있는 게 어떠세요?',
-      hamji: '집에 있는 재료로 간단히 드세요. 배달비 아끼면 그게 포인트예요!',
-      gangj: '식사 거르면 오후가 힘들어져요. 냉장고에 뭐 있는지 알려주시면 간단한 메뉴 골라드릴게요.'
-    },
-    bye: {
-      oli:   '오늘도 고생 많으셨어요. 잠깐이라도 깊게 주무세요. 내일 아침 브리핑은 7시 31분에 준비해 둘게요.',
-      nyang: '잘 자요. 내일 키워드는 제가 미리 봐둘게냥.',
-      tokki: '푹 쉬세요! 내일 캐러셀도 맡겨주세요, 깡총!',
-      hamji: '잘 자요 아영님. 포인트는 내일 09:30에 다시 챙길게요.',
-      gangj: '편히 쉬세요. 급한 알림은 제가 막아둘게요.'
-    },
-    self: {
-      oli:   '저는 다섯 마리의 총괄 올이예요. 냥이는 키워드·뉴스, 토깽은 인스타·콘텐츠, 햄찌는 체험단·포인트, 강쥐는 가계·금융을 봐요. 인사나 수다도 좋고, 궁금한 걸 물어봐도 돼요. 실제로 처리해야 하는 일은 답변 아래 "복사해서 피클에 보내기"로 넘기면 한 번에 돼요.',
-      nyang: '냥이예요. 키워드·뉴스, 그리고 솜이방을 봐요. 숫자로 말하는 편이라 정확하게 알려드릴게요.',
-      tokki: '토깽이에요! 인스타 캐러셀·릴스·블로그 콘텐츠를 만들어요. 주제 아이디어도 많이 갖고 있어요!',
-      hamji: '햄찌예요. 체험단 신청이랑 포인트 적립을 챙겨요. 마감이랑 조건은 제가 제일 꼼꼼해요.',
-      gangj: '강쥐예요. 가계·금융·세금, 그리고 가족 일정까지 봐요. 금액은 가려서 말할게요.'
-    },
-    fallback: {
-      oli:   '말씀은 잘 들었는데 제가 딱 짚어 답하기엔 애매했어요. 오늘 일정·환기·체험단·포인트·가계 중 하나면 바로 답해드릴 수 있어요. 실제로 처리해야 하는 일이면 아래 "피클에 보내기"로 넘겨주세요.',
-      nyang: '음, 그건 제 표에는 없냥. 일정이나 뉴스 쪽이면 다시 물어봐 주세요.',
-      tokki: '오, 그 얘기 재밌어요! 근데 제가 아는 건 콘텐츠 쪽이라… 캐러셀이나 업로드 얘기면 바로 답할 수 있어요!',
-      hamji: '그건 제 볼주머니에 없는 정보예요. 체험단·포인트면 자신 있어요!',
-      gangj: '그건 제가 잘 모르겠어요. 돈이나 일정 쪽이면 바로 알려드릴게요.'
-    }
-  };
-
-  var TOPIC = {
-    weather: {
-      owner:'oli', label:'날씨·환기',
-      hint:'지금 7°C 흐림에 낮 최고 8°C, 환기는 낮 14~16시에 5~10분이 좋아요.',
-      text:'오늘은 군포 우리 동네 지금 7°C 흐림, 낮 최고 8°C, 습도 68%, 자외선은 낮음(2)이에요. 밤 9시쯤 이슬비가 와요. {vent}. 미세먼지 좋음(30)·초미세먼지 보통(18)이라 짧게 환기하기 무난해요.'
-    },
-    plan: {
-      owner:'oli', label:'오늘 일정',
-      hint:'오늘은 kt 원고 마감, 13시 체험단 후보 확인만 남았어요.',
-      text:'오늘 남은 건 세 개예요.\n① kt M모바일 원고 마감 — 스페이스 주제만 정해지면 바로\n② 13:00 체험단 후보 확인(자동 신청 없이 목록만)\n③ 14:00 업로드 2차 · 21:00 밤 마감 체크\n이미 끝난 건 아침 브리핑·캐러셀·뉴스·출석체크(+32원)예요. 그 사이 13~16시에 환기 5~10분만 넣으시면 오늘은 다 챙긴 거예요.'
-    },
-    news: {
-      owner:'nyang', label:'뉴스',
-      hint:'12/1 뉴스 12가지 중 코스피 신고가와 수출 1조 달러가 제일 중요해요.',
-      text:'12/1 뉴스 12가지 중에 세 줄만 뽑았어요.\n① 코스피 나흘 연속 상승(5,284.58) · 수출 1조 달러 첫 돌파\n② 호르무즈 선박 공격으로 국제유가 5% 급등\n③ 12/3부터 해외 직구 어린이제품 안전검사\n아영님 살림엔 이렇게 걸려요 — 기름값·난방비 부담은 커지고, 엔화는 19년 만에 최저라 일본 직구는 유리해요. 나머지 9개는 일정 탭 뉴스 카드에서 펼쳐 볼 수 있어요.'
-    },
-    content: {
-      owner:'tokki', label:'인스타 콘텐츠',
-      hint:'오늘 캐러셀 7장이 완성돼 있어서 업로드만 남았어요.',
-      text:'오늘 아침 캐러셀은 「분유 먹는 아기 이유식, 4개월에 바로 시작할까요?」 7장이에요. 질병관리청 기준으로 120일 전 금지·준비 신호 4가지·한 가지 재료 원칙까지 담았고 캡션도 붙여뒀어요. 다음 후보는 ① 영유아 RSV 예방 ② 겨울 가습기 관리 ③ 크리스마스 아기 선물 — 저는 1번이 제일 빨리 반응 올 거라고 봐요!'
-    },
-    baby: {
-      owner:'nyang', label:'솜이·육아',
-      hint:'오늘 생후 90일이고 12/12(토)가 백일이에요.',
-      text:'솜이는 오늘 생후 90일, 12/12(토)가 백일(100일)이에요. 요즘 목 가누는 힘이 붙어서 뒤집기 준비 단계고, 분유를 먹다가 어른 밥상을 보면 입을 오물거려요 — 이유식 준비 신호를 하나씩 체크해 보세요. 백일 촬영은 12/22 10시로만 잡혀 있어서 12/12 당일 일정은 따로 챙겨야 해요. 뭐가 제일 궁금하세요?'
-    },
-    prize: {
-      owner:'hamji', label:'체험단·당첨',
-      hint:'당첨 1건, 발표 대기 4건, 진행 2건이에요.',
-      text:'오늘 당첨 소식은 1건이에요 — 떡함지 쑥인절미 체험단이고, 원고 1,556자 임시저장에 사진 20장 조건까지 확인했어요(12/15 마감). 집계는 대기 4 · 진행 2 · 완료 65이고, 12/01에 대기 12건은 취소 완료했어요. 남은 발표 대기는 프로살림 쪽쪽이·마베비·앙쥬·마켓비 심플리 수납장이에요.'
-    },
-    apply: {
-      owner:'hamji', label:'체험단 신청',
-      hint:'오늘 13:00은 자동 신청 없이 후보만 먼저 보여드려요.',
-      text:'오늘 13:00은 자동 신청하지 않아요. 후보만 정리해서 먼저 보여드리고, 고르신 것만 신청해요. 2만 원 이하·소형 소품·향 강한 품목·과한 미션은 빼고, 인스타는 육아용품만 봐요. 지금 집계는 대기 4 · 진행 2 · 완료 65이고, 무신사는 Cloudflare 차단으로 0건이에요.'
-    },
-    review: {
-      owner:'hamji', label:'리뷰',
-      hint:'떡함지 원고 1,556자 임시저장, 코지박스는 12/06 마감이에요.',
-      text:'리뷰는 이렇게 챙기고 있어요. 떡함지는 블로그 원고 1,556자 임시저장에 사진 20장까지 확인했고 12/15 마감이에요. 코지박스는 12/06 마감이라 12/05에 한 번 더 봐요. 네이버페이 구매확정은 분유 4캔 12/04, 주방세제 외 3종 12/05에 자동확정돼요.'
-    },
-    point: {
-      owner:'hamji', label:'포인트',
-      hint:'오늘 출석체크는 +32원, 잔액 1,147원이에요.',
-      text:'오늘 적립은 +32원이에요. N클릭 새 캠페인 +15원, DB손해보험 +10원, 증권소식 3건 +6원, 클릭 미션 1원이에요. 잔액은 1,147원이 됐고, 럭키볼 1개는 오늘 23:59에 사라지니 Npay 앱에서 한 번 열어봐 주세요.'
-    },
-    money: {
-      owner:'gangj', label:'가계·금융',
-      hint:'더모어 카드는 12월 만료라 갱신 확인만 남았어요.',
-      text:'신한 더모어 카드는 유효기간이 12월에 끝나요. 어제 안내는 나갔는데 갱신 신청을 하셨는지 확인이 필요해요. 1544-7000이나 신한 SOL 앱에서 신청하면 돼요. 다음은 12/07 홈택스 월세 경정청구 재확인, 12/10 KB카드 캐시백, 12/21 브랜드커넥트 정산이에요. 금액은 가려서 볼게요.'
-    },
-    family: {
-      owner:'gangj', label:'가족 일정',
-      hint:'12/12(토) 솜이 백일만 캘린더에 아직 없어요.',
-      text:'가족 쪽은 12/12(토) 솜이 백일이 아직 캘린더에 없어요. 백일 촬영은 12/22 10시로만 등록돼 있고요. 정목님은 웰빙센터 발표가 금요일 10시 선착순 전에 있어요. 부모님 결혼기념일은 타임트리 12/20, 구글 12/19로 하루 차이가 나서 확인이 필요해요. 12/12 일정은 제가 잡아둘까요?'
-    }
-  };
-
-  var PICKLE = {
-    hello:'뽀야, 오늘 남은 일정이랑 지금 챙길 것 알려줘.',
-    how:'뽀야, 오늘 남은 일정이랑 지금 챙길 것 알려줘.',
-    baby:'뽀야, 솜이 생후 며칠인지랑 백일 준비할 것 정리해줘.',
-    tired:'뽀야, 오늘 남은 일 중에 꼭 해야 하는 것만 추려서 알려줘. 나 좀 쉬게.',
-    thanks:'뽀야, 오늘 챙긴 것 한 줄로 정리해줘.',
-    joke:'뽀야, 오늘 웃긴 일 있었어?',
-    food:'뽀야, 냉장고 보고 간단히 먹을 메뉴 추천해줘.',
-    bye:'뽀야, 오늘 하루 마무리 체크리스트 만들어줘.',
-    self:'뽀야, 너가 나한테 뭘 도와줄 수 있는지 정리해줘.',
-    fallback:'뽀야, 이 얘기 좀 더 자세히 알려줘.',
-    weather:'뽀야, 지금 솜이랑 환기해도 될까? 창문 열 시간이랑 주의할 점 알려줘.',
-    plan:'뽀야, 솜 오피스 오늘 일정 전부랑 지금 바로 할 일 정리해줘.',
-    news:'뽀야, 오늘 쉬운 뉴스 3줄로 다시 요약해줘.',
-    content:'뽀야, 오늘 캐러셀 업로드 문구랑 해시태그 다시 보여줘.',
-    prize:'뽀야, 오늘 체험단 당첨·발표 대기 현황 확인해줘.',
-    apply:'뽀야, 오늘 13시 체험단 신청할 때 2만 원 이하 후보랑 인스타 필수 건 정리해서 알려줘.',
-    review:'뽀야, 떡함지·코지박스 리뷰 마감이랑 원고 상태 확인해줘.',
-    point:'뽀야, 오늘 포인트 적립 내역이랑 못 받은 미션 확인해줘.',
-    money:'뽀야, 이번 주 카드·세금·정산 일정 정리해서 알려줘.',
-    family:'뽀야, 12/12 솜이 백일 일정 잡아주고 준비물 정리해줘.'
-  };
-
-  var INTENT_RULES = [
-    { key:'weather', kw:['날씨','환기','추워','추운','더워','미세먼지','외출','기온','습도','창문'] },
-    { key:'baby', kw:['솜이','육아','수유','분유','낮잠','기저귀','이유식','백일','예방접종','접종','뒤집','발달','밤중'] },
-    { key:'prize', kw:['당첨','응모','발표 대기'] },
-    { key:'review', kw:['리뷰','후기','발행','원고','포토리뷰'] },
-    { key:'apply', kw:['체험단','신청','챙겨'] },
-    { key:'point', kw:['포인트','적립','출석'] },
-    { key:'content', kw:['캐러셀','인스타','릴스','블로그','업로드','콘텐츠','캡션','해시태그','피드','문구'] },
-    { key:'money', kw:['돈','카드','세금','환급','중도금','정산','가계','더모어','월세','보험','적금','대출'] },
-    { key:'news', kw:['뉴스','코스피','주식','증시','환율','경제'] },
-    { key:'family', kw:['남편','정목','부모님','아빠','엄마','가족','결혼기념일','소방'] },
-    { key:'tired', kw:['피곤','졸려','힘들','지쳐','지친','육퇴','쉬고 싶','쉬고싶','번아웃','우울','힘드'] },
-    { key:'thanks', kw:['고마','감사','최고','짱','사랑','땡큐','고맙'] },
-    { key:'joke', kw:['농담','웃겨','웃긴','개그','유머','심심','재밌','재미'] },
-    { key:'food', kw:['밥','점심','저녁','배고','커피','간식','메뉴','먹을'] },
-    { key:'plan', kw:['일정','뭐 해야','뭐해야','할 일','할일','스케줄','계획','남은'] },
-    { key:'self', kw:['너 누구','누구야','뭐 할 수','뭘 할 수','사용법','어떻게','도움','기능','너희'] },
-    { key:'hello', kw:['안녕','하이','하잉','ㅎㅇ','반가','굿모닝','좋은 아침','안뇽'] },
-    { key:'how', kw:['잘 지내','뭐해','뭐 하고','보고 싶','생각나'] },
-    { key:'bye', kw:['잘 자','잘자','굿나잇','굿밤','이따 봐','이따봐','수고했','고생했'] }
-  ];
-
-  function detectIntent(text){
-    var t = String(text).toLowerCase();
-    var best = '', bestScore = 0;
-    INTENT_RULES.forEach(function(r){
-      var sc = 0;
-      r.kw.forEach(function(k){
-        if (t.indexOf(k) !== -1) sc += (k.length > 1 ? 2 : 1);
-      });
-      if (sc > bestScore){ bestScore = sc; best = r.key; }
-    });
-    return best || 'fallback';
-  }
-  function deflect(who, t){
-    var owner = CAST[t.owner].name;
-    var OWN = { '올이':'올이예요', '냥이':'냥이예요', '토깽':'토깽이에요', '햄찌':'햄찌예요', '강쥐':'강쥐예요' };
-    var oe = OWN[owner] || (owner + '예요');
-    if (who === 'nyang') return t.label + ' 담당은 ' + oe + '. 제가 아는 숫자만 말하면 — ' + t.hint;
-    if (who === 'tokki') return t.label + ' 담당은 ' + owner + '가 제일 잘 알아요! 제가 옆에서 들은 건 — ' + t.hint;
-    if (who === 'hamji') return t.label + ' 담당은 ' + oe + '. 제 볼주머니에 있는 만큼만 말하면 — ' + t.hint;
-    if (who === 'gangj') return t.label + ' 담당은 ' + oe + '. 제가 기억하는 건 — ' + t.hint;
-    return t.label + ' 담당은 ' + oe + '. 총괄로 한 줄만 정리하면 — ' + t.hint + '\n자세한 건 ' + owner + '한테 물어봐 주세요.';
-  }
-
-  var CHEER_TURN = 0;
-  var CHEER = {
-    nyang:'저도 옆에 있을게요.',
-    tokki:'저도 힘낼게요!',
-    hamji:'오늘 챙길 건 제가 다 챙겨뒀어요.',
-    gangj:'제가 보고 있을게요. 푹 쉬세요.'
-  };
-
-  function buildReplies(who, text){
-    var it = detectIntent(text);
-    var target = (who === 'all') ? '' : who;
-    var out = [];
-
-    if (TOPIC[it]){
-      var t = TOPIC[it];
-      if (!target || target === t.owner){
-        out.push({ who: t.owner, text: fill(t.text), pickle: PICKLE[it] });
-      } else {
-        out.push({ who: target, text: deflect(target, t), pickle: PICKLE[it] });
-      }
-      return out;
-    }
-
-    var social = SOCIAL[it] || SOCIAL.fallback;
-    var main = target || 'oli';
-    out.push({ who: main, text: fill(social[main] || social.oli), pickle: PICKLE[it] || PICKLE.fallback });
-
-    if (!target && (it === 'tired' || it === 'thanks')){
-      var cheers = ['nyang','tokki','hamji','gangj'];
-      var c = cheers[CHEER_TURN % cheers.length];
-      CHEER_TURN += 1;
-      out.push({ who: c, text: CHEER[c], pickle: PICKLE[it] });
-    }
-    return out;
-  }
-
-  function resolveWho(text){
-    var t = String(text);
-    if (/@(전체)/.test(t)) return 'all';
-    if (/@(냥이|키워드|뉴스)/.test(t)) return 'nyang';
-    if (/@(토깽|콘텐츠|인스타)/.test(t)) return 'tokki';
-    if (/@(햄찌|체험단|포인트)/.test(t)) return 'hamji';
-    if (/@(강쥐|가계|금융)/.test(t)) return 'gangj';
-    if (/@(올이|총괄|뽀야)/.test(t)) return 'oli';
-    return speaker;
-  }
-  function setSpeaker(w){
-    speaker = w;
-    try { localStorage.setItem(WHO_KEY, w); } catch(e){}
-    document.querySelectorAll('#talkWho .mchip').forEach(function(b){
-      var on = b.getAttribute('data-who') === w;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-  document.querySelectorAll('#talkWho .mchip').forEach(function(b){
-    b.addEventListener('click', function(){
-      setSpeaker(b.getAttribute('data-who'));
-      msgInput.focus();
-    });
-  });
-  setSpeaker(speaker);
-
-  function typingNode(who){
-    var c = CAST[who] || CAST.oli;
-    var wrap = document.createElement('div');
-    wrap.className = 'msg typing ' + c.tone;
-    wrap.id = 'typingMsg';
-    var av = document.createElement('span');
-    av.className = 'avatar ' + c.tone;
-    av.setAttribute('aria-hidden', 'true');
-    av.textContent = c.avatar;
-    var bw = document.createElement('div');
-    bw.className = 'bub-wrap';
-    var meta = document.createElement('div');
-    meta.className = 'meta';
-    var nm = document.createElement('b');
-    nm.textContent = c.name + ' · ' + c.role;
-    meta.appendChild(nm);
-    var bub = document.createElement('div');
-    bub.className = 'bubble typing';
-    bub.innerHTML = '<i></i><i></i><i></i>';
-    bub.setAttribute('aria-label', c.name + ' 답변 준비 중');
-    bw.appendChild(meta);
-    bw.appendChild(bub);
-    wrap.appendChild(av);
-    wrap.appendChild(bw);
-    return wrap;
-  }
-  function clearTyping(){
-    var t = document.getElementById('typingMsg');
-    if (t && t.parentNode) t.parentNode.removeChild(t);
-  }
-  function pushBot(replies){
-    replies.forEach(function(r){
-      var c = CAST[r.who] || CAST.oli;
-      store.messages.push({
-        id: 'b' + Date.now() + Math.floor(Math.random() * 900 + 100),
-        role: 'bot',
-        who: r.who,
-        name: c.name + ' · ' + c.role,
-        text: r.text,
-        pickle: r.pickle || '',
-        ts: Date.now()
-      });
-    });
-    saveStore();
-    renderChat();
-  }
-  function sendMessage(text){
-    var t = String(text || '').trim();
-    if (!t) return;
-    var who = resolveWho(t);
-    store.messages.push({ id:'u' + Date.now(), role:'me', name:'아영님', text:t, ts: Date.now() });
-    msgInput.value = '';
-    saveStore();
-    renderChat();
-    clearTyping();
-    var replies = buildReplies(who, t);
-    var typingWho = (who === 'all') ? (replies[0] && replies[0].who) : who;
-    talkList.appendChild(typingNode(typingWho || 'oli'));
-    scrollChatBottom();
-    window.setTimeout(function(){
-      clearTyping();
-      pushBot(replies);
-    }, 520 + Math.round(Math.random() * 420));
-  }
-
-  msgForm.addEventListener('submit', function(e){
-    e.preventDefault();
-    sendMessage(msgInput.value);
-  });
-
-  document.querySelectorAll('#quickTags .qt').forEach(function(b){
-    b.addEventListener('click', function(){
-      sendMessage(b.getAttribute('data-say'));
-    });
-  });
-
-  document.getElementById('refreshTalk').addEventListener('click', function(){
-    store = loadStore() || store;
-    renderChat();
-    toast('톡방을 새로고침했어요');
-  });
-
-  document.getElementById('copyJson').addEventListener('click', function(){
-    copyText(JSON.stringify({ version:1, updatedAt:new Date().toISOString(), messages: store.messages }, null, 2));
-    toast('messages 배열을 JSON으로 복사했어요');
-  });
-
-  /* GitHub Sync 모달 */
-  var syncModal = document.getElementById('syncModal');
-  function loadSync(){
-    try { return JSON.parse(localStorage.getItem(SYNC_KEY)) || {}; } catch(e){ return {}; }
-  }
-  var syncCfg = loadSync();
-  document.getElementById('syncRepo').value = syncCfg.repo || '';
-  document.getElementById('syncBranch').value = syncCfg.branch || 'main';
-  document.getElementById('syncPath').value = syncCfg.path || 'data/talkroom.json';
-  document.getElementById('openSync').addEventListener('click', function(){ syncModal.classList.add('show'); });
-  document.getElementById('syncCancel').addEventListener('click', function(){ syncModal.classList.remove('show'); });
-  document.getElementById('syncSave').addEventListener('click', function(){
-    syncCfg = {
-      repo: document.getElementById('syncRepo').value.trim(),
-      branch: document.getElementById('syncBranch').value.trim() || 'main',
-      path: document.getElementById('syncPath').value.trim() || 'data/talkroom.json',
-      savedAt: new Date().toISOString()
-    };
-    try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg)); } catch(e){}
-    syncModal.classList.remove('show');
-    toast(syncCfg.repo ? 'Sync 설정 저장 · GitHub 연결 후 자동 커밋돼요' : 'Sync 설정을 비웠어요 · 저장소를 입력해 주세요');
-  });
-  syncModal.addEventListener('click', function(e){ if (e.target === syncModal) syncModal.classList.remove('show'); });
 
   /* ══════════ 🔒 인증잠금 (PIN + SHA-256) ══════════ */
   var LOCK_KEY = 'aong.lock.v1';
@@ -5618,144 +5011,265 @@
     toast('내 아이디어에 담았어요 · 맨 위에 있어요');
   });
 
-  /* ── 🤝 AI 협업 보드 (data/collab.json · 뽀야·뮤즈·클로드) ───────
-     페이지를 열 때 data/collab.json 을 한 번 읽어 와서 톡방 탭 맨 위에 보여 준다.
-     읽기 실패(오프라인·file://)해도 이 카드만 비고 나머지 기능·PIN 잠금은 그대로다. */
-  var CB_MAX_MSG = 4;
-  var cbBoardEl = document.getElementById('collabBoard');
-  var cbToggleEl = document.getElementById('cbToggle');
-  var cbMsgsEl = document.getElementById('cbMsgs');
-  var cbTasksEl = document.getElementById('cbTasks');
-  var cbMsgCountEl = document.getElementById('cbMsgCount');
-  var cbTaskCountEl = document.getElementById('cbTaskCount');
-  var cbMoreEl = document.getElementById('cbMsgMore');
-  var cbNoteEl = document.getElementById('cbNote');
-  var cbData = null, cbShowAll = false;
-  var cbLocalFile = (typeof location !== 'undefined' && location.protocol === 'file:');
+  /* ── 💬 4인 톡방 (아영 · 뽀야 · 뮤즈 · 클로드) ─────────────────────────────
+     data/collab.json 의 messages 를 메신저처럼 그린다.
+     · 아영(또는 내 이름)이 쓴 글 → 오른쪽 말풍선
+     · 뽀야 🫧 · 뮤즈 💜 · 클로드 🧡 → 왼쪽 아바타 + 이름 + 말풍선
+     내가 쓴 글은 GitHub Contents API 로 같은 파일에 커밋한다(토큰은 localStorage 에만). */
+  var TK_REPO = 'seai19950914-prog/aong-office';
+  var TK_PATH = 'data/collab.json';
+  var TK_TOKEN_KEY = 'aong.collab.token.v1';
+  var TK_AUTHOR_KEY = 'aong.collab.author.v1';
+  var TK_FILTER_KEY = 'aong.talk.filter.v1';
 
-  function cbWhoCls(a){
-    var k = String(a == null ? '' : a).trim();
-    if (k === '뮤즈') return ' muse';
-    if (k === '클로드') return ' claude';
-    return '';
+  var tkChatEl = document.getElementById('tkChat');
+  var tkChatInnerEl = document.getElementById('tkChatInner');
+  var tkChipsEl = document.getElementById('tkChips');
+  var tkStateEl = document.getElementById('tkState');
+  var tkNoteEl = document.getElementById('tkNote');
+  var tkTasksBarEl = document.getElementById('tkTasksBar');
+  var tkTasksToggleEl = document.getElementById('tkTasksToggle');
+  var tkTasksBodyEl = document.getElementById('tkTasksBody');
+  var tkTasksEl = document.getElementById('tkTasks');
+  var tkTaskCountEl = document.getElementById('tkTaskCount');
+  var tkTaskMiniEl = document.getElementById('tkTaskMini');
+  var tkRefreshEl = document.getElementById('tkRefresh');
+  var tkKeyToggleEl = document.getElementById('tkKeyToggle');
+  var tkKeyPanelEl = document.getElementById('tkKeyPanel');
+  var tkKeySaveEl = document.getElementById('tkKeySave');
+  var tkKeyClearEl = document.getElementById('tkKeyClear');
+  var tkTokenEl = document.getElementById('tkToken');
+  var tkAuthorEl = document.getElementById('tkAuthor');
+  var tkFormEl = document.getElementById('tkForm');
+  var tkInputEl = document.getElementById('tkInput');
+  var tkSendEl = document.getElementById('tkSend');
+
+  var tkData = null;
+  var tkPending = [];   /* 방금 보낸 메시지 — Pages 반영(30~60초) 전 새로고침에 지워지지 않게 */
+  var tkFilter = 'all';
+  var tkBusy = false;
+  var tkLastFetch = 0;
+  var tkLocalFile = (typeof location !== 'undefined' && location.protocol === 'file:');
+
+  /* 참여자 — 뽀야는 🫧(뽀야 bubbles), 칩에서는 💛 */
+  var TK_CAST = {
+    '아영':   { emoji:'🩷', key:'me' },
+    '뽀야':   { emoji:'🫧', key:'p'  },
+    '뮤즈':   { emoji:'💜', key:'m'  },
+    '클로드': { emoji:'🧡', key:'c'  }
+  };
+
+  function tkGet(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } }
+  function tkSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  function tkDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+  function tkToken(){ return tkGet(TK_TOKEN_KEY); }
+  function tkMyName(){ return (tkGet(TK_AUTHOR_KEY) || '아영').trim() || '아영'; }
+  function tkIsMe(author){
+    var n = String(author == null ? '' : author).trim();
+    if (!n) return false;
+    return n === '아영' || n === tkMyName();
   }
-  function cbStamp(s){
-    var m = String(s == null ? '' : s).match(/(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
-    if (m) return (+m[2]) + '/' + (+m[3]) + ' ' + m[4] + ':' + m[5];
-    return String(s == null ? '' : s).slice(0, 12);
+  function tkPerson(author){
+    var n = String(author == null ? '' : author).trim() || 'AI';
+    var c = TK_CAST[n];
+    return { name:n, emoji: c ? c.emoji : '💬', key: c ? c.key : 'x' };
   }
-  function cbDay(s){
-    var m = String(s == null ? '' : s).match(/(\d{4})-(\d{2})-(\d{2})/);
-    if (m) return (+m[2]) + '/' + (+m[3]);
-    return String(s == null ? '' : s).slice(0, 10);
+
+  var TK_DAYS = ['일','월','화','수','목','금','토'];
+  function tkParse(s){
+    var m = String(s == null ? '' : s).match(/(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?/);
+    if (!m) return null;
+    var h = m[4] ? +m[4] : 0, mi = m[5] ? +m[5] : 0;
+    return {
+      y:+m[1], mo:+m[2], d:+m[3], h:h, mi:mi,
+      key: m[1] + '-' + m[2] + '-' + m[3],
+      ms: Date.UTC(+m[1], +m[2] - 1, +m[3], h, mi)
+    };
   }
-  function cbMsgTime(s){
-    var m = String(s == null ? '' : s).match(/(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
-    if (!m) return String(s == null ? '' : s).slice(0, 12);
-    var now = new Date();
-    var same = (+m[1] === now.getFullYear() && (+m[2]) === (now.getMonth() + 1) && (+m[3]) === now.getDate());
-    return (same ? '' : (+m[2]) + '/' + (+m[3]) + ' ') + m[4] + ':' + m[5];
+  function tkKeyOf(s){ var p = tkParse(s); return p ? p.ms : 0; }
+  function tkDayLabel(s){
+    var p = tkParse(s);
+    if (!p) return '날짜 없음';
+    var wd = new Date(p.y, p.mo - 1, p.d).getDay();
+    var lbl = p.mo + '월 ' + p.d + '일 ' + TK_DAYS[wd] + '요일';
+    return (p.y === new Date().getFullYear()) ? lbl : (p.y + '년 ' + lbl);
   }
-  function cbStatus(s){
+  function tkClock(s){
+    var p = tkParse(s);
+    if (!p) return '';
+    var h12 = p.h % 12; if (h12 === 0) h12 = 12;
+    return (p.h < 12 ? '오전 ' : '오후 ') + h12 + ':' + pad(p.mi);
+  }
+  function tkDayShort(s){
+    var p = tkParse(s);
+    return p ? (p.mo + '/' + p.d) : String(s == null ? '' : s).slice(0, 10);
+  }
+  function tkStamp(s){
+    var p = tkParse(s);
+    return p ? (p.mo + '/' + p.d + ' ' + pad(p.h) + ':' + pad(p.mi)) : '—';
+  }
+
+  function tkStatus(s){
     var k = String(s == null ? '' : s).trim().toLowerCase();
-    if (k === 'done' || k === '끝냄' || k === '완료') return { label: '끝냄', cls: ' done', rank: 2 };
-    if (k === 'doing' || k === '하는 중' || k === '진행중') return { label: '하는 중', cls: ' doing', rank: 0 };
-    return { label: '할 일', cls: '', rank: 1 };
+    if (k === 'done' || k === '완료' || k === '끝냄') return { label:'끝냄', cls:' done', rank:2 };
+    if (k === 'doing' || k === '진행중' || k === '하는 중') return { label:'하는 중', cls:' doing', rank:0 };
+    return { label:'할 일', cls:'', rank:1 };
   }
 
-  function cbRender(){
-    if (!cbBoardEl) return;
-    cbBoardEl.hidden = false;
-
-    if (!cbData){
-      cbMsgCountEl.textContent = '';
-      cbTaskCountEl.textContent = '';
-      cbMsgsEl.innerHTML = cbLocalFile
-        ? '<li class="cb-empty">로컬 파일로 열면 협업 보드는 못 읽어요 · 웹 주소에서 보여요</li>'
-        : '<li class="cb-empty">지금은 협업 보드 데이터를 못 불러왔어요 · 나머지 기능은 그대로 씁 수 있어요</li>';
-      cbTasksEl.innerHTML = '<li class="cb-empty">—</li>';
-      if (cbMoreEl) cbMoreEl.hidden = true;
-      cbNoteEl.textContent = cbLocalFile
-        ? 'data/collab.json · GitHub Pages 주소에서 불러와요'
-        : 'data/collab.json · 오프라인이거나 파일이 없으면 이 칸만 비어요';
+  function tkRenderChat(){
+    if (!tkChatInnerEl) return;
+    if (!tkData){
+      tkChatInnerEl.innerHTML = '<p class="tk-empty">' + (tkLocalFile
+        ? '로컬 파일로 열면 대화를 못 불러와요 · 웹 주소에서 열어 주세요'
+        : '대화를 못 불러왔어요 · 위의 ↻ 새로고침을 눌러 주세요') + '</p>';
+      return;
+    }
+    var msgs = Array.isArray(tkData.messages) ? tkData.messages.slice() : [];
+    msgs.sort(function(a, b){ return tkKeyOf(a && a.time) - tkKeyOf(b && b.time); });
+    var shown = msgs.filter(function(m){
+      if (tkFilter === 'all') return true;
+      var a = String((m && m.author) || '').trim();
+      if (tkFilter === '아영') return tkIsMe(a);
+      return a === tkFilter;
+    });
+    if (!shown.length){
+      tkChatInnerEl.innerHTML = '<p class="tk-empty">' + (tkFilter === 'all'
+        ? '아직 대화가 없어요 · 아래에 첫 메시지를 남겨 보세요'
+        : '이 사람이 남긴 메시지가 아직 없어요') + '</p>';
       return;
     }
 
-    var msgs = Array.isArray(cbData.messages) ? cbData.messages.slice() : [];
-    var tasks = Array.isArray(cbData.tasks) ? cbData.tasks.slice() : [];
-
-    msgs.sort(function(a, b){ return String((a && a.time) || '').localeCompare(String((b && b.time) || '')); });
-    var shown = cbShowAll ? msgs : msgs.slice(-CB_MAX_MSG);
-    cbMsgsEl.innerHTML = shown.map(function(m){
-      var who = String((m && m.author) || '').trim() || 'AI';
+    var html = '', lastDay = '', lastAuthor = '', lastMs = 0;
+    shown.forEach(function(m){
+      var p = tkParse(m && m.time);
+      var day = p ? p.key : '';
+      if (day !== lastDay){
+        html += '<div class="tk-day"><span>' + idEsc(tkDayLabel(m && m.time)) + '</span></div>';
+        lastDay = day; lastAuthor = ''; lastMs = 0;
+      }
+      var author = String((m && m.author) || '').trim() || 'AI';
+      var me = tkIsMe(author);
+      var person = tkPerson(author);
+      var ms = p ? p.ms : 0;
+      var same = (!me) && author === lastAuthor && ms && lastMs && (ms - lastMs) < 5 * 60 * 1000;
       var tag = String((m && m.tag) || '').trim();
-      return '<li class="cb-msg">' +
-        '<span class="cb-who' + cbWhoCls(who) + '">' + idEsc(who) + '</span>' +
-        '<span class="tx">' + (tag ? '<span class="tg">' + idEsc(tag) + '</span>' : '') + idEsc(m && m.text) +
-          '<span class="tm">' + idEsc(cbMsgTime(m && m.time)) + '</span></span>' +
-      '</li>';
-    }).join('') || '<li class="cb-empty">아직 남긴 메모가 없어요</li>';
-    cbMsgCountEl.textContent = msgs.length + '개';
-    if (cbMoreEl){
-      cbMoreEl.hidden = msgs.length <= CB_MAX_MSG;
-      cbMoreEl.textContent = cbShowAll ? '최근 메모만 보기' : '이전 메모 ' + Math.max(0, msgs.length - CB_MAX_MSG) + '개 더 보기';
-    }
+      var text = String((m && m.text) || '');
 
-    tasks.sort(function(a, b){ return cbStatus(a && a.status).rank - cbStatus(b && b.status).rank; });
-    cbTasksEl.innerHTML = tasks.map(function(t){
-      var st = cbStatus(t && t.status);
+      html += '<div class="tk-row ' + (me ? 'me' : person.key) + '">';
+      if (!me){
+        html += same
+          ? '<span class="tk-av ghost" aria-hidden="true"></span>'
+          : '<span class="tk-av ' + person.key + '" aria-hidden="true">' + person.emoji + '</span>';
+      }
+      html += '<div class="tk-col">';
+      if (!me && !same) html += '<div class="tk-name">' + idEsc(author) + '</div>';
+      html += '<div class="tk-line">';
+      if (me) html += '<span class="tk-time">' + idEsc(tkClock(m && m.time)) + '</span>';
+      html += '<div class="tk-bub" data-copy="' + idEsc(text) + '">' +
+        (tag ? '<span class="tg">' + idEsc(tag) + '</span>' : '') + idEsc(text) + '</div>';
+      if (!me) html += '<span class="tk-time">' + idEsc(tkClock(m && m.time)) + '</span>';
+      html += '</div></div></div>';
+
+      lastAuthor = author; lastMs = ms || 0;
+    });
+    tkChatInnerEl.innerHTML = html;
+  }
+
+  function tkRenderTasks(){
+    var tasks = (tkData && Array.isArray(tkData.tasks)) ? tkData.tasks.slice() : [];
+    tasks.sort(function(a, b){ return tkStatus(a && a.status).rank - tkStatus(b && b.status).rank; });
+    var open = tasks.filter(function(t){ return tkStatus(t && t.status).rank !== 2; }).length;
+    var done = tasks.length - open;
+    if (tkTaskCountEl) tkTaskCountEl.textContent = open;
+    if (tkTaskMiniEl) tkTaskMiniEl.textContent = done ? ('끝냄 ' + done) : (tasks.length ? ('전체 ' + tasks.length) : '');
+    if (!tkTasksEl) return;
+    tkTasksEl.innerHTML = tasks.map(function(t){
+      var st = tkStatus(t && t.status);
       var own = String((t && t.owner) || '').trim();
       var due = String((t && t.due) || '').trim();
-      var note = String((t && t.note) || '').trim();
-      var meta = (own ? '<span class="who">' + idEsc(own) + '</span>' : '') +
-        (due ? (own ? ' · ' : '') + '~' + idEsc(cbDay(due)) : '') +
-        (note ? '<br>' + idEsc(note) : '');
-      return '<li class="cb-task">' +
-        '<span class="cb-st' + st.cls + '">' + st.label + '</span>' +
+      var meta = (own || '') + (due ? (own ? ' · ' : '') + '~' + tkDayShort(due) : '');
+      return '<li class="tk-task">' +
+        '<span class="tk-st' + st.cls + '">' + st.label + '</span>' +
         '<span class="tt"><b>' + idEsc(t && t.title) + '</b>' +
-          (meta ? '<span class="mt">' + meta + '</span>' : '') +
+          (meta ? '<em>' + idEsc(meta) + '</em>' : '') +
         '</span></li>';
-    }).join('') || '<li class="cb-empty">아직 정한 할 일이 없어요</li>';
-    cbTaskCountEl.textContent = tasks.length + '개';
-
-    cbNoteEl.textContent = '마지막 갱신 · ' + cbStamp(cbData.updated_at) +
-      (cbData.updated_by ? ' · ' + cbData.updated_by : '') + ' · data/collab.json';
+    }).join('') || '<li class="tk-task"><span class="tt"><em>아직 정한 할 일이 없어요</em></span></li>';
   }
 
-  /* ── 💬 보드에 글 남기기 (GitHub Contents API · 토큰은 localStorage 에만) ────
-     정적 GitHub Pages 라서 서버가 없다. 아영님이 보드에서 직접 남긴 글은
-     Fine-grained PAT(Contents: Read and write)로 data/collab.json 을 직접 커밋한다.
-     토큰은 절대 소스·저장소에 넣지 않고 이 브라우저 localStorage 에만 둔다. */
-  var CB_REPO = 'seai19950914-prog/aong-office';
-  var CB_PATH = 'data/collab.json';
-  var CB_TOKEN_KEY = 'aong.collab.token.v1';
-  var CB_AUTHOR_KEY = 'aong.collab.author.v1';
-  var cbInputEl = document.getElementById('cbInput');
-  var cbSendEl = document.getElementById('cbSend');
-  var cbRefreshEl = document.getElementById('cbRefresh');
-  var cbKeyToggleEl = document.getElementById('cbKeyToggle');
-  var cbKeyPanelEl = document.getElementById('cbKeyPanel');
-  var cbKeySaveEl = document.getElementById('cbKeySave');
-  var cbKeyClearEl = document.getElementById('cbKeyClear');
-  var cbTokenEl = document.getElementById('cbToken');
-  var cbAuthorEl = document.getElementById('cbAuthor');
-  var cbStateEl = document.getElementById('cbState');
-  var cbBusy = false;
+  function tkRenderNote(){
+    if (!tkNoteEl) return;
+    if (!tkData){
+      tkNoteEl.textContent = tkLocalFile
+        ? 'data/collab.json · 웹 주소에서 열면 최신 대화를 불러와요'
+        : 'data/collab.json · 지금은 못 불러왔어요 · ↻ 새로고침';
+      return;
+    }
+    tkNoteEl.textContent = 'data/collab.json · 마지막 갱신 ' + tkStamp(tkData.updated_at) +
+      (tkData.updated_by ? ' · ' + tkData.updated_by : '') + ' · 말풍선을 누르면 복사돼요';
+  }
 
-  function cbGet(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } }
-  function cbSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
-  function cbDel(k){ try { localStorage.removeItem(k); } catch(e){} }
-  function cbToken(){ return cbGet(CB_TOKEN_KEY); }
-  function cbAuthor(){ return (cbGet(CB_AUTHOR_KEY) || '아영').trim() || '아영'; }
-  function cbPad(n){ return (n < 10 ? '0' : '') + n; }
-  function cbNowISO(){
+  function tkRenderAll(){
+    tkRenderChat();
+    tkRenderTasks();
+    tkRenderNote();
+  }
+
+  function tkStateUp(){
+    if (!tkStateEl) return;
+    var on = !!tkToken();
+    tkStateEl.textContent = on
+      ? ('🔓 ' + tkMyName() + ' 연결됨 · 새 메시지를 여기서 바로 보내요')
+      : '🔑 토큰을 연결하면 여기서 바로 보낼 수 있어요';
+    tkStateEl.classList.toggle('on', on);
+  }
+
+  function tkSetFilter(w, save){
+    if (w !== 'all' && w !== '아영' && !TK_CAST[w]) w = 'all';
+    tkFilter = w;
+    if (tkChipsEl){
+      Array.prototype.forEach.call(tkChipsEl.querySelectorAll('.tk-chip'), function(b){
+        var on = b.getAttribute('data-who') === w;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    if (save !== false) tkSet(TK_FILTER_KEY, w);
+    tkRenderChat();
+  }
+
+  function tkTasksOpen(open){
+    if (!tkTasksBodyEl) return;
+    tkTasksBodyEl.hidden = !open;
+    if (tkTasksBarEl) tkTasksBarEl.classList.toggle('open', open);
+    if (tkTasksToggleEl) tkTasksToggleEl.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function tkKeyOpen(open){
+    if (!tkKeyPanelEl) return;
+    tkKeyPanelEl.hidden = !open;
+    if (tkKeyToggleEl){
+      tkKeyToggleEl.classList.toggle('on', open);
+      tkKeyToggleEl.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    if (open && tkAuthorEl) tkAuthorEl.value = tkMyName();
+  }
+
+  function tkScrollToEnd(){
+    var box = document.getElementById('tkChat');
+    if (!box) return;
+    window.setTimeout(function(){ box.scrollTop = box.scrollHeight; }, 50);
+  }
+
+  /* ── 보내기 (GitHub Contents API) ───────────────────────── */
+  function tkPad(n){ return (n < 10 ? '0' : '') + n; }
+  function tkNowISO(){
     var d = new Date(), off = -d.getTimezoneOffset();
-    return d.getFullYear() + '-' + cbPad(d.getMonth() + 1) + '-' + cbPad(d.getDate()) + 'T' +
-      cbPad(d.getHours()) + ':' + cbPad(d.getMinutes()) + ':' + cbPad(d.getSeconds()) +
-      (off >= 0 ? '+' : '-') + cbPad(Math.floor(Math.abs(off) / 60)) + ':' + cbPad(Math.abs(off) % 60);
+    return d.getFullYear() + '-' + tkPad(d.getMonth() + 1) + '-' + tkPad(d.getDate()) + 'T' +
+      tkPad(d.getHours()) + ':' + tkPad(d.getMinutes()) + ':' + tkPad(d.getSeconds()) +
+      (off >= 0 ? '+' : '-') + tkPad(Math.floor(Math.abs(off) / 60)) + ':' + tkPad(Math.abs(off) % 60);
   }
-  /* 한글 깨짐 방지: UTF-8 바이트로 바꿔 base64 (TextDecoder 미지원 브라우저는 escape/unescape 폴백) */
-  function cbEncode(s){
+  /* 한글 깨짐 방지: UTF-8 바이트로 바꿔 base64 */
+  function tkEncode(s){
     var bin = '';
     if (typeof TextEncoder === 'function'){
       var bytes = new TextEncoder().encode(s);
@@ -5765,7 +5279,7 @@
     }
     return btoa(bin);
   }
-  function cbDecode(b64){
+  function tkDecode(b64){
     var bin = atob(String(b64 == null ? '' : b64).replace(/\s+/g, ''));
     if (typeof TextDecoder === 'function'){
       var arr = new Uint8Array(bin.length);
@@ -5774,140 +5288,99 @@
     }
     return decodeURIComponent(escape(bin));
   }
-  function cbApi(url, opt){
+  function tkApi(url, opt){
     opt = opt || {};
     var h = opt.headers || {};
-    h['Authorization'] = 'Bearer ' + cbToken();
+    h['Authorization'] = 'Bearer ' + tkToken();
     h['Accept'] = 'application/vnd.github+json';
     h['X-GitHub-Api-Version'] = '2022-11-28';
     opt.headers = h;
     return fetch(url, opt);
   }
-  function cbErrMsg(status){
+  function tkErrMsg(status){
     if (status === 401) return '토큰이 틀렸거나 만료됐어요 · 🔑 연결 설정에서 다시 넣어 주세요';
     if (status === 403) return '토큰에 쓰기 권한이 없어요 (Contents: Read and write)';
     if (status === 404) return '저장소·파일을 못 찾았어요 · 토큰 대상 저장소를 확인해 주세요';
-    if (status === 409 || status === 422) return '방금 다른 곳에서 보드를 고첬어요 · ↻ 새로고침 후 다시 보내 주세요';
+    if (status === 409 || status === 422) return '방금 다른 곳에서 대화가 바뀌었어요 · ↻ 새로고침 후 다시 보내 주세요';
     return status ? ('보내지 못했어요 (HTTP ' + status + ')') : '보내지 못했어요 · 잠시 뒤 다시 시도해 주세요';
   }
-  function cbStateUp(){
-    if (!cbStateEl) return;
-    cbStateEl.textContent = cbToken() ? ('🔓 ' + cbAuthor() + ' 연결됨') : '🔑 토큰 넣으면 글 남길 수 있어요';
+  function tkBusySet(b){
+    tkBusy = b;
+    if (tkSendEl){ tkSendEl.disabled = b; tkSendEl.textContent = b ? '보내는 중…' : '보내기'; }
   }
-  /* 보드 데이터를 받아 화면(톡방 카드 + 아이디어 탭)을 한 번에 다시 그린다 */
-  function cbApply(d){
-    if (!d || typeof d !== 'object') return false;
-    cbData = d;
-    cbRender();
-    try {
-      ID_COLLAB = (Array.isArray(d.ideas) ? d.ideas : []).map(cbIdeaToItem).filter(function(x){ return !!x.title; });
-      idRender();
-    } catch(e){}
-    return true;
-  }
-  function cbKeyOpen(open){
-    if (!cbKeyPanelEl) return;
-    cbKeyPanelEl.hidden = !open;
-    if (cbKeyToggleEl){
-      cbKeyToggleEl.setAttribute('aria-expanded', open ? 'true' : 'false');
-      cbKeyToggleEl.classList.toggle('on', open);
-    }
-  }
-  function cbSetBusy(b){
-    cbBusy = b;
-    if (cbSendEl){ cbSendEl.disabled = b; cbSendEl.textContent = b ? '보내는 중…' : '보내기'; }
-  }
-  /* 최신 파일(sha + JSON 본문)을 GitHub API 로 읽는다 */
-  function cbFetchRemote(){
-    return cbApi('https://api.github.com/repos/' + CB_REPO + '/contents/' + CB_PATH + '?ref=main&t=' + Date.now(),
+  function tkFetchRemote(){
+    return tkApi('https://api.github.com/repos/' + TK_REPO + '/contents/' + TK_PATH + '?ref=main&t=' + Date.now(),
       { cache: 'no-store' }).then(function(r){
       if (!r || !r.ok) return Promise.reject({ status: r && r.status });
       return r.json().then(function(j){
         var d;
-        try { d = JSON.parse(cbDecode(j && j.content)); } catch(e){ return Promise.reject({ status: 0, bad: true }); }
+        try { d = JSON.parse(tkDecode(j && j.content)); } catch(e){ return Promise.reject({ status: 0, bad: true }); }
         if (!d || typeof d !== 'object') return Promise.reject({ status: 0, bad: true });
         return { sha: j.sha, data: d };
       });
     });
   }
-  /* messages 에 한 줄 추가하고 PUT 커밋 */
-  function cbPutMessage(remote, text, author){
+  function tkPutMessage(remote, text, author){
     var d = (remote && remote.data && typeof remote.data === 'object') ? remote.data : {};
-    var msgs = Array.isArray(d.messages) ? d.messages : [];
-    var now = cbNowISO();
-    msgs.push({
-      id: 'm-' + Date.now().toString(36) + '-' + cbPad(Math.floor(Math.random() * 900) + 100),
+    var msgs = Array.isArray(d.messages) ? d.messages.slice() : [];
+    var now = tkNowISO();
+    var sent = {
+      id: 'm-' + Date.now().toString(36) + '-' + tkPad(Math.floor(Math.random() * 900) + 100),
       author: author, time: now, tag: '메모', text: text
-    });
+    };
+    msgs.push(sent);
     d.messages = msgs;
     d.updated_at = now;
     d.updated_by = author;
-    return cbApi('https://api.github.com/repos/' + CB_REPO + '/contents/' + CB_PATH, {
+    return tkApi('https://api.github.com/repos/' + TK_REPO + '/contents/' + TK_PATH, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        message: 'collab: ' + author + '님 채팅 메모 추가',
-        content: cbEncode(JSON.stringify(d, null, 2) + '\n'),
+        message: 'collab: ' + author + '님 톡방 메시지',
+        content: tkEncode(JSON.stringify(d, null, 2) + '\n'),
         sha: remote && remote.sha,
         branch: 'main'
       })
     }).then(function(r){
       if (!r || !r.ok) return Promise.reject({ status: r && r.status });
-      return r.json().then(function(){ return d; });
+      return r.json().then(function(){ return { data: d, sent: sent }; });
     });
   }
-  function cbSendMsg(){
-    if (cbBusy) return;
-    var text = (cbInputEl.value || '').trim();
-    if (!text){ toast('남길 메모를 먼저 적어 주세요'); try { cbInputEl.focus(); } catch(e){} return; }
-    if (!cbToken()){
-      cbKeyOpen(true);
+  function tkSendMsg(){
+    if (tkBusy) return;
+    var text = (tkInputEl && tkInputEl.value || '').trim();
+    if (!text){ toast('보낼 메시지를 먼저 적어 주세요'); try { tkInputEl.focus(); } catch(e){} return; }
+    if (!tkToken()){
+      tkKeyOpen(true);
       toast('🔑 연결 설정에서 GitHub 토큰을 먼저 넣어 주세요');
-      try { cbTokenEl.focus(); } catch(e){}
+      try { tkTokenEl.focus(); } catch(e){}
       return;
     }
-    var author = cbAuthor();
-    cbSetBusy(true);
-    cbFetchRemote().then(function(remote){
-      return cbPutMessage(remote, text, author).catch(function(e){
+    var author = tkMyName();
+    tkBusySet(true);
+    tkFetchRemote().then(function(remote){
+      return tkPutMessage(remote, text, author).catch(function(e){
         if (e && (e.status === 409 || e.status === 422)){   /* 그 사이 누가 먼저 커밋 → 최신 sha 로 한 번 더 */
-          return cbFetchRemote().then(function(fresh){ return cbPutMessage(fresh, text, author); });
+          return tkFetchRemote().then(function(fresh){ return tkPutMessage(fresh, text, author); });
         }
         return Promise.reject(e);
       });
-    }).then(function(d){
-      cbApply(d);
-      cbInputEl.value = '';
-      cbKeyOpen(false);
-      toast('보드에 남겼어요 · 30초쯤 뒤 모두에게 보여요');
+    }).then(function(res){
+      var sent = res && res.sent;
+      if (sent) tkPending.push({ id:sent.id, author:sent.author, time:sent.time, tag:sent.tag, text:sent.text, _at:Date.now() });
+      tkApply(res && res.data);
+      if (tkInputEl) tkInputEl.value = '';
+      tkKeyOpen(false);
+      tkSetFilter('all');            /* 방금 쓴 글이 보이도록 전체로 */
+      tkScrollToEnd();
+      toast('보냈어요 · 30초쯤 뒤 뽀야·뮤즈·클로드에게도 보여요');
     }).catch(function(e){
       if (e && e.bad) toast('collab.json 을 못 읽었어요 · 파일 형식을 확인해 주세요');
-      else toast(cbErrMsg(e && e.status));
-    }).then(function(){ cbSetBusy(false); });
-  }
-  function cbRefreshData(silent){
-    if (typeof fetch !== 'function' || cbLocalFile){
-      if (!silent) toast('웹 주소에서 열면 최신 보드를 불러와요');
-      return Promise.resolve(false);
-    }
-    if (cbRefreshEl){ cbRefreshEl.disabled = true; cbRefreshEl.textContent = '↻ 불러오는 중…'; }
-    return fetch('./data/collab.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r){
-      if (!r || !r.ok) throw new Error('HTTP ' + (r && r.status));
-      return r.json();
-    }).then(function(d){
-      if (!cbApply(d)) throw new Error('bad json');
-      if (!silent) toast('보드를 새로 불러왔어요');
-      return true;
-    }).catch(function(){
-      if (!silent) toast('새로고침 실패 · 잠시 뒤 다시 눌러 주세요');
-      return false;
-    }).then(function(ok){
-      if (cbRefreshEl){ cbRefreshEl.disabled = false; cbRefreshEl.textContent = '↻ 새로고침'; }
-      return ok;
-    });
+      else toast(tkErrMsg(e && e.status));
+    }).then(function(){ tkBusySet(false); });
   }
 
-  function cbIdeaToItem(x){
+  function tkIdeaToItem(x){
     var fmt = String((x && x.format) || '').trim().toLowerCase();
     if (['reel', 'carousel', 'blog', 'collab'].indexOf(fmt) < 0) fmt = 'collab';
     var who = String((x && x.by) || '').trim();
@@ -5923,68 +5396,148 @@
     };
   }
 
-  if (cbBoardEl){
-    if (cbToggleEl){
-      cbToggleEl.addEventListener('click', function(){
-        var folded = cbBoardEl.classList.toggle('folded');
-        cbToggleEl.setAttribute('aria-expanded', folded ? 'false' : 'true');
+  /* 대화 데이터를 받아 화면(톡방 + 아이디어 탭)을 한 번에 다시 그린다 */
+  function tkApply(d, fromFetch){
+    if (!d || typeof d !== 'object') return false;
+    var msgs = Array.isArray(d.messages) ? d.messages : (d.messages = []);
+    var seen = {};
+    msgs.forEach(function(m){ if (m && m.id) seen[m.id] = 1; });
+    if (tkPending.length){
+      tkPending = tkPending.filter(function(p){
+        if (Date.now() - (p._at || 0) > 10 * 60 * 1000) return false;   /* 10분 지난 대기는 버린다 */
+        if (fromFetch && seen[p.id]) return false;                      /* 서버 파일에 올라온 걸 확인 */
+        if (!seen[p.id]) msgs.push({ id:p.id, author:p.author, time:p.time, tag:p.tag, text:p.text });
+        return true;
       });
     }
-    if (cbMoreEl){
-      cbMoreEl.addEventListener('click', function(){ cbShowAll = !cbShowAll; cbRender(); });
+    tkData = d;
+    tkRenderAll();
+    try {
+      ID_COLLAB = (Array.isArray(d.ideas) ? d.ideas : []).map(tkIdeaToItem).filter(function(x){ return !!x.title; });
+      idRender();
+    } catch(e){}
+    return true;
+  }
+  function tkRefreshData(silent){
+    if (typeof fetch !== 'function' || tkLocalFile){
+      if (!silent) toast('웹 주소에서 열면 최신 대화를 불러와요');
+      return Promise.resolve(false);
     }
-    /* 💬 채팅 입력·연결 설정 */
-    if (cbAuthorEl){ cbAuthorEl.value = cbAuthor(); }
-    cbStateUp();
-    if (cbSendEl) cbSendEl.addEventListener('click', cbSendMsg);
-    if (cbInputEl){
-      cbInputEl.addEventListener('keydown', function(e){
-        if (e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); cbSendMsg(); }
+    if (tkRefreshEl){ tkRefreshEl.disabled = true; }
+    tkLastFetch = Date.now();
+    return fetch('./data/collab.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r){
+      if (!r || !r.ok) throw new Error('HTTP ' + (r && r.status));
+      return r.json();
+    }).then(function(d){
+      if (!tkApply(d, true)) throw new Error('bad json');
+      if (!silent) toast('톡방을 새로 불러왔어요');
+      return true;
+    }).catch(function(){
+      if (!silent) toast('새로고침 실패 · 잠시 뒤 다시 눌러 주세요');
+      return false;
+    }).then(function(ok){
+      if (tkRefreshEl) tkRefreshEl.disabled = false;
+      return ok;
+    });
+  }
+
+  /* 톡방 탭을 열 때 — 오래된 데이터면 조용히 새로 읽고 맨 아래로 */
+  function tkOnShow(){
+    if (Date.now() - tkLastFetch > 30000) tkRefreshData(true).then(function(){ tkScrollToEnd(); });
+    else tkScrollToEnd();
+  }
+
+  if (tkChatEl){
+    /* 필터 칩 */
+    try {
+      var f = tkGet(TK_FILTER_KEY);
+      if (f) tkFilter = f;
+    } catch(e){}
+    tkSetFilter(tkFilter, false);
+
+    /* 말풍선 누르면 복사 */
+    tkChatEl.addEventListener('click', function(e){
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var b = t.closest('.tk-bub');
+      if (!b) return;
+      var v = b.getAttribute('data-copy');
+      if (!v) return;
+      copyText(v);
+      toast('메시지를 복사했어요');
+    });
+
+    if (tkChipsEl){
+      tkChipsEl.addEventListener('click', function(e){
+        var t = e.target;
+        if (!t || !t.closest) return;
+        var b = t.closest('.tk-chip');
+        if (!b) return;
+        tkSetFilter(b.getAttribute('data-who'));
       });
     }
-    if (cbRefreshEl) cbRefreshEl.addEventListener('click', function(){ cbRefreshData(false); });
-    if (cbKeyToggleEl){
-      cbKeyToggleEl.addEventListener('click', function(){ cbKeyOpen(cbKeyPanelEl.hidden); });
+    if (tkTasksToggleEl){
+      tkTasksToggleEl.addEventListener('click', function(){ tkTasksOpen(tkTasksBodyEl.hidden); });
     }
-    if (cbKeySaveEl){
-      cbKeySaveEl.addEventListener('click', function(){
-        var t = (cbTokenEl && cbTokenEl.value || '').trim();
-        var a = ((cbAuthorEl && cbAuthorEl.value) || '').trim() || '아영';
-        if (!t){ toast('GitHub 토큰을 붙여 넣어 주세요'); try { cbTokenEl.focus(); } catch(e){} return; }
+    if (tkRefreshEl) tkRefreshEl.addEventListener('click', function(){ tkRefreshData(false); });
+    if (tkKeyToggleEl) tkKeyToggleEl.addEventListener('click', function(){ tkKeyOpen(tkKeyPanelEl.hidden); });
+    if (tkFormEl){
+      tkFormEl.addEventListener('submit', function(e){ e.preventDefault(); tkSendMsg(); });
+    }
+    if (tkInputEl){
+      tkInputEl.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); tkSendMsg(); }
+      });
+    }
+    if (tkKeySaveEl){
+      tkKeySaveEl.addEventListener('click', function(){
+        var t = (tkTokenEl && tkTokenEl.value || '').trim();
+        var a = ((tkAuthorEl && tkAuthorEl.value) || '').trim() || '아영';
+        if (!t){ toast('GitHub 토큰을 붙여 넣어 주세요'); try { tkTokenEl.focus(); } catch(e){} return; }
         if (t.length < 20){ toast('토큰이 너무 짧아요 · GitHub 에서 만든 토큰을 그대로 넣어 주세요'); return; }
-        cbSet(CB_TOKEN_KEY, t);
-        cbSet(CB_AUTHOR_KEY, a);
-        if (cbTokenEl) cbTokenEl.value = '';   /* 토큰은 화면에 남기지 않는다 */
-        cbKeyOpen(false);
-        cbStateUp();
-        toast('연결됐어요 · 이제 보드에 글을 남길 수 있어요');
+        tkSet(TK_TOKEN_KEY, t);
+        tkSet(TK_AUTHOR_KEY, a);
+        if (tkTokenEl) tkTokenEl.value = '';   /* 토큰은 화면에 남기지 않는다 */
+        tkKeyOpen(false);
+        tkStateUp();
+        tkSetFilter(tkFilter, false);
+        toast('연결됐어요 · 이제 여기서 바로 보낼 수 있어요');
       });
     }
-    if (cbKeyClearEl){
-      cbKeyClearEl.addEventListener('click', function(){
-        cbDel(CB_TOKEN_KEY);
-        if (cbTokenEl) cbTokenEl.value = '';
-        cbStateUp();
+    if (tkKeyClearEl){
+      tkKeyClearEl.addEventListener('click', function(){
+        tkDel(TK_TOKEN_KEY);
+        if (tkTokenEl) tkTokenEl.value = '';
+        tkStateUp();
         toast('연결을 해제했어요 · 토큰은 이 브라우저에서 지웠어요');
       });
     }
-    cbRender();  /* 불러오기 전 빈 상태 → 도착하면 다시 그린다 */
-    if (typeof fetch === 'function' && !cbLocalFile){
+    if (tkAuthorEl) tkAuthorEl.value = tkMyName();
+    tkStateUp();
+    tkTasksOpen(false);
+    tkRenderAll();   /* 불러오기 전 빈 상태 → 도착하면 다시 그린다 */
+    if (typeof fetch === 'function' && !tkLocalFile){
+      tkLastFetch = Date.now();
       fetch('./data/collab.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r){
         if (!r || !r.ok) throw new Error('HTTP ' + (r && r.status));
         return r.json();
       }).then(function(d){
-        if (!cbApply(d)) throw new Error('bad json');
+        if (!tkApply(d, true)) throw new Error('bad json');
       }).catch(function(){
-        cbData = null;
-        cbRender();
+        tkData = null;
+        tkRenderAll();
       });
     }
+    /* 탭을 보고 있는 동안에만 1분마다 조용히 새로 읽는다 */
+    window.setInterval(function(){
+      var pnl = document.getElementById('panel-talk');
+      if (pnl && !pnl.hidden && !document.hidden && Date.now() - tkLastFetch > 45000) tkRefreshData(true);
+    }, 60000);
+    document.addEventListener('visibilitychange', function(){
+      var pnl = document.getElementById('panel-talk');
+      if (!document.hidden && pnl && !pnl.hidden && Date.now() - tkLastFetch > 60000) tkRefreshData(true);
+    });
   }
-
-  idRender();
-
-  renderChat(false);
   switchTab('home');
 })();
 </script>
