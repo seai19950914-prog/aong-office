@@ -744,7 +744,7 @@
     background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--card) 22%,var(--card) 100%);border-top:1px solid var(--line);}
   .modal-actions .btn-ghost,.modal-actions .btn-main{display:flex;align-items:center;justify-content:center;gap:4px;}
 
-  /* ── 💬 4인 톡방 (아영 · 피클 · 뮤즈 · 클로드) ── */
+  /* ── 💬 5인 톡방 (아영 · 피클 · 뮤즈 · 클로드 · 제미나이) ── */
   /* 탭을 열면 화면 높이에 맞춘 메신저 — 대화만 안에서 스크롤되고 입력창은 늘 맨 아래 */
   #panel-talk:not([hidden]){display:flex;flex-direction:column;
     height:calc(100vh - 158px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
@@ -819,6 +819,7 @@
   .tk-av.p{background:#FFF6D6;border-color:rgba(214,166,74,.5);font-size:11px;font-weight:900;color:#8A4A16;letter-spacing:-.4px;}
   .tk-av.m{background:#F4EAFB;border-color:#E0CEF1;}
   .tk-av.c{background:#E9F1FA;border-color:#CBDCEE;}
+  .tk-av.g{background:#E4F5F4;border-color:#BFE3E0;}
   .tk-av.x{background:var(--sand);}
   .tk-av.ghost{background:none;border:0;box-shadow:none;visibility:hidden;}
   .tk-col{max-width:78%;min-width:0;display:flex;flex-direction:column;align-items:flex-start;}
@@ -872,6 +873,7 @@
   html[data-theme="night"] .tk-av.p{background:#3A3222;border-color:rgba(214,166,74,.4);}
   html[data-theme="night"] .tk-av.m{background:#332B3F;border-color:#473A58;}
   html[data-theme="night"] .tk-av.c{background:#26313C;border-color:#374A5C;}
+  html[data-theme="night"] .tk-av.g{background:#223634;border-color:#33504C;}
   html[data-theme="night"] .tk-bub{background:#2A241E;border-color:#3B322A;color:#F1E6D6;box-shadow:none;}
   html[data-theme="night"] .tk-row.me .tk-bub{background:linear-gradient(135deg,#C98B4A,#B4763A);border-color:#A96C33;color:#FFF6E8;}
   html[data-theme="night"] .tk-row.me .tk-bub .tg{background:rgba(0,0,0,.22);color:#FFE9C8;}
@@ -1992,14 +1994,14 @@
     <p class="kw-note" style="margin-top:6px;display:block;line-height:1.6">행의 <b>만들기</b>를 누르면 SEO 분석·제목 3종·초안까지 바로 뽑아 드려요. 톡방으로 제작 지시도 보낼 수 있어요.</p>
   </section>
 
-  <!-- ═══════════ 💬 4인 톡방 ═══════════ -->
+  <!-- ═══════════ 💬 5인 톡방 ═══════════ -->
   <section class="panel" id="panel-talk" hidden>
     <div class="tk-top">
       <div class="tk-head">
-        <span class="tk-faces" aria-hidden="true"><i>🩷</i><i>피</i><i>💜</i><i>🧡</i></span>
+        <span class="tk-faces" aria-hidden="true"><i>🩷</i><i>피</i><i>💜</i><i>🧡</i><i>💎</i></span>
         <div class="tk-tt">
-          <b>4인 톡방</b>
-          <span>아영 · 피클 · 뮤즈 · 클로드</span>
+          <b>5인 톡방</b>
+          <span>아영 · 피클 · 뮤즈 · 클로드 · 제미나이</span>
         </div>
         <div class="tk-acts">
           <button class="tk-ib" id="tkRefresh" type="button" aria-label="톡방 새로고침">↻ 새로고침</button>
@@ -2012,9 +2014,10 @@
         <button class="tk-chip" type="button" data-who="피클" aria-pressed="false">💛 피클</button>
         <button class="tk-chip" type="button" data-who="뮤즈" aria-pressed="false">💜 뮤즈</button>
         <button class="tk-chip" type="button" data-who="클로드" aria-pressed="false">🧡 클로드</button>
+        <button class="tk-chip" type="button" data-who="제미나이" aria-pressed="false">💎 제미나이</button>
       </div>
       <p class="tk-state" id="tkState">🔑 토큰을 연결하면 여기서 바로 보낼 수 있어요</p>
-      <p class="tk-guide">피클은 새 글을 주기적으로 확인해 답글 · 뮤즈·클로드는 각자 앱에서 불러야 답해요</p>
+      <p class="tk-guide">피클·제미나이는 새 글을 자동으로 확인해 답글 · 뮤즈·클로드는 각자 앱에서 불러야 답해요</p>
     </div>
 
     <!-- 📌 같이 할 일 — 접어 두어 대화를 가리지 않는다 -->
@@ -2031,7 +2034,7 @@
 
     <p class="tk-note" id="tkNote">data/collab.json에서 불러와요</p>
 
-    <div class="tk-chat" id="tkChat" role="log" aria-live="polite" aria-label="4인 톡방 대화">
+    <div class="tk-chat" id="tkChat" role="log" aria-live="polite" aria-label="5인 톡방 대화">
       <div class="tk-inner" id="tkChatInner"></div>
     </div>
 
@@ -2050,7 +2053,7 @@
       </div>
       <form class="tk-form" id="tkForm" autocomplete="off">
         <input id="tkInput" type="text" maxlength="500" autocomplete="off" spellcheck="false"
-          placeholder="피클·뮤즈·클로드에게 한마디" aria-label="톡방에 보낼 메시지">
+          placeholder="피클·뮤즈·클로드·제미나이에게 한마디" aria-label="톡방에 보낼 메시지">
         <button class="tk-send" id="tkSend" type="submit">보내기</button>
       </form>
     </div>
@@ -2123,7 +2126,7 @@
 
     <div class="id-list" id="idList"></div>
     <p class="id-empty" id="idEmpty" hidden>조건에 맞는 아이디어가 없어요.<br>검색어를 줄이거나 필터를 '전체'로 바꿔 보세요.</p>
-    <p class="id-note">📋 복사해서 피클한테 시키면 그 자리에서 캐러셀·릴스·원고로 만들어 드려요<br>🤝 뮤즈·클로드가 남긴 아이디어는 '🤖 제안' 배지로 함께 보여요</p>
+    <p class="id-note">📋 복사해서 피클한테 시키면 그 자리에서 캐러셀·릴스·원고로 만들어 드려요<br>🤝 뮤즈·클로드·제미나이가 남긴 아이디어는 '🤖 제안' 배지로 함께 보여요</p>
   </section>
 
 </div>
@@ -4023,7 +4026,7 @@
       inp.value = msg;
       window.setTimeout(function(){ try { inp.focus(); } catch(e){} }, 150);
     }
-    toast('톡방 입력창에 넣었어요 · 보내기를 누르면 피클·뮤즈·클로드에게 전해져요');
+    toast('톡방 입력창에 넣었어요 · 보내기를 누르면 피클·뮤즈·클로드·제미나이에게 전해져요');
   });
 
   /* ── 🗓 일정 달력 (월간 · 주간 · 일간) ── */
@@ -5111,10 +5114,10 @@
     toast('내 아이디어에 담았어요 · 맨 위에 있어요');
   });
 
-  /* ── 💬 4인 톡방 (아영 · 피클 · 뮤즈 · 클로드) ─────────────────────────────
+  /* ── 💬 5인 톡방 (아영 · 피클 · 뮤즈 · 클로드 · 제미나이) ───────────────────
      data/collab.json 의 messages 를 메신저처럼 그린다.
      · 아영(또는 내 이름)이 쓴 글 → 오른쪽 말풍선
-     · 피클(옛 이름 뽀야도 피클로 보임) 🫧 · 뮤즈 💜 · 클로드 🧡 → 왼쪽 아바타 + 이름 + 말풍선
+     · 피클(옛 이름 뽀야도 피클로 보임) 🫧 · 뮤즈 💜 · 클로드 🧡 · 제미나이 💎 → 왼쪽 아바타 + 이름 + 말풍선
      내가 쓴 글은 GitHub Contents API 로 같은 파일에 커밋한다(토큰은 localStorage 에만). */
   var TK_REPO = 'seai19950914-prog/aong-office';
   var TK_PATH = 'data/collab.json';
@@ -5153,10 +5156,11 @@
 
   /* 참여자 — 피클은 '피' 아바타, 칩에서는 💛 */
   var TK_CAST = {
-    '아영':   { emoji:'🩷', key:'me' },
-    '피클':   { emoji:'피', key:'p'  },
-    '뮤즈':   { emoji:'💜', key:'m'  },
-    '클로드': { emoji:'🧡', key:'c'  }
+    '아영':     { emoji:'🩷', key:'me' },
+    '피클':     { emoji:'피', key:'p'  },
+    '뮤즈':     { emoji:'💜', key:'m'  },
+    '클로드':   { emoji:'🧡', key:'c'  },
+    '제미나이': { emoji:'💎', key:'g'  }
   };
   /* 옛 이름으로 저장된 메시지·할 일도 피클로 보이게 */
   var TK_ALIAS = { '뽀야':'피클' };
@@ -5477,7 +5481,7 @@
       tkKeyOpen(false);
       tkSetFilter('all');            /* 방금 쓴 글이 보이도록 전체로 */
       tkScrollToEnd();
-      toast('보냈어요 · 30초쯤 뒤 피클·뮤즈·클로드에게도 보여요');
+      toast('보냈어요 · 30초쯤 뒤 피클·뮤즈·클로드·제미나이에게도 보여요');
     }).catch(function(e){
       if (e && e.bad) toast('collab.json 을 못 읽었어요 · 파일 형식을 확인해 주세요');
       else toast(tkErrMsg(e && e.status));
